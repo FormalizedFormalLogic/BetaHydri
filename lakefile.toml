@@ -1,0 +1,36 @@
+name = "BetaHydri"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["BetaHydri"]
+platformIndependent = true
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false
+maxSynthPendingDepth = 3
+
+[[lean_lib]]
+name = "BetaHydri"
+
+[[require]]
+name = "Foundation"
+git = "https://github.com/FormalizedFormalLogic/Foundation"
+rev = "master"
+
+[[require]]
+name = "AlphaCentauri"
+git = "https://github.com/FormalizedFormalLogic/AlphaCentauri"
+rev = "main"
+
+[[require]]
+name = "Forgive"
+git = "https://github.com/FormalizedFormalLogic/forgive"
+rev = "v4.37.0"
+
+[[require]]
+name = "OpenProblem"
+git = "https://github.com/FormalizedFormalLogic/open-problem"
+rev = "v4.37.0"

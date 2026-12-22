@@ -4,6 +4,33 @@
 # The keys are the citation keys used in docstrings, e.g. `- [TvD88, Theorem 3.4]`;
 # see docs/conventions.md. Entries are sorted by key. The first entry replaces the `{}` below.
 
+Iem01A:
+  type: thesis
+  title: Provability Logic and Admissible Rules
+  author: Iemhoff, Rosalie
+  date: 2001
+  genre: PhD thesis
+  publisher: University of Amsterdam
+
+Moj22:
+  type: article
+  title: On provability logic of HA
+  author: Mojtahedi, Mojtaba
+  date: 2022
+  url: https://arxiv.org/abs/2206.00445
+  serial-number:
+    arxiv: "2206.00445"
+
+Smo85:
+  type: book
+  title: Self-Reference and Modal Logic
+  author: Smoryński, Craig
+  date: 1985
+  publisher: Springer
+  parent:
+    type: book
+    title: Universitext
+
 TvD88:
   type: book
   title: "Constructivism in Mathematics: An Introduction, Volume I"
@@ -14,3 +41,17 @@ TvD88:
     type: book
     title: Studies in Logic and the Foundations of Mathematics
     volume: 121
+
+Vis82:
+  type: article
+  title: "On the completeness principle: A study of provability in Heyting's arithmetic and extensions"
+  author: Visser, Albert
+  date: 1982
+  page-range: 263-295
+  serial-number:
+    doi: 10.1016/0003-4843(82)90024-9
+  parent:
+    type: periodical
+    title: Annals of Mathematical Logic
+    volume: 22
+    issue: 3

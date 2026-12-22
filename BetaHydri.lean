@@ -29,3 +29,4 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.GL
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Gentzen.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Gentzen.Kripke
+public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Unprovable

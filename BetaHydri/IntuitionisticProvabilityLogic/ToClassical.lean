@@ -20,7 +20,7 @@ variable {α : Type*} {A B : Formula α}
 /-- The classical reading `Aᶜ` of an intuitionistic modal formula `A`, with each connective read
 classically. -/
 def toClassical : Formula α → ProvabilityLogic.Formula α
-  | #a       => .atom a
+  | #a       => #a
   | ⊥        => ⊥
   | .and A B => A.toClassical ⋏ B.toClassical
   | .or A B  => A.toClassical ⋎ B.toClassical
@@ -31,7 +31,7 @@ def toClassical : Formula α → ProvabilityLogic.Formula α
 scoped[FFL.IntuitionisticProvabilityLogic] postfix:max "ᶜ" => Formula.toClassical
 
 @[simp, grind =]
-lemma toClassical_atom {a : α} : (#a : Formula α)ᶜ = .atom a := rfl
+lemma toClassical_atom {a : α} : (#a)ᶜ = (#a : ProvabilityLogic.Formula α) := rfl
 
 @[simp, grind =]
 lemma toClassical_bot : (⊥ : Formula α)ᶜ = ⊥ := rfl

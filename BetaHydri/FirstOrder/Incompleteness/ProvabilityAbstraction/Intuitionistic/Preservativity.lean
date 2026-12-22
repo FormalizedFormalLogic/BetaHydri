@@ -1,6 +1,6 @@
 module
 
-public import BetaHydri.FirstOrder.Incompleteness.ProvabilityAbstraction.Basic
+public import BetaHydri.FirstOrder.Incompleteness.ProvabilityAbstraction.Intuitionistic.Basic
 
 @[expose] public section
 /-!

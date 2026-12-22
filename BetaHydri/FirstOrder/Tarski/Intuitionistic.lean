@@ -215,13 +215,13 @@ theorem sound_tarski {Γ : LJ.Sequent L} {Ξ : LJ.Head L} :
 end LJ.Derivation
 
 /-- `M ⊧ᵢ σ` says that the intuitionistic sentence `σ` is true in `M`, read classically. -/
-scoped[FFL.FirstOrder] notation:45 M:46 " ⊧ᵢ " σ:46 =>
-  Semiformulaᵢ.Eval (M := M) ![] Empty.elim σ
+scoped[FFL.FirstOrder] notation:45 X:46 " ⊧ᵢ " σ:46 =>
+  Semiformulaᵢ.Eval (M := X) ![] Empty.elim σ
 
 set_option quotPrecheck false in
 /-- `M ⊧ᵢ* T` says that every sentence of the intuitionistic theory `T` is true in `M`, read
 classically. -/
-scoped[FFL.FirstOrder] notation:45 M:46 " ⊧ᵢ* " T:46 =>
-  ∀ σ ∈ T, Semiformulaᵢ.Eval (M := M) ![] Empty.elim σ
+scoped[FFL.FirstOrder] notation:45 X:46 " ⊧ᵢ* " T:46 =>
+  ∀ σ ∈ T, Semiformulaᵢ.Eval (M := X) ![] Empty.elim σ
 
 end FFL.FirstOrder

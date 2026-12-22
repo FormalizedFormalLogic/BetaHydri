@@ -6,9 +6,9 @@ public import BetaHydri.FirstOrder.LJ.Induction.Basic
 /-!
 # Rewriting free variables in derivations of `LJI`
 
-Derivations of `𝐋𝐉𝐈[T, D]` are closed under rewriting of free variables if `D` is. Consequently, a
-derivable sequent whose free variables are replaced by closed terms yields a provable sentence,
-provided that the instances of its antecedent are provable.
+Derivations of `𝐋𝐉𝐈[T, D]` are closed under rewriting of free variables if `D` is. If a sequent is
+derivable and the instances of its antecedent at closed terms are provable, then so is the instance
+of its succedent.
 -/
 
 namespace FFL.FirstOrder
@@ -128,7 +128,6 @@ def rewrite [RewriteClosedᵢ 𝓢.inductionClass] (f : ℕ → SyntacticTerm �
 
 end Derivation
 
-/-- Derivability is preserved under rewriting of free variables. -/
 @[grind .]
 lemma Derivable.rewrite [RewriteClosedᵢ 𝓢.inductionClass] (f : ℕ → SyntacticTerm ℒₒᵣ)
     (h : Γ ⊢ᴵ[𝓢] Ξ) : Γ.map (Rew.rewrite f ▹ ·) ⊢ᴵ[𝓢] LJ.Head.rewrite f Ξ :=

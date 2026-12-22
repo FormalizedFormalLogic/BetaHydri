@@ -10,10 +10,10 @@ public import Foundation.Logic.Disjunctive
 /-!
 # The Kleene–Aczel slash and the disjunction and existence properties of Heyting arithmetic
 
-`Slash 𝓢 b f φ` is the Kleene–Aczel slash of a formula `φ` under the assignment `b`, `f` of natural
-numbers to its variables, relative to provability in `𝓢`. The systems `𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D]` are sound for
-the slash if `D` is closed under rewriting of free variables. Consequently, each of them, and in
-particular `𝗛𝗔`, has the disjunction property and the existence property.
+`𝓢 ∣[b|f] φ` is the Kleene–Aczel slash of a formula `φ` under the assignment `b`, `f` of natural
+numbers to its variables, relative to provability in `𝓢`. The systems `𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D]` with `D`
+closed under rewriting of free variables are sound for the slash, and have the disjunction property
+and the existence property; in particular, so does `𝗛𝗔`.
 -/
 
 namespace FFL.FirstOrder.Arithmetic
@@ -66,7 +66,6 @@ lemma numeralRew_nil_empty (σ : Sentenceᵢ ℒₒᵣ) : numeralRew ![] Empty.e
     · exact x.elim
   rw [this, ReflectiveRewriting.id_app]
 
-/-- Instantiating the outermost bound variable of an instance by a numeral. -/
 @[simp, grind =]
 lemma subst_numeralRew_q (m : ℕ) (φ : Semiformulaᵢ ℒₒᵣ ξ (n + 1)) :
     ((numeralRew b f).q ▹ φ)/[(↑m : ClosedSemiterm ℒₒᵣ 0)] = numeralRew (m :> b) f ▹ φ := by
@@ -91,38 +90,42 @@ def Slash (𝓢 : LJI) {ξ : Type*} :
   | _, b, f, .all φ => (∀ m : ℕ, Slash 𝓢 (m :> b) f φ) ∧ 𝓢 ⊢ numeralRew b f ▹ (∀¹ φ)
   | _, b, f, .exs φ => ∃ m : ℕ, Slash 𝓢 (m :> b) f φ
 
+@[inherit_doc]
+scoped[FFL.FirstOrder.Arithmetic]
+  notation:45 𝓢:46 " ∣[" b "|" f "] " φ:46 => FFL.FirstOrder.Arithmetic.LJI.Slash 𝓢 b f φ
+
 @[simp, grind .]
-lemma slash_falsum : ¬Slash 𝓢 b f ⊥ := id
+lemma slash_falsum : ¬𝓢 ∣[b|f] ⊥ := id
 
 @[simp, grind =]
 lemma slash_rel {k : ℕ} {r : (ℒₒᵣ).Rel k} {v : Fin k → Semiterm ℒₒᵣ ξ n} :
-    Slash 𝓢 b f (rel r v) ↔ 𝓢 ⊢ numeralRew b f ▹ rel r v := Iff.rfl
+    𝓢 ∣[b|f] (rel r v) ↔ 𝓢 ⊢ numeralRew b f ▹ rel r v := Iff.rfl
 
 @[simp, grind =]
 lemma slash_and {φ ψ : Semiformulaᵢ ℒₒᵣ ξ n} :
-    Slash 𝓢 b f (φ ⋏ ψ) ↔ Slash 𝓢 b f φ ∧ Slash 𝓢 b f ψ := Iff.rfl
+    𝓢 ∣[b|f] (φ ⋏ ψ) ↔ 𝓢 ∣[b|f] φ ∧ 𝓢 ∣[b|f] ψ := Iff.rfl
 
 @[simp, grind =]
 lemma slash_or {φ ψ : Semiformulaᵢ ℒₒᵣ ξ n} :
-    Slash 𝓢 b f (φ ⋎ ψ) ↔ Slash 𝓢 b f φ ∨ Slash 𝓢 b f ψ := Iff.rfl
+    𝓢 ∣[b|f] (φ ⋎ ψ) ↔ 𝓢 ∣[b|f] φ ∨ 𝓢 ∣[b|f] ψ := Iff.rfl
 
 @[simp, grind =]
 lemma slash_imply {φ ψ : Semiformulaᵢ ℒₒᵣ ξ n} :
-    Slash 𝓢 b f (φ 🡒 ψ) ↔
-      (Slash 𝓢 b f φ → Slash 𝓢 b f ψ) ∧ 𝓢 ⊢ numeralRew b f ▹ (φ 🡒 ψ) := Iff.rfl
+    𝓢 ∣[b|f] (φ 🡒 ψ) ↔
+      (𝓢 ∣[b|f] φ → 𝓢 ∣[b|f] ψ) ∧ 𝓢 ⊢ numeralRew b f ▹ (φ 🡒 ψ) := Iff.rfl
 
 @[simp, grind =]
 lemma slash_all {φ : Semiformulaᵢ ℒₒᵣ ξ (n + 1)} :
-    Slash 𝓢 b f (∀¹ φ) ↔
-      (∀ m : ℕ, Slash 𝓢 (m :> b) f φ) ∧ 𝓢 ⊢ numeralRew b f ▹ (∀¹ φ) := Iff.rfl
+    𝓢 ∣[b|f] (∀¹ φ) ↔
+      (∀ m : ℕ, 𝓢 ∣[m :> b|f] φ) ∧ 𝓢 ⊢ numeralRew b f ▹ (∀¹ φ) := Iff.rfl
 
 @[simp, grind =]
 lemma slash_exs {φ : Semiformulaᵢ ℒₒᵣ ξ (n + 1)} :
-    Slash 𝓢 b f (∃¹ φ) ↔ ∃ m : ℕ, Slash 𝓢 (m :> b) f φ := Iff.rfl
+    𝓢 ∣[b|f] (∃¹ φ) ↔ ∃ m : ℕ, 𝓢 ∣[m :> b|f] φ := Iff.rfl
 
 /-- A slashed formula has a provable instance. -/
 @[grind →]
-lemma provable_of_slash {φ : Semiformulaᵢ ℒₒᵣ ξ n} (h : Slash 𝓢 b f φ) :
+lemma provable_of_slash {φ : Semiformulaᵢ ℒₒᵣ ξ n} (h : 𝓢 ∣[b|f] φ) :
     𝓢 ⊢ numeralRew b f ▹ φ := by
   induction φ using Semiformulaᵢ.rec' with
   | hRel => exact h
@@ -169,7 +172,7 @@ lemma provable_numeralRew_iff_eval_of_open {φ : Semiformulaᵢ ℒₒᵣ ξ n} 
 /-- The slash of an open formula is its truth in `ℕ`. -/
 @[grind =]
 lemma slash_iff_eval_of_open {φ : Semiformulaᵢ ℒₒᵣ ξ n} (hφ : φ.Open) :
-    Slash 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] b f φ ↔ Eval (M := ℕ) b f φ := by
+    𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[b|f] φ ↔ Eval (M := ℕ) b f φ := by
   induction φ using Semiformulaᵢ.rec' with
   | hRel r v => exact provable_numeralRew_iff_eval_of_open hφ
   | hFalsum => simp
@@ -184,7 +187,7 @@ lemma slash_iff_eval_of_open {φ : Semiformulaᵢ ℒₒᵣ ξ n} (hφ : φ.Open
 /-- An open formula with a provable instance is slashed. -/
 @[grind .]
 lemma slash_of_provable_of_open {φ : Semiformulaᵢ ℒₒᵣ ξ n} (hφ : φ.Open)
-    (h : 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ⊢ numeralRew b f ▹ φ) : Slash 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] b f φ :=
+    (h : 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ⊢ numeralRew b f ▹ φ) : 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[b|f] φ :=
   (slash_iff_eval_of_open hφ).mpr <| (provable_numeralRew_iff_eval_of_open hφ).mp h
 
 end
@@ -193,8 +196,8 @@ end
 whenever it has a provable instance. -/
 @[grind .]
 lemma slash_all_of_provable {φ : Semiformulaᵢ ℒₒᵣ ξ (n + 1)}
-    (H : ∀ b : Fin (n + 1) → ℕ, 𝓢 ⊢ numeralRew b f ▹ φ → Slash 𝓢 b f φ)
-    (h : 𝓢 ⊢ numeralRew b f ▹ (∀¹ φ)) : Slash 𝓢 b f (∀¹ φ) := by
+    (H : ∀ b : Fin (n + 1) → ℕ, 𝓢 ⊢ numeralRew b f ▹ φ → 𝓢 ∣[b|f] φ)
+    (h : 𝓢 ⊢ numeralRew b f ▹ (∀¹ φ)) : 𝓢 ∣[b|f] (∀¹ φ) := by
   refine ⟨fun m ↦ H _ ?_, h⟩
   rw [Rewriting.app_all] at h
   simpa using provable_subst_of_provable_all h ↑m
@@ -203,8 +206,8 @@ lemma slash_all_of_provable {φ : Semiformulaᵢ ℒₒᵣ ξ (n + 1)}
 whenever it has a provable instance. -/
 @[grind .]
 lemma slash_allClosure_of_provable {k : ℕ} {φ : Semiformulaᵢ ℒₒᵣ ξ k} {b : Fin 0 → ℕ}
-    (H : ∀ b : Fin k → ℕ, 𝓢 ⊢ numeralRew b f ▹ φ → Slash 𝓢 b f φ)
-    (h : 𝓢 ⊢ numeralRew b f ▹ (∀¹* φ)) : Slash 𝓢 b f (∀¹* φ) := by
+    (H : ∀ b : Fin k → ℕ, 𝓢 ⊢ numeralRew b f ▹ φ → 𝓢 ∣[b|f] φ)
+    (h : 𝓢 ⊢ numeralRew b f ▹ (∀¹* φ)) : 𝓢 ∣[b|f] (∀¹* φ) := by
   induction k with
   | zero => exact H b h
   | succ k ih => exact ih (φ := ∀¹ φ) (fun _ ↦ slash_all_of_provable H) h
@@ -237,9 +240,9 @@ rewriting. -/
 @[grind =]
 lemma slash_rew {n₁ n₂ : ℕ} {b₂ : Fin n₂ → ℕ} {f₂ : ξ₂ → ℕ} (ω : Rew ℒₒᵣ ξ₁ n₁ ξ₂ n₂)
     (φ : Semiformulaᵢ ℒₒᵣ ξ₁ n₁) :
-    Slash 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] b₂ f₂ (ω ▹ φ) ↔
-      Slash 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] (Semiterm.val (M := ℕ) b₂ f₂ ∘ ω ∘ Semiterm.bvar)
-        (Semiterm.val (M := ℕ) b₂ f₂ ∘ ω ∘ Semiterm.fvar) φ := by
+    𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[b₂|f₂] (ω ▹ φ) ↔
+      𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[Semiterm.val (M := ℕ) b₂ f₂ ∘ ω ∘ Semiterm.bvar|
+        Semiterm.val (M := ℕ) b₂ f₂ ∘ ω ∘ Semiterm.fvar] φ := by
   have key {m₁ m₂ : ℕ} {b₂ : Fin m₂ → ℕ} (ω : Rew ℒₒᵣ ξ₁ m₁ ξ₂ m₂)
       (φ : Semiformulaᵢ ℒₒᵣ ξ₁ m₁) :
       𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ⊢ numeralRew b₂ f₂ ▹ (ω ▹ φ) ↔
@@ -269,27 +272,27 @@ lemma slash_rew {n₁ n₂ : ℕ} {b₂ : Fin n₂ → ℕ} {f₂ : ξ₂ → �
 
 @[simp, grind =]
 lemma slash_substs {k : ℕ} (w : Fin k → Semiterm ℒₒᵣ ξ n) (φ : Semiformulaᵢ ℒₒᵣ ξ k) :
-    Slash 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] b f (φ ⇜ w) ↔
-      Slash 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] (Semiterm.val (M := ℕ) b f ∘ w) f φ := by
+    𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[b|f] (φ ⇜ w) ↔
+      𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[Semiterm.val (M := ℕ) b f ∘ w|f] φ := by
   simp [Rewriting.subst, slash_rew, Function.comp_def]
 
 @[simp, grind =]
 lemma slash_emb (φ : Semiformulaᵢ ℒₒᵣ Empty n) :
-    Slash 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] b f (Rewriting.emb (ξ := ξ) φ) ↔
-      Slash 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] b Empty.elim φ := by
+    𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[b|f] (Rewriting.emb (ξ := ξ) φ) ↔
+      𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[b|Empty.elim] φ := by
   simp [Rewriting.emb, slash_rew, Function.comp_def, Empty.eq_elim]
 
 @[simp, grind =]
 lemma slash_free (a : ℕ) (f : ℕ → ℕ) (φ : Semipropositionᵢ ℒₒᵣ (n + 1)) :
-    Slash 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] b (a :>ₙ f) (Rewriting.free φ) ↔
-      Slash 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] (b <: a) f φ := by
+    𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[b|a :>ₙ f] (Rewriting.free φ) ↔
+      𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[b <: a|f] φ := by
   simp only [Rewriting.free, slash_rew, Function.comp_def, Rew.free_fvar, Semiterm.val_fvar,
     Nat.cases_succ]
   apply iff_of_eq; congr; funext x; cases x using Fin.lastCases <;> simp
 
 @[simp, grind =]
 lemma slash_shift (a : ℕ) (f : ℕ → ℕ) (φ : Semipropositionᵢ ℒₒᵣ n) :
-    Slash 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] b (a :>ₙ f) (Rewriting.shift φ) ↔ Slash 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] b f φ := by
+    𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[b|a :>ₙ f] (Rewriting.shift φ) ↔ 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[b|f] φ := by
   simp [Rewriting.shift, slash_rew, Function.comp_def]
 
 end
@@ -303,7 +306,7 @@ variable {D : Semiformulaᵢ ℒₒᵣ ℕ 1 → Prop}
 /-- The axioms of `𝗶𝗣𝗔⁻` are slashed. -/
 @[grind .]
 lemma slash_of_mem_iPeanoMinus {σ : Sentenceᵢ ℒₒᵣ} (hσ : σ ∈ 𝗶𝗣𝗔⁻) :
-    Slash 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ![] Empty.elim σ := by
+    𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[![]|Empty.elim] σ := by
   have hp : 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ⊢ numeralRew ![] Empty.elim ▹ σ := by
     rw [numeralRew_nil_empty]
     exact provable_of_mem hσ
@@ -343,13 +346,13 @@ variable [RewriteClosedᵢ D]
 /-- `𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D]` is sound for the slash.
 - [TvD88] -/
 theorem Derivation.slash_sound {Γ Ξ} :
-    (d : Γ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D]]! Ξ) → (f : ℕ → ℕ) → (∀ φ ∈ Γ, Slash 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ![] f φ) →
-      Ξ.elim False (Slash 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ![] f)
+    (d : Γ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D]]! Ξ) → (f : ℕ → ℕ) → (∀ φ ∈ Γ, 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[![]|f] φ) →
+      Ξ.elim False (𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[![]|f] ·)
   | .axm h, f, _ => (slash_emb _).mpr <| slash_of_mem_iPeanoMinus h
   | .ind (Γ := Γ) φ hφ t d, f, hΓ => by
       obtain ⟨hΓ, h0⟩ := (by simpa only [Multiset.forall_mem_add,
         Multiset.forall_mem_atom] using hΓ)
-      suffices ∀ m, Slash 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ![m] f φ by
+      suffices ∀ m, 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[![m]|f] φ by
         simpa [Matrix.constant_eq_singleton] using this (t.val ![] f)
       intro m
       induction m with
@@ -430,7 +433,7 @@ theorem Derivation.slash_sound {Γ Ξ} :
 /-- Every theorem of `𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D]` is slashed. -/
 @[grind →]
 theorem slash_of_provable {σ : Sentenceᵢ ℒₒᵣ} (h : 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ⊢ σ) :
-    Slash 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ![] Empty.elim σ := by
+    𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[![]|Empty.elim] σ := by
   obtain ⟨d⟩ := h
   exact (slash_emb (f := fun _ : ℕ ↦ 0) σ).mp <| d.slash_sound (fun _ ↦ 0) (by simp)
 

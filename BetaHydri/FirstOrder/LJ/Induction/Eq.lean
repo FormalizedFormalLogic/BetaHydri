@@ -22,7 +22,6 @@ variable {𝓢 : LJI} {Γ Δ : LJ.Sequent ℒₒᵣ} {Ξ : LJ.Head ℒₒᵣ} {�
 
 namespace Derivable
 
-/-- Weakening by a sequent. -/
 lemma weaken (h : Γ ⊢ᴵ[𝓢] Ξ) (Δ : LJ.Sequent ℒₒᵣ) : Γ + Δ ⊢ᴵ[𝓢] Ξ := by
   induction Δ using Multiset.induction_on with
   | empty => simpa using h
@@ -30,17 +29,14 @@ lemma weaken (h : Γ ⊢ᴵ[𝓢] Ξ) (Δ : LJ.Sequent ℒₒᵣ) : Γ + Δ ⊢�
     obtain ⟨d⟩ := ih
     exact ⟨(d.weakening (φ := φ)).cast (by simp [← Multiset.add_atom_eq_cons, add_assoc]) rfl⟩
 
-/-- A sequent derivable from the empty antecedent is derivable from every antecedent. -/
 lemma of_empty (h : 0 ⊢ᴵ[𝓢] Ξ) (Γ : LJ.Sequent ℒₒᵣ) : Γ ⊢ᴵ[𝓢] Ξ := by
   simpa using h.weaken Γ
 
-/-- A formula is derivable from an antecedent in which it occurs last. -/
 @[simp, grind .]
 lemma assumption (Γ : LJ.Sequent ℒₒᵣ) (φ : Propositionᵢ ℒₒᵣ) : Γ + ⦃φ⦄ ⊢ᴵ[𝓢] some φ := by
   have h : ⦃φ⦄ ⊢ᴵ[𝓢] some φ := ⟨.ofLJ (LJ.Derivation.eta φ)⟩
   simpa [add_comm] using h.weaken Γ
 
-/-- Contraction of a repeated sequent. -/
 lemma contract (h : Γ + Γ + Δ ⊢ᴵ[𝓢] Ξ) : Γ + Δ ⊢ᴵ[𝓢] Ξ := by
   induction Γ using Multiset.induction_on generalizing Δ with
   | empty => simpa using h
@@ -52,7 +48,6 @@ lemma contract (h : Γ + Γ + Δ ⊢ᴵ[𝓢] Ξ) : Γ + Δ ⊢ᴵ[𝓢] Ξ := b
     have := ih (Δ := Δ + ⦃φ⦄) ⟨e.cast (by abel) rfl⟩
     simpa [← Multiset.add_atom_eq_cons, add_comm, add_left_comm, add_assoc] using this
 
-/-- The cut rule with a shared antecedent. -/
 @[grind →]
 lemma cut (h : Γ ⊢ᴵ[𝓢] some φ) (h' : Γ + ⦃φ⦄ ⊢ᴵ[𝓢] Ξ) : Γ ⊢ᴵ[𝓢] Ξ := by
   obtain ⟨d⟩ := h
@@ -60,11 +55,9 @@ lemma cut (h : Γ ⊢ᴵ[𝓢] some φ) (h' : Γ + ⦃φ⦄ ⊢ᴵ[𝓢] Ξ) : �
   have : Γ + Γ + 0 ⊢ᴵ[𝓢] Ξ := ⟨(d.cut e).cast (by simp) rfl⟩
   simpa using this.contract
 
-/-- A derivation in `LJ` from a single formula may be composed with a derivation of it. -/
 lemma trans_lj (h : Γ ⊢ᴵ[𝓢] some φ) (d : ⦃φ⦄ ⊢ᴸᴶ¹ Ξ) : Γ ⊢ᴵ[𝓢] Ξ :=
   h.map fun e ↦ e.cutOne (.ofLJ d)
 
-/-- Modus ponens. -/
 @[grind →]
 lemma mp (h : Γ ⊢ᴵ[𝓢] some (φ 🡒 ψ)) (h' : Γ ⊢ᴵ[𝓢] some φ) : Γ ⊢ᴵ[𝓢] some ψ := by
   have d : Γ + ⦃φ 🡒 ψ⦄ ⊢ᴵ[𝓢] some ψ := by
@@ -73,13 +66,11 @@ lemma mp (h : Γ ⊢ᴵ[𝓢] some (φ 🡒 ψ)) (h' : Γ ⊢ᴵ[𝓢] some φ) 
     exact ⟨(Derivation.negativeImply (Δ := 0) d e).cast (by simp) rfl⟩
   exact h.cut d
 
-/-- Shifting the free variables of a derivable sequent. -/
 lemma shift [RewriteClosedᵢ 𝓢.inductionClass] (h : Γ ⊢ᴵ[𝓢] Ξ) : Γ⁺ ⊢ᴵ[𝓢] LJ.Head.shift Ξ := by
   have e : LJ.Head.rewrite (fun x ↦ &(x + 1)) Ξ = LJ.Head.shift Ξ := by cases Ξ <;> rfl
   rw [← e]
   exact h.rewrite fun x ↦ &(x + 1)
 
-/-- Instantiating a universal closure by arbitrary terms. -/
 lemma subst_of_allClosure {k : ℕ} {φ : Semipropositionᵢ ℒₒᵣ k} (h : Γ ⊢ᴵ[𝓢] some (∀¹* φ))
     (w : Fin k → SyntacticTerm ℒₒᵣ) : Γ ⊢ᴵ[𝓢] some (φ ⇜ w) := by
   induction k with
@@ -115,7 +106,6 @@ include hEQ
 private lemma derivable_of_isEqAxiom {σ : Sentenceᵢ ℒₒᵣ} (h : IsEqAxiomᵢ ℒₒᵣ σ) :
     0 ⊢ᴵ[𝓢] some (σ : Propositionᵢ ℒₒᵣ) := provable_of_mem (hEQ h)
 
-/-- Reflexivity of equality. -/
 @[simp, grind .]
 lemma derivable_eq_refl (Γ : LJ.Sequent ℒₒᵣ) (t : SyntacticTerm ℒₒᵣ) :
     Γ ⊢ᴵ[𝓢] some ᵢ“!!t = !!t” := by
@@ -123,7 +113,6 @@ lemma derivable_eq_refl (Γ : LJ.Sequent ℒₒᵣ) (t : SyntacticTerm ℒₒᵣ
     simpa [allClosure_succ, Theoryᵢ.Eq.refl] using derivable_of_isEqAxiom hEQ .refl
   simpa using (h.subst_of_allClosure ![t]).of_empty Γ
 
-/-- Symmetry of derived equations. -/
 @[grind →]
 lemma Derivable.eq_symm {t u : SyntacticTerm ℒₒᵣ} (h : Γ ⊢ᴵ[𝓢] some ᵢ“!!t = !!u”) :
     Γ ⊢ᴵ[𝓢] some ᵢ“!!u = !!t” := by
@@ -135,7 +124,6 @@ lemma Derivable.eq_symm {t u : SyntacticTerm ℒₒᵣ} (h : Γ ⊢ᴵ[𝓢] som
     simpa using a.subst_of_allClosure ![u, t]
   exact (i.of_empty Γ).mp h
 
-/-- Transitivity of derived equations. -/
 @[grind →]
 lemma Derivable.eq_trans {t u v : SyntacticTerm ℒₒᵣ} (h₁ : Γ ⊢ᴵ[𝓢] some ᵢ“!!t = !!u”)
     (h₂ : Γ ⊢ᴵ[𝓢] some ᵢ“!!u = !!v”) : Γ ⊢ᴵ[𝓢] some ᵢ“!!t = !!v” := by
@@ -158,7 +146,6 @@ private lemma derivable_conj {k : ℕ} {χ : Fin k → Propositionᵢ ℒₒᵣ}
     obtain ⟨d₂⟩ := ih (χ := Matrix.vecTail χ) fun i ↦ h i.succ
     exact ⟨d₁.positiveAnd d₂⟩
 
-/-- Congruence of function symbols with respect to derived equations. -/
 lemma Derivable.eq_func {k : ℕ} (f : (ℒₒᵣ).Func k) {v w : Fin k → SyntacticTerm ℒₒᵣ}
     (h : ∀ i, Γ ⊢ᴵ[𝓢] some ᵢ“!!(v i) = !!(w i)”) :
     Γ ⊢ᴵ[𝓢] some ᵢ“!!(Semiterm.func f v) = !!(Semiterm.func f w)” := by
@@ -179,7 +166,6 @@ lemma Derivable.eq_func {k : ℕ} (f : (ℒₒᵣ).Func k) {v w : Fin k → Synt
       using a.subst_of_allClosure (Fin.addCases v w)
   exact (i.of_empty Γ).mp (derivable_conj h)
 
-/-- Congruence of relation symbols with respect to derived equations. -/
 lemma Derivable.eq_rel {k : ℕ} (r : (ℒₒᵣ).Rel k) {v w : Fin k → SyntacticTerm ℒₒᵣ}
     (h : ∀ i, Γ ⊢ᴵ[𝓢] some ᵢ“!!(v i) = !!(w i)”) (hr : Γ ⊢ᴵ[𝓢] some (rel r v)) :
     Γ ⊢ᴵ[𝓢] some (rel r w) := by

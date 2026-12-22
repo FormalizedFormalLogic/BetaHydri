@@ -17,14 +17,11 @@ open FFL.Entailment LJ.Derivation
 
 variable {𝓢 : LJI} {σ τ : Sentenceᵢ ℒₒᵣ}
 
-/-- A sentence derivable in `LJ` from the empty sequent is provable in `𝓢`. -/
 lemma provable_of_lj (d : 0 ⊢ᴸᴶ¹ some (σ : Propositionᵢ ℒₒᵣ)) : 𝓢 ⊢ σ := ⟨.ofLJ d⟩
 
-/-- `𝓢` proves the axioms of its base theory. -/
 @[grind .]
 lemma provable_of_mem (h : σ ∈ 𝓢.theory) : 𝓢 ⊢ σ := ⟨.axm h⟩
 
-/-- The deduction rule. -/
 @[grind →]
 lemma provable_imply_of_derivable
     (h : ⦃(σ : Propositionᵢ ℒₒᵣ)⦄ ⊢ᴵ[𝓢] some (τ : Propositionᵢ ℒₒᵣ)) : 𝓢 ⊢ σ 🡒 τ := by

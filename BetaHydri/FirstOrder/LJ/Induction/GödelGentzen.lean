@@ -9,7 +9,7 @@ public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.NegativeTranslation
 # Negative translation of the sequent calculus with an induction rule
 
 The Gödel–Gentzen translation maps derivations of `LKI[C]` to derivations of `𝐋𝐉𝐈[T, D]`, and
-hence $\mathsf{PA}$ proves `σ` if and only if Heyting arithmetic proves `σᴺ`.
+hence `𝗣𝗔` proves `σ` if and only if Heyting arithmetic proves `σᴺ`.
 -/
 
 namespace FFL.FirstOrder.Arithmetic

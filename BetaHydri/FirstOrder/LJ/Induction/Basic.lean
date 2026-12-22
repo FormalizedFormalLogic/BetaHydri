@@ -7,7 +7,7 @@ public import Foundation.FirstOrder.Arithmetic.Schemata
 /-!
 # An intuitionistic sequent calculus with an induction rule
 
-$\mathbf{LJ}$ over $\mathcal{L}_{\mathrm{OR}}$ together with a leaf for the axioms of a base
+LJ over `ℒₒᵣ` together with a leaf for the axioms of a base
 theory `T` and an induction rule for the formulas of a class `D`, and its soundness in the Tarski
 structures satisfying `T` and induction for `D`. The pair `𝐋𝐉𝐈[T, D]` is a proof system for
 sentences.
@@ -30,7 +30,7 @@ notation "𝐋𝐉𝐈[" T ", " D "]" => LJI.mk T D
 
 namespace LJI
 
-/-- Derivations in `𝓢`: Foundation's $\mathbf{LJ}$ for `ℒₒᵣ`, together with a leaf for
+/-- Derivations in `𝓢`: Foundation's LJ for `ℒₒᵣ`, together with a leaf for
 the axioms of its base theory and an induction rule for the formulas of its induction class. -/
 inductive Derivation (𝓢 : LJI) :
     LJ.Sequent ℒₒᵣ → LJ.Head ℒₒᵣ → Type

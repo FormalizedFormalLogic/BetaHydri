@@ -5,9 +5,9 @@ public import Foundation.FirstOrder.Arithmetic.Q.Basic
 
 @[expose] public section
 /-!
-# Intuitionistic Robinson arithmetic $\mathsf{iQ}$
+# Intuitionistic Robinson arithmetic `𝗶𝗤`
 
-The axioms of Robinson's $\mathsf{Q}$ read over intuitionistic logic $\mathbf{LJ}$.
+The axioms of Robinson's `𝗤` read over intuitionistic logic LJ.
 -/
 
 namespace FFL.FirstOrder.Arithmetic

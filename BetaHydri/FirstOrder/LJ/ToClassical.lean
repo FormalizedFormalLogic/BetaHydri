@@ -7,7 +7,7 @@ public import Foundation.FirstOrder.LJ.GoedelGentzen
 /-!
 # Negative translation of the classical reading
 
-A formula `φ` whose implications have coherent antecedents derives in $\mathbf{LJ}$ the negative
+A formula `φ` whose implications have coherent antecedents derives in LJ the negative
 translation of its classical reading.
 -/
 

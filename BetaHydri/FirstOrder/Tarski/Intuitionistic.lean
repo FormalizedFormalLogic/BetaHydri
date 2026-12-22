@@ -9,7 +9,7 @@ public import Foundation.FirstOrder.LJ.Basic
 # Tarski semantics of intuitionistic formulas
 
 A Tarski structure evaluates the formulas of intuitionistic first-order logic classically, and
-the derivations of $\mathbf{LJ}$ are sound for this evaluation.
+the derivations of LJ are sound for this evaluation.
 -/
 
 namespace FFL.FirstOrder
@@ -153,7 +153,7 @@ namespace LJ.Derivation
 
 open Semiformulaᵢ
 
-/-- Soundness of $\mathbf{LJ}$ for the classical evaluation in a Tarski structure. -/
+/-- Soundness of LJ for the classical evaluation in a Tarski structure. -/
 theorem sound_tarski {Γ : LJ.Sequent L} {Ξ : LJ.Head L} :
     (d : Γ ⊢ᴸᴶ¹ Ξ) → (f : ℕ → M) → (∀ φ ∈ Γ, Eval ![] f φ) → Ξ.elim False (Eval ![] f)
   | .identity R v, f, hΓ => hΓ _ (by simp)

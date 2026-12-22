@@ -5,7 +5,7 @@ public import BetaHydri.FirstOrder.LJ.GödelGentzen
 public import BetaHydri.FirstOrder.Tarski.Intuitionistic.Eq
 
 @[expose] public section
-/-! # Negative translation of Robinson's $\mathsf{Q}$ -/
+/-! # Negative translation of Robinson's `𝗤` -/
 
 namespace FFL.FirstOrder.Arithmetic
 

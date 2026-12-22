@@ -5,7 +5,7 @@ public import BetaHydri.FirstOrder.LJ.GödelGentzen
 public import BetaHydri.FirstOrder.Tarski.Intuitionistic.Eq
 
 @[expose] public section
-/-! # Negative translation of $\mathsf{PA^-}$ -/
+/-! # Negative translation of `𝗣𝗔⁻` -/
 
 namespace FFL.FirstOrder.Arithmetic
 

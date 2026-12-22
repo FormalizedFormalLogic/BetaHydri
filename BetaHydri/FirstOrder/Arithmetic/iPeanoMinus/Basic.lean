@@ -5,9 +5,9 @@ public import Foundation.FirstOrder.Arithmetic.PeanoMinus.Basic
 
 @[expose] public section
 /-!
-# Intuitionistic $\mathsf{PA^-}$
+# Intuitionistic `𝗣𝗔⁻`
 
-The axioms of $\mathsf{PA^-}$ read over intuitionistic logic $\mathbf{LJ}$.
+The axioms of `𝗣𝗔⁻` read over intuitionistic logic LJ.
 -/
 
 namespace FFL.FirstOrder.Arithmetic

@@ -24,6 +24,8 @@ public import BetaHydri.IntuitionisticProvabilityLogic.Formula
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.Logic
 public import BetaHydri.IntuitionisticProvabilityLogic.Sequent
+public import BetaHydri.IntuitionisticProvabilityLogic.ToClassical
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Basic
+public import BetaHydri.IntuitionisticProvabilityLogic.iGL.GL
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Gentzen.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Gentzen.Kripke

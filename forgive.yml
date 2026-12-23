@@ -4,7 +4,3 @@ accept:
   - propext
   - Classical.choice
   - Quot.sound
-  - FFL.FirstOrder.Arithmetic.HeytingArithmetic.derivable_friedman
-  - FFL.FirstOrder.Arithmetic.LJI.Derivation.friedman
-  - FFL.FirstOrder.LJ.Derivation.friedman
-  - FFL.FirstOrder.LJ.Derivation.friedmanIntro

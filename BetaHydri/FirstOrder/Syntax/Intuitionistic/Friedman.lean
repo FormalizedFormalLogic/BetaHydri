@@ -62,6 +62,29 @@ lemma rew_friedman {n₁ n₂ : ℕ} (ω : Rew L ξ₁ n₁ ξ₂ n₂) (A φ : 
     ω ▹ friedman A φ = friedman (ω ▹ A) (ω ▹ φ) := by
   induction φ using rec' generalizing n₂ <;> simp [rew_rel, rew_q_bShift, *]
 
+@[simp] lemma free_bShift (A : Propositionᵢ L) : free (Rew.bShift ▹ A) = shift A := by
+  rw [free, ← TransitiveRewriting.comp_app, Rew.bShift_free_eq_shift]
+
+lemma shift_friedman {n : ℕ} (A φ : Semiformulaᵢ L ℕ n) :
+    shift (friedman A φ) = friedman (shift A) (shift φ) := rew_friedman _ _ _
+
+lemma free_friedman (A : Propositionᵢ L) (φ : Semipropositionᵢ L 1) :
+    free (friedman (Rew.bShift ▹ A) φ) = friedman (shift A) (free φ) := by
+  rw [free, rew_friedman, ← TransitiveRewriting.comp_app, Rew.bShift_free_eq_shift]
+
+lemma subst_friedman (A : Propositionᵢ L) (φ : Semipropositionᵢ L 1) (t : Term L ℕ) :
+    (friedman (Rew.bShift ▹ A) φ)/[t] = friedman A (φ/[t]) := by
+  rw [Rewriting.subst, rew_friedman, ← TransitiveRewriting.comp_app, Rew.subst_comp_bShift_eq_id]
+  simp [Rewriting.subst]
+
+lemma shift_bShift_friedman (A : Propositionᵢ L) (φ : Semipropositionᵢ L 1) (t : Term L ℕ) :
+    (shift (friedman (Rew.bShift ▹ A) φ))/[t] = friedman (shift A) ((shift φ)/[t]) := by
+  have : shift (Rew.bShift ▹ A) = Rew.bShift ▹ shift A := by
+    simp only [shift, ← TransitiveRewriting.comp_app]
+    congr 2
+    ext y <;> simp [Rew.comp_app]
+  rw [shift_friedman, this, subst_friedman]
+
 end Semiformulaᵢ
 
 end FFL.FirstOrder

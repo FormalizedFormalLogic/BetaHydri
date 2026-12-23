@@ -18,17 +18,18 @@ namespace LJ.Derivation
 open Rewriting LawfulSyntacticRewriting Semiformulaᵢ
 
 /-- `A` derives the Friedman translation `φ^A` of every proposition `φ`. -/
-def friedmanIntro (A : Propositionᵢ L) : (φ : Propositionᵢ L) → ⦃A⦄ ⊢ᴸᴶ¹ φ^[A]
+def friedmanTranslationIntro (A : Propositionᵢ L) : (φ : Propositionᵢ L) → ⦃A⦄ ⊢ᴸᴶ¹ φ^[A]
   | .rel R v => positiveOrRight (eta A)
   | ⊥ => eta A
-  | φ ⋏ ψ => positiveAnd (friedmanIntro A φ) (friedmanIntro A ψ)
-  | φ ⋎ ψ => positiveOrLeft (friedmanIntro A φ)
-  | φ 🡒 ψ => positiveImply (friedmanIntro A ψ).weakening
+  | φ ⋏ ψ => positiveAnd (friedmanTranslationIntro A φ) (friedmanTranslationIntro A ψ)
+  | φ ⋎ ψ => positiveOrLeft (friedmanTranslationIntro A φ)
+  | φ 🡒 ψ => positiveImply (friedmanTranslationIntro A ψ).weakening
   | ∀¹ φ => positiveForall <|
-      (friedmanIntro (shift A) (free φ)).cast (by simp [Rewriting.shifts])
-        (by simp [Semiformulaᵢ.free_friedman])
+      (friedmanTranslationIntro (shift A) (free φ)).cast (by simp [Rewriting.shifts])
+        (by simp [Semiformulaᵢ.free_friedmanTranslation])
   | ∃¹ φ => positiveExists (t := &0) <|
-      (friedmanIntro A (φ/[&0])).cast (by simp) (by simp [Semiformulaᵢ.subst_friedman])
+      (friedmanTranslationIntro A (φ/[&0])).cast (by simp)
+        (by simp [Semiformulaᵢ.subst_friedmanTranslation])
   termination_by φ => φ.complexity
 
 
@@ -72,7 +73,7 @@ def exsOr (φ : Semipropositionᵢ L 1) (A : Propositionᵢ L) :
     (e.cast (by simp) (by simp [LJ.Head.shift]))).cast (by simp) rfl
 
 /-- The Friedman translation of a coherent proposition derives its disjunction with `A`. -/
-def friedmanOfCoherent (A : Propositionᵢ L) : (φ : Propositionᵢ L) → φ.IsCoherent →
+def friedmanTranslationOfCoherent (A : Propositionᵢ L) : (φ : Propositionᵢ L) → φ.IsCoherent →
     ⦃φ^[A]⦄ ⊢ᴸᴶ¹ φ ⋎ A
   | ⊥, _ => positiveOrRight (eta A)
   | .rel R v, _ => eta _
@@ -80,110 +81,118 @@ def friedmanOfCoherent (A : Propositionᵢ L) : (φ : Propositionᵢ L) → φ.I
     obtain ⟨rfl, rfl⟩ := IsCoherent.eq_verum_of_imp h
     exact positiveOrLeft ((verum.weakening (φ := A 🡒 A)).cast (by simp) rfl)
   | φ ⋏ ψ, h =>
-    cutOne (andMap (friedmanOfCoherent A φ (by simp_all)) (friedmanOfCoherent A ψ (by simp_all)))
+    cutOne (andMap (friedmanTranslationOfCoherent A φ (by simp_all))
+      (friedmanTranslationOfCoherent A ψ (by simp_all)))
       (andOrDistrib φ ψ A)
   | φ ⋎ ψ, h =>
-    cutOne (orMap (friedmanOfCoherent A φ (by simp_all)) (friedmanOfCoherent A ψ (by simp_all)))
+    cutOne (orMap (friedmanTranslationOfCoherent A φ (by simp_all))
+      (friedmanTranslationOfCoherent A ψ (by simp_all)))
       (orOrCollapse φ ψ A)
   | ∃¹ φ, h =>
     cutOne (exsMap (φ := φ^[Rew.bShift ▹ A]) (ψ := φ ⋎ Rew.bShift ▹ A)
-      ((friedmanOfCoherent (shift A) (free φ) (by simp_all)).cast
-        (by simp [Semiformulaᵢ.free_friedman]) (by simp)))
+      ((friedmanTranslationOfCoherent (shift A) (free φ) (by simp_all)).cast
+        (by simp [Semiformulaᵢ.free_friedmanTranslation]) (by simp)))
       (exsOr φ A)
   | ∀¹ _, h => False.elim (IsCoherent.not_all h)
   termination_by φ => φ.complexity
 
 /-- A proposition whose implications have coherent antecedents derives its Friedman
 translation. -/
-def friedmanOfHasCoherentAntecedents (A : Propositionᵢ L) : (φ : Propositionᵢ L) →
+def friedmanTranslationOfHasCoherentAntecedents (A : Propositionᵢ L) : (φ : Propositionᵢ L) →
     φ.HasCoherentAntecedents → ⦃φ⦄ ⊢ᴸᴶ¹ φ^[A]
   | ⊥, _ => falsum.weakeningRight
   | .rel R v, _ => positiveOrLeft (eta _)
   | φ ⋏ ψ, h =>
-    andMap (friedmanOfHasCoherentAntecedents A φ (by simp_all))
-      (friedmanOfHasCoherentAntecedents A ψ (by simp_all))
+    andMap (friedmanTranslationOfHasCoherentAntecedents A φ (by simp_all))
+      (friedmanTranslationOfHasCoherentAntecedents A ψ (by simp_all))
   | φ ⋎ ψ, h =>
-    orMap (friedmanOfHasCoherentAntecedents A φ (by simp_all))
-      (friedmanOfHasCoherentAntecedents A ψ (by simp_all))
+    orMap (friedmanTranslationOfHasCoherentAntecedents A φ (by simp_all))
+      (friedmanTranslationOfHasCoherentAntecedents A ψ (by simp_all))
   | φ 🡒 ψ, h =>
     have hφ : φ.IsCoherent := by simp_all
     have hψ : ψ.HasCoherentAntecedents := by simp_all
     have d₁ : ⦃φ 🡒 ψ⦄ + ⦃φ⦄ ⊢ᴸᴶ¹ ψ^[A] :=
       (negativeImply (Γ := ⦃φ⦄) (Δ := 0) (Ξ := some (ψ^[A])) (φ := φ) (ψ := ψ) (eta φ)
-        ((friedmanOfHasCoherentAntecedents A ψ hψ).cast (by simp))).cast
-    have d₂ : ⦃φ 🡒 ψ⦄ + ⦃A⦄ ⊢ᴸᴶ¹ ψ^[A] := ((friedmanIntro A ψ).weakening (φ := φ 🡒 ψ)).cast
+        ((friedmanTranslationOfHasCoherentAntecedents A ψ hψ).cast (by simp))).cast
+    have d₂ : ⦃φ 🡒 ψ⦄ + ⦃A⦄ ⊢ᴸᴶ¹ ψ^[A] :=
+      ((friedmanTranslationIntro A ψ).weakening (φ := φ 🡒 ψ)).cast
     positiveImply <|
       (cut (Γ := ⦃φ^[A]⦄) (Δ := ⦃φ 🡒 ψ⦄) (φ := φ ⋎ A) (Ξ := some (ψ^[A]))
-        (friedmanOfCoherent A φ hφ) (negativeOr (Γ := ⦃φ 🡒 ψ⦄) (φ := φ) (ψ := A) d₁ d₂)).cast
+        (friedmanTranslationOfCoherent A φ hφ)
+        (negativeOr (Γ := ⦃φ 🡒 ψ⦄) (φ := φ) (ψ := A) d₁ d₂)).cast
   | ∀¹ φ, h =>
     allMap (φ := φ) (ψ := φ^[Rew.bShift ▹ A])
-      ((friedmanOfHasCoherentAntecedents (shift A) (free φ) (by simp_all)).cast
-        (by simp) (by simp [Semiformulaᵢ.free_friedman]))
+      ((friedmanTranslationOfHasCoherentAntecedents (shift A) (free φ) (by simp_all)).cast
+        (by simp) (by simp [Semiformulaᵢ.free_friedmanTranslation]))
   | ∃¹ φ, h =>
     exsMap (φ := φ) (ψ := φ^[Rew.bShift ▹ A])
-      ((friedmanOfHasCoherentAntecedents (shift A) (free φ) (by simp_all)).cast
-        (by simp) (by simp [Semiformulaᵢ.free_friedman]))
+      ((friedmanTranslationOfHasCoherentAntecedents (shift A) (free φ) (by simp_all)).cast
+        (by simp) (by simp [Semiformulaᵢ.free_friedmanTranslation]))
   termination_by φ => φ.complexity
 
 /-- The Friedman translation of a derivation, where an empty succedent becomes `A`.
 
 - [Fri78]
 - [TvD88] -/
-def friedman {Γ : LJ.Sequent L} {Ξ : LJ.Head L} :
+def friedmanTranslation {Γ : LJ.Sequent L} {Ξ : LJ.Head L} :
     Γ ⊢ᴸᴶ¹ Ξ → ∀ A : Propositionᵢ L, Γ.map (·^[A]) ⊢ᴸᴶ¹ some (Ξ.elim A (·^[A]))
   | identity R v, A => (eta (.rel R v ⋎ A)).cast (by simp)
   | cut (φ := φ) (Γ := Γ) (Δ := Δ) (Ξ := Ξ) dφ d, A =>
     (cut (φ := φ^[A]) (Γ := Γ.map (·^[A])) (Δ := Δ.map (·^[A]))
-      (Ξ := some (Ξ.elim A (·^[A]))) (dφ.friedman A) ((d.friedman A).cast (by simp))).cast
+      (Ξ := some (Ξ.elim A (·^[A]))) (dφ.friedmanTranslation A)
+      ((d.friedmanTranslation A).cast (by simp))).cast
       (by simp)
   | contraction (Γ := Γ) (φ := φ) d, A =>
     (contraction (Γ := Γ.map (·^[A])) (φ := φ^[A])
-      ((d.friedman A).cast (by simp) rfl)).cast (by simp) rfl
+      ((d.friedmanTranslation A).cast (by simp) rfl)).cast (by simp) rfl
   | weakening (Γ := Γ) (φ := φ) d, A =>
-    (weakening (Γ := Γ.map (·^[A])) (φ := φ^[A]) (d.friedman A)).cast (by simp) rfl
+    (weakening (Γ := Γ.map (·^[A])) (φ := φ^[A]) (d.friedmanTranslation A)).cast (by simp) rfl
   | weakeningRight (φ := φ) d, A =>
-    cutOne (φ := A) (Ξ := some (φ^[A])) (d.friedman A) (friedmanIntro A φ)
+    cutOne (φ := A) (Ξ := some (φ^[A])) (d.friedmanTranslation A) (friedmanTranslationIntro A φ)
   | verum, A =>
     (positiveImply (Γ := 0) (φ := A) (ψ := A) ((eta A).cast (by simp))).cast (by simp) rfl
   | falsum, A => (eta A).cast (by simp)
   | positiveImply (Γ := Γ) (φ := φ) (ψ := ψ) d, A =>
     (positiveImply (Γ := Γ.map (·^[A])) (φ := φ^[A]) (ψ := ψ^[A])
-      ((d.friedman A).cast (by simp))).cast (by simp)
+      ((d.friedmanTranslation A).cast (by simp))).cast (by simp)
   | negativeImply (Γ := Γ) (Δ := Δ) (Ξ := Ξ) (φ := φ) (ψ := ψ) dφ dψ, A =>
     (negativeImply (Γ := Γ.map (·^[A])) (Δ := Δ.map (·^[A]))
       (Ξ := some (Ξ.elim A (·^[A]))) (φ := φ^[A]) (ψ := ψ^[A])
-      (dφ.friedman A) ((dψ.friedman A).cast (by simp))).cast (by simp)
-  | positiveAnd dφ dψ, A => positiveAnd (dφ.friedman A) (dψ.friedman A)
+      (dφ.friedmanTranslation A) ((dψ.friedmanTranslation A).cast (by simp))).cast (by simp)
+  | positiveAnd dφ dψ, A => positiveAnd (dφ.friedmanTranslation A) (dψ.friedmanTranslation A)
   | negativeAnd (Γ := Γ) (Ξ := Ξ) (φ := φ) (ψ := ψ) d, A =>
     (negativeAnd (Γ := Γ.map (·^[A])) (Ξ := some (Ξ.elim A (·^[A])))
-      (φ := φ^[A]) (ψ := ψ^[A]) ((d.friedman A).cast (by simp))).cast (by simp)
-  | positiveOrLeft d, A => positiveOrLeft (d.friedman A)
-  | positiveOrRight d, A => positiveOrRight (d.friedman A)
+      (φ := φ^[A]) (ψ := ψ^[A]) ((d.friedmanTranslation A).cast (by simp))).cast (by simp)
+  | positiveOrLeft d, A => positiveOrLeft (d.friedmanTranslation A)
+  | positiveOrRight d, A => positiveOrRight (d.friedmanTranslation A)
   | negativeOr (Γ := Γ) (Ξ := Ξ) (φ := φ) (ψ := ψ) dφ dψ, A =>
     (negativeOr (Γ := Γ.map (·^[A])) (Ξ := some (Ξ.elim A (·^[A])))
       (φ := φ^[A]) (ψ := ψ^[A])
-      ((dφ.friedman A).cast (by simp)) ((dψ.friedman A).cast (by simp))).cast (by simp)
+      ((dφ.friedmanTranslation A).cast (by simp))
+      ((dψ.friedmanTranslation A).cast (by simp))).cast (by simp)
   | positiveForall (Γ := Γ) (φ := φ) d, A =>
     (positiveForall (Γ := Γ.map (·^[A])) (φ := φ^[Rew.bShift ▹ A])
-      ((d.friedman (shift A)).cast
+      ((d.friedmanTranslation (shift A)).cast
         (by simp [Rewriting.shifts, Multiset.map_map,
-          Semiformulaᵢ.shift_friedman])
-        (by simp [Semiformulaᵢ.free_friedman]))).cast
+          Semiformulaᵢ.shift_friedmanTranslation])
+        (by simp [Semiformulaᵢ.free_friedmanTranslation]))).cast
   | negativeForall (Γ := Γ) (Ξ := Ξ) (φ := φ) (t := t) d, A =>
     (negativeForall (Γ := Γ.map (·^[A])) (Ξ := some (Ξ.elim A (·^[A])))
       (φ := φ^[Rew.bShift ▹ A]) (t := t)
-      ((d.friedman A).cast (by simp [Semiformulaᵢ.subst_friedman]))).cast (by simp)
+      ((d.friedmanTranslation A).cast
+        (by simp [Semiformulaᵢ.subst_friedmanTranslation]))).cast (by simp)
   | positiveExists (Γ := Γ) (φ := φ) (t := t) d, A =>
     (positiveExists (Γ := Γ.map (·^[A])) (φ := φ^[Rew.bShift ▹ A]) (t := t)
-      ((d.friedman A).cast (by simp) (by simp [Semiformulaᵢ.subst_friedman]))).cast
+      ((d.friedmanTranslation A).cast (by simp)
+        (by simp [Semiformulaᵢ.subst_friedmanTranslation]))).cast
       (by simp)
   | negativeExists (Γ := Γ) (Ξ := Ξ) (φ := φ) d, A =>
     (negativeExists (Γ := Γ.map (·^[A])) (Ξ := some (Ξ.elim A (·^[A])))
       (φ := φ^[Rew.bShift ▹ A])
-      ((d.friedman (shift A)).cast
+      ((d.friedmanTranslation (shift A)).cast
         (by simp [Rewriting.shifts, Multiset.map_map,
-          Semiformulaᵢ.shift_friedman, Semiformulaᵢ.free_friedman])
-        (by cases Ξ <;> simp [Head.shift, Semiformulaᵢ.shift_friedman]))).cast (by simp)
+          Semiformulaᵢ.shift_friedmanTranslation, Semiformulaᵢ.free_friedmanTranslation])
+        (by cases Ξ <;> simp [Head.shift, Semiformulaᵢ.shift_friedmanTranslation]))).cast (by simp)
 
 end LJ.Derivation
 

@@ -16,12 +16,12 @@ empty succedent becomes `A`.
 
 - [Fri78]
 - [TvD88] -/
-theorem HeytingArithmetic.derivable_friedman (A : Propositionᵢ ℒₒᵣ) {Γ : LJ.Sequent ℒₒᵣ}
+theorem HeytingArithmetic.derivable_friedmanTranslation (A : Propositionᵢ ℒₒᵣ) {Γ : LJ.Sequent ℒₒᵣ}
     {Ξ : LJ.Head ℒₒᵣ} (h : Γ ⊢ᴵ[𝗛𝗔] Ξ) :
     Γ.map (·^[A]) ⊢ᴵ[𝗛𝗔] some (Ξ.elim A (·^[A])) :=
-  LJI.Derivable.friedman (fun A σ hσ ↦
+  LJI.Derivable.friedmanTranslation (fun A σ hσ ↦
     ⟨(LJI.Derivation.axm hσ).cutOne <| .ofLJ <|
-      LJ.Derivation.friedmanOfHasCoherentAntecedents A _
+      LJ.Derivation.friedmanTranslationOfHasCoherentAntecedents A _
         (by simpa using IntuitionisticPeanoMinus.hasCoherentAntecedents σ hσ)⟩)
     (fun _ _ _ ↦ trivial) h A
 

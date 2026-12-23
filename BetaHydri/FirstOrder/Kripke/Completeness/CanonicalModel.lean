@@ -10,6 +10,8 @@ public import BetaHydri.FirstOrder.Kripke.Completeness.Saturation
 
 namespace FFL.FirstOrder.Kripke.Canonical
 
+open scoped FFL.FirstOrder.KripkeStructure
+
 universe u
 
 variable {L : Language.{u}} (T : Theoryᵢ L)
@@ -99,8 +101,8 @@ lemma val_fvar (w : (model T).World) (t : SyntacticTerm L) :
 
 @[grind =]
 lemma forces_subst₁ {w : (model T).World} {φ : Semipropositionᵢ L 1} {t : SyntacticTerm L} :
-    (model T).Forces w ![t] Semiterm.fvar φ ↔
-      (model T).Forces w ![] Semiterm.fvar (φ/[t]) := by
+    w ⊩[![t]|Semiterm.fvar] φ ↔
+      w ⊩[![]|Semiterm.fvar] (φ/[t]) := by
   have h := Kripke.Structure.Forces.subst₁ (𝓚 := model T) (φ := φ) (stable w ![] Semiterm.fvar t)
   rw [val_fvar] at h
   exact h.symm
@@ -121,8 +123,8 @@ lemma exists_world [∀ k, Countable (L.Func k)] [∀ k, Countable (L.Rel k)] {C
 proposition belongs to its theory. -/
 @[grind =]
 theorem truth [∀ k, Countable (L.Func k)] [∀ k, Countable (L.Rel k)] [Nonempty (World T)]
-    (w : World T) {φ : Propositionᵢ L} (hφ : ∀ x ∈ φ.freeVariables, x ∈ w.consts) :
-    (model T).Forces w ![] Semiterm.fvar φ ↔ φ ∈ w.theory := by
+    (w : (model T).World) {φ : Propositionᵢ L} (hφ : ∀ x ∈ φ.freeVariables, x ∈ w.consts) :
+    w ⊩[![]|Semiterm.fvar] φ ↔ φ ∈ w.theory := by
   induction hn : φ.complexity using Nat.strong_induction_on generalizing φ w with
   | _ n ih =>
     subst hn

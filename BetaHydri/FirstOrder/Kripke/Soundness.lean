@@ -9,12 +9,14 @@ public import BetaHydri.FirstOrder.Kripke.Basic
 
 namespace FFL.FirstOrder.Kripke.Structure
 
+open scoped FFL.FirstOrder.KripkeStructure
+
 variable {L : Language} {𝓚 : Kripke.Structure L}
 
 /-- Soundness of `LJ` for Kripke forcing under an assignment into the domain of the world. -/
 theorem sound {Γ : LJ.Sequent L} {Ξ : LJ.Head L} :
     (d : Γ ⊢ᴸᴶ¹ Ξ) → (w : 𝓚) → (fv : ℕ → 𝓚.Carrier) → (∀ x, fv x ∈ 𝓚.Domain w) →
-      (∀ φ ∈ Γ, 𝓚.Forces w ![] fv φ) → Ξ.elim False (𝓚.Forces w ![] fv)
+      (∀ φ ∈ Γ, w ⊩[![]|fv] φ) → Ξ.elim False (w ⊩[![]|fv] ·)
   | .identity R v, w, fv, _, hΓ => hΓ _ (by simp)
   | .cut dφ d, w, fv, hfv, hΓ => by
     obtain ⟨hΓ, hΔ⟩ := Multiset.forall_mem_add.mp hΓ
@@ -64,7 +66,7 @@ theorem sound {Γ : LJ.Sequent L} {Ξ : LJ.Head L} :
     ⟨𝓚.val w ![] fv t, val_mem (by simp) hfv t,
       (Forces.subst₁ (stable_of_mem (by simp) hfv t)).mp (sound d w fv hfv hΓ)⟩
   | .negativeExists (φ := φ) (Ξ := Ξ) d, w, fv, hfv, hΓ => by
-    obtain ⟨x, hx, h⟩ : 𝓚.Forces w ![] fv (∃¹ φ) := hΓ _ (by simp)
+    obtain ⟨x, hx, h⟩ : w ⊩[![]|fv] (∃¹ φ) := hΓ _ (by simp)
     have hd := sound d w (x :>ₙ fv) (by rintro (i | i) <;> simp [hx, hfv]) (fun θ hθ ↦ by
       rcases Multiset.mem_add.mp hθ with hθ | hθ
       · obtain ⟨ψ, hψ, rfl⟩ := Multiset.mem_map.mp hθ

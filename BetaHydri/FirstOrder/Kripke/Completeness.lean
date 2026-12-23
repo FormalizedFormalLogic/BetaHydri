@@ -10,6 +10,8 @@ public import BetaHydri.FirstOrder.Kripke.Soundness
 
 namespace FFL.FirstOrder
 
+open scoped FFL.FirstOrder.KripkeStructure
+
 universe u
 
 open Kripke.Canonical
@@ -30,8 +32,8 @@ theorem Theoryᵢ.complete {L : Language.{u}} [∀ k, Countable (L.Func k)] [∀
     (by simpa using Set.infinite_univ) (Γ := Rewriting.emb '' T)
     (by rintro _ ⟨τ, -, rfl⟩; exact hfv τ) (fun τ hτ ↦ Set.mem_image_of_mem _ hτ) (hfv σ) hσ
   have : Nonempty (World T) := ⟨w₀⟩
-  have key : ∀ (w : World T) (τ : Sentenceᵢ L),
-      (model T).Forces w ![] Empty.elim τ ↔ (τ : Propositionᵢ L) ∈ w.theory := fun w τ ↦
+  have key : ∀ (w : (model T).World) (τ : Sentenceᵢ L),
+      w ⊩[![]|Empty.elim] τ ↔ (τ : Propositionᵢ L) ∈ w.theory := fun w τ ↦
     Kripke.Structure.Forces.emb.symm.trans <| truth w fun x hx ↦ (hfv τ x hx).elim
   have hT : model T ⊧* T := ⟨fun τ hτ w ↦ (key w τ).mpr (w.subset τ hτ)⟩
   exact hw₀ <| (key w₀ σ).mp <| h (model T) hT w₀

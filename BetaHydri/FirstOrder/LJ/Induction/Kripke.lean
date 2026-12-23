@@ -10,11 +10,13 @@ public import BetaHydri.FirstOrder.LJ.Induction.Schema
 
 namespace FFL.FirstOrder.Arithmetic.LJI
 
+open scoped FFL.FirstOrder.KripkeStructure
+
 /-- A Kripke model of `𝓢` forces the base theory and, at every world and under every assignment
 into its domain, the induction axiom of every formula of the induction class. -/
 def IsKripkeModel (𝓢 : LJI) (𝓚 : Kripke.Structure ℒₒᵣ) : Prop :=
   𝓚 ⊧* 𝓢.theory ∧ ∀ φ, 𝓢.inductionClass φ → ∀ (w : 𝓚) (fv : ℕ → 𝓚.Carrier),
-    (∀ x, fv x ∈ 𝓚.Domain w) → 𝓚.Forces w ![] fv (succIndᵢ φ)
+    (∀ x, fv x ∈ 𝓚.Domain w) → w ⊩[![]|fv] (succIndᵢ φ)
 
 /-- The Kripke models of `𝓢` are the Kripke models of its base theory together with the induction
 scheme of its induction class. -/

@@ -3,9 +3,11 @@ module -- shake: keep-all -- deprecated_module: ignore
 public import BetaHydri.FirstOrder.Arithmetic.HA.Basic
 public import BetaHydri.FirstOrder.Arithmetic.HA.Friedman
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke
+public import BetaHydri.FirstOrder.Arithmetic.HA.Sigma1
 public import BetaHydri.FirstOrder.Arithmetic.HA.Slash
 public import BetaHydri.FirstOrder.Arithmetic.Schemata
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Basic
+public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Decidable
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.NegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Numeral
 public import BetaHydri.FirstOrder.Arithmetic.iQ.Basic
@@ -29,6 +31,7 @@ public import BetaHydri.FirstOrder.LJ.Induction.Kripke
 public import BetaHydri.FirstOrder.LJ.Induction.Rewrite
 public import BetaHydri.FirstOrder.LJ.Induction.Schema
 public import BetaHydri.FirstOrder.LJ.ToClassical
+public import BetaHydri.FirstOrder.Syntax.Classical.ToIntuitionistic
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.BinderNotation
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.Coding
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.Eq

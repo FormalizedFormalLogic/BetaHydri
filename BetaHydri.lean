@@ -30,6 +30,7 @@ public import BetaHydri.FirstOrder.Kripke.Basic
 public import BetaHydri.FirstOrder.Kripke.Completeness
 public import BetaHydri.FirstOrder.Kripke.Completeness.CanonicalModel
 public import BetaHydri.FirstOrder.Kripke.Completeness.Saturation
+public import BetaHydri.FirstOrder.Kripke.Pruning
 public import BetaHydri.FirstOrder.Kripke.Soundness
 public import BetaHydri.FirstOrder.Kripke.Truth
 public import BetaHydri.FirstOrder.LJ.Derivable

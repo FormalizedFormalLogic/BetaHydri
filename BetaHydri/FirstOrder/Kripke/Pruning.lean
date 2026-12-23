@@ -18,13 +18,13 @@ namespace Kripke.Structure
 
 open scoped FFL.FirstOrder.KripkeStructure
 
-variable {L : Language} {𝓚 : Kripke.Structure L} {ξ : Type*} {n : ℕ} {w v : 𝓚}
-  {bv : Fin n → 𝓚.Carrier} {fv : ξ → 𝓚.Carrier}
+variable {L : Language} {K : Kripke.Structure L} {ξ : Type*} {n : ℕ} {w v : K}
+  {bv : Fin n → K.Carrier} {fv : ξ → K.Carrier}
 
 namespace Forces
 
 @[simp, grind =]
-lemma bShift {A : Semiformulaᵢ L ξ n} {x : 𝓚.Carrier} :
+lemma bShift {A : Semiformulaᵢ L ξ n} {x : K.Carrier} :
     w ⊩[x :> bv|fv] (Rew.bShift ▹ A) ↔ w ⊩[bv|fv] A := by
   apply (rew (fun i ↦ by simp) fun y ↦ by simp).trans
   apply iff_of_eq
@@ -55,7 +55,7 @@ lemma friedmanTranslation_of_forall_le {A φ : Semiformulaᵢ L ξ n}
     intro v hv x _
     exact ih fun u hu ↦ bShift.mpr <| h u (hu.trans hv)
   | hExs φ ih =>
-    obtain ⟨x, hx⟩ := 𝓚.domain_nonempty w
+    obtain ⟨x, hx⟩ := K.domain_nonempty w
     exact ⟨x, hx, ih fun u hu ↦ bShift.mpr <| h u hu⟩
 
 end Forces
@@ -69,22 +69,22 @@ lemma bShift_subst_nil (F : Semiformulaᵢ L ξ 0) :
   · exact x.elim0
   · simp [Rew.comp_app]
 
-/-- The pruning of `𝓚` at `w` by the sentence `F` with parameters: the worlds accessible from `w`
-which do not force `F`, with the domains and structures of `𝓚`.
+/-- The pruning of `K` at `w` by the sentence `F` with parameters: the worlds accessible from `w`
+which do not force `F`, with the domains and structures of `K`.
 
 - [vDMKV86] -/
-def prune (𝓚 : Kripke.Structure L) (w : 𝓚) (F : Semiformulaᵢ L ξ 0) (fv : ξ → 𝓚.Carrier)
+def prune (K : Kripke.Structure L) (w : K) (F : Semiformulaᵢ L ξ 0) (fv : ξ → K.Carrier)
     (h : ¬w ⊩[![]|fv] F) : Kripke.Structure L where
-  World := {v : 𝓚 // v ≤ w ∧ ¬v ⊩[![]|fv] F}
+  World := {v : K // v ≤ w ∧ ¬v ⊩[![]|fv] F}
   nonempty := ⟨⟨w, le_rfl, h⟩⟩
-  Carrier := 𝓚.Carrier
-  Domain v := 𝓚.Domain v.val
-  domain_nonempty v := 𝓚.domain_nonempty v.val
-  domain_antimonotone h := 𝓚.domain_antimonotone h
-  str v := 𝓚.str v.val
-  func_mem v _ f _ hx := 𝓚.func_mem v.val f hx
-  func_eq h _ f _ hx := 𝓚.func_eq h f hx
-  rel_monotone h _ R _ hx := 𝓚.rel_monotone h R hx
+  Carrier := K.Carrier
+  Domain v := K.Domain v.val
+  domain_nonempty v := K.domain_nonempty v.val
+  domain_antimonotone h := K.domain_antimonotone h
+  str v := K.str v.val
+  func_mem v _ f _ hx := K.func_mem v.val f hx
+  func_eq h _ f _ hx := K.func_eq h f hx
+  rel_monotone h _ R _ hx := K.rel_monotone h R hx
 
 variable {F : Semiformulaᵢ L ξ 0} {h : ¬w ⊩[![]|fv] F}
 
@@ -92,8 +92,8 @@ variable {F : Semiformulaᵢ L ξ 0} {h : ¬w ⊩[![]|fv] F}
 
 - [vDMKV86] -/
 @[grind =]
-theorem forces_prune_iff (hfv : ∀ x, fv x ∈ 𝓚.Domain w) {v : 𝓚.prune w F fv h}
-    {φ : Semiformulaᵢ L ξ n} {bv : Fin n → 𝓚.Carrier} :
+theorem forces_prune_iff (hfv : ∀ x, fv x ∈ K.Domain w) {v : K.prune w F fv h}
+    {φ : Semiformulaᵢ L ξ n} {bv : Fin n → K.Carrier} :
     v ⊩[bv|fv] φ ↔ v.val ⊩[bv|fv] φ^[Rew.subst ![] ▹ F] := by
   induction φ using Semiformulaᵢ.rec' generalizing v with
   | hRel R t =>
@@ -108,8 +108,8 @@ theorem forces_prune_iff (hfv : ∀ x, fv x ∈ 𝓚.Domain w) {v : 𝓚.prune w
       · apply Forces.friedmanTranslation_of_forall_le
         intro t ht
         exact Forces.subst_nil.mpr <| Forces.monotone (fun i ↦ i.elim0)
-          (fun x ↦ 𝓚.domain_antimonotone (hu.trans v.property.1) (hfv x)) hF ht
-      · let u' : 𝓚.prune w F fv h := ⟨u, hu.trans v.property.1, hF⟩
+          (fun x ↦ K.domain_antimonotone (hu.trans v.property.1) (hfv x)) hF ht
+      · let u' : K.prune w F fv h := ⟨u, hu.trans v.property.1, hF⟩
         exact ihψ.mp <| H u' hu <| ihφ.mpr hφ
     · intro H u hu hφ
       exact ihψ.mpr <| H u.val hu <| ihφ.mp hφ
@@ -121,8 +121,8 @@ theorem forces_prune_iff (hfv : ∀ x, fv x ∈ 𝓚.Domain w) {v : 𝓚.prune w
       · apply Forces.friedmanTranslation_of_forall_le
         intro t ht
         exact Forces.subst_nil.mpr <| Forces.monotone (fun i ↦ i.elim0)
-          (fun x ↦ 𝓚.domain_antimonotone (hu.trans v.property.1) (hfv x)) hF ht
-      · let u' : 𝓚.prune w F fv h := ⟨u, hu.trans v.property.1, hF⟩
+          (fun x ↦ K.domain_antimonotone (hu.trans v.property.1) (hfv x)) hF ht
+      · let u' : K.prune w F fv h := ⟨u, hu.trans v.property.1, hF⟩
         exact ih.mp <| H u' hu x hx
     · intro H u hu x hx
       exact ih.mpr <| H u.val hu x hx
@@ -133,7 +133,7 @@ theorem forces_prune_iff (hfv : ∀ x, fv x ∈ 𝓚.Domain w) {v : 𝓚.prune w
 /-- Forcing of a formula without bound variables in the pruning is forcing of its Friedman
 translation by `F` in the original model. -/
 @[grind =]
-lemma forces_prune_iff_zero (hfv : ∀ x, fv x ∈ 𝓚.Domain w) {v : 𝓚.prune w F fv h}
+lemma forces_prune_iff_zero (hfv : ∀ x, fv x ∈ K.Domain w) {v : K.prune w F fv h}
     {φ : Semiformulaᵢ L ξ 0} :
     v ⊩[![]|fv] φ ↔ v.val ⊩[![]|fv] φ^[F] := by
   have : (Rew.subst ![] ▹ F : Semiformulaᵢ L ξ 0) = F :=

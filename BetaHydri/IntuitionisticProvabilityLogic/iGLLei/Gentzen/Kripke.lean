@@ -22,11 +22,9 @@ namespace iGLLei
 
 namespace Gentzen
 
-variable {α : Type*} [DecidableEq α] {S : Sequent α} {T : LayeredSequent 2 α}
+variable {α : Type*} [DecidableEq α] {Γ Δ : FormulaFinset α} {κ : Type*}
 
-/-- A derivable sequent of level `0` is forced at every world, and one of level `1` at every world
-with a `⊏`-predecessor. -/
-theorem sound_world {κ : Type*} (M : Kripke.Model κ α) [M.IsGL] [M.IsGathering]
+private lemma sound_aux (M : Kripke.Model κ α) [M.IsGL] [M.IsGathering] {T : LayeredSequent 2 α}
     (h : ⊢ᴳ[𝐢𝐆𝐋𝐋𝐞𝐢] T) : ∀ x : M.World, (T.level = 1 → ∃ w, w ⊏ x) → x ⊩ T.toSequent := by
   induction h with
   | axm => exact fun _ _ ↦ forcesSequent_axm
@@ -60,8 +58,19 @@ theorem sound_world {κ : Type*} (M : Kripke.Model κ α) [M.IsGL] [M.IsGatherin
     exact ih x hx <| (Finset.forall_mem_insert _ _ _).mpr
       ⟨fun y Rxy ↦ (hΓ _ hB).mono (IsGathering.gathering Rwx Rxy), hΓ⟩
 
-theorem sound {κ : Type*} (M : Kripke.Model κ α) [M.IsGL] [M.IsGathering]
-    (h : ⊢ᴳ[𝐢𝐆𝐋𝐋𝐞𝐢] ⟨S, 0⟩) : M ⊧ S := fun x ↦ sound_world M h x (by simp)
+/-- A derivable sequent of level `0` is forced at every world. -/
+theorem sound_free (M : Kripke.Model κ α) [M.IsGL] [M.IsGathering] (h : ⊢ᴳ[𝐢𝐆𝐋𝐋𝐞𝐢] Γ ⟹[0] Δ)
+    (x : M.World) : x ⊩ (Γ ⟹ Δ) :=
+  sound_aux M h x (by simp)
+
+/-- A derivable sequent of level `1` is forced at every world with a `⊏`-predecessor. -/
+theorem sound_gathered (M : Kripke.Model κ α) [M.IsGL] [M.IsGathering]
+    (h : ⊢ᴳ[𝐢𝐆𝐋𝐋𝐞𝐢] Γ ⟹[1] Δ) {w x : M.World} (hwx : w ⊏ x) : x ⊩ (Γ ⟹ Δ) :=
+  sound_aux M h x fun _ ↦ ⟨w, hwx⟩
+
+theorem sound (M : Kripke.Model κ α) [M.IsGL] [M.IsGathering] (h : ⊢ᴳ[𝐢𝐆𝐋𝐋𝐞𝐢] Γ ⟹[0] Δ) :
+    M ⊧ (Γ ⟹ Δ) :=
+  sound_free M h
 
 end Gentzen
 
@@ -125,11 +134,11 @@ instance : Finite (SaturatedSequent BS) :=
               S.level))
     (fun _ _ h ↦ ext (congrArg (·.1.val) h) (congrArg (·.2.1.val) h) (congrArg (·.2.2) h))
 
-lemma lindenbaum {ℓ : Fin 2} {S₀ : Sequent α} (h₀ : ⊬ᴳ[𝐢𝐆𝐋𝐋𝐞𝐢] ⟨S₀, ℓ⟩)
-    (hS₀ : S₀.ant ∪ S₀.suc ⊆ closure BS) :
-    ∃ S : SaturatedSequent BS, S₀ ⊆ S.toSequent ∧ S.level = ℓ := by
+lemma lindenbaum {ℓ : Fin 2} {Γ₀ Δ₀ : FormulaFinset α} (h₀ : ⊬ᴳ[𝐢𝐆𝐋𝐋𝐞𝐢] Γ₀ ⟹[ℓ] Δ₀)
+    (hS₀ : Γ₀ ∪ Δ₀ ⊆ closure BS) :
+    ∃ S : SaturatedSequent BS, (Γ₀ ⟹ Δ₀) ⊆ S.toSequent ∧ S.level = ℓ := by
   obtain ⟨S, h₁, h₂, h₃, h₄, h₅⟩ := Sequent.exists_saturated (Gentzen.isPropClosed ℓ)
-    (fun _ hB _ hC ↦ mem_closure_subfmls hB hC) h₀ hS₀
+    (fun _ hB _ hC ↦ mem_closure_subfmls hB hC) (S₀ := Γ₀ ⟹ Δ₀) h₀ hS₀
   refine ⟨⟨⟨S, ℓ⟩, h₃, h₄, h₂, fun hℓ B hB hBU ↦ ?_⟩, h₁, rfl⟩
   obtain rfl : ℓ = 1 := hℓ
   by_contra h
@@ -243,19 +252,21 @@ namespace Gentzen
 
 universe u
 
-variable {α : Type u} [DecidableEq α] {S : Sequent α}
+variable {α : Type u} [DecidableEq α] {Γ Δ : FormulaFinset α}
 
 theorem complete
-    (h : ∀ {κ : Type u} (M : Kripke.Model κ α), [M.IsFiniteGL] → [M.IsGathering] → M ⊧ S) :
-    ⊢ᴳ[𝐢𝐆𝐋𝐋𝐞𝐢] ⟨S, 0⟩ := by
+    (h : ∀ {κ : Type u} (M : Kripke.Model κ α), [M.IsFiniteGL] → [M.IsGathering] → M ⊧ (Γ ⟹ Δ)) :
+    ⊢ᴳ[𝐢𝐆𝐋𝐋𝐞𝐢] Γ ⟹[0] Δ := by
   by_contra hS
-  have hsub : S.ant ∪ S.suc ⊆ closure S := Sequent.subset_subfmls.trans subfmls_subset_closure
-  obtain ⟨x, hS₀, -⟩ := lindenbaum (BS := S) hS hsub
-  obtain ⟨D, hD, hxD⟩ := h (countermodel S) x (fun C hC ↦ countermodel.truthlemma.1 (hS₀.ant hC))
+  have hsub : Γ ∪ Δ ⊆ closure (Γ ⟹ Δ) :=
+    (Sequent.subset_subfmls (S := Γ ⟹ Δ)).trans subfmls_subset_closure
+  obtain ⟨x, hS₀, -⟩ := lindenbaum hS hsub
+  obtain ⟨D, hD, hxD⟩ :=
+    h (countermodel (Γ ⟹ Δ)) x (fun C hC ↦ countermodel.truthlemma.1 (hS₀.ant hC))
   exact countermodel.truthlemma.2 (hS₀.suc hD) hxD
 
-lemma iff_valid : ⊢ᴳ[𝐢𝐆𝐋𝐋𝐞𝐢] ⟨S, 0⟩ ↔
-    ∀ {κ : Type u} (M : Kripke.Model κ α), [M.IsFiniteGL] → [M.IsGathering] → M ⊧ S :=
+lemma iff_valid : ⊢ᴳ[𝐢𝐆𝐋𝐋𝐞𝐢] Γ ⟹[0] Δ ↔
+    ∀ {κ : Type u} (M : Kripke.Model κ α), [M.IsFiniteGL] → [M.IsGathering] → M ⊧ (Γ ⟹ Δ) :=
   ⟨fun h _ M _ _ ↦ sound M h, complete⟩
 
 end Gentzen

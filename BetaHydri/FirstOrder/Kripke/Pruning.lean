@@ -23,21 +23,6 @@ variable {L : Language} {K : Kripke.Structure L} {ξ : Type*} {n : ℕ} {w v : K
 
 namespace Forces
 
-@[simp, grind =]
-lemma bShift {A : Semiformulaᵢ L ξ n} {x : K.Carrier} :
-    w ⊩[x :> bv|fv] (Rew.bShift ▹ A) ↔ w ⊩[bv|fv] A := by
-  apply (rew (fun i ↦ by simp) fun y ↦ by simp).trans
-  apply iff_of_eq
-  congr 1
-
-@[simp, grind =]
-lemma subst_nil {F : Semiformulaᵢ L ξ 0} :
-    w ⊩[bv|fv] (Rew.subst ![] ▹ F) ↔ w ⊩[![]|fv] F := by
-  apply (rew (fun i ↦ i.elim0) fun y ↦ by simp).trans
-  apply iff_of_eq
-  congr 1
-  exact Subsingleton.elim _ _
-
 /-- If every world accessible from `w` forces `A`, then `w` forces every Friedman translation by
 `A`. -/
 @[grind .]
@@ -60,22 +45,13 @@ lemma friedmanTranslation_of_forall_le {A φ : Semiformulaᵢ L ξ n}
 
 end Forces
 
-@[simp, grind =]
-lemma bShift_subst_nil (F : Semiformulaᵢ L ξ 0) :
-    Rew.bShift ▹ (Rew.subst ![] ▹ F : Semiformulaᵢ L ξ n) = Rew.subst ![] ▹ F := by
-  rw [← TransitiveRewriting.comp_app]
-  congr 2
-  ext x
-  · exact x.elim0
-  · simp [Rew.comp_app]
-
 /-- The pruning of `K` at `w` by the sentence `F` with parameters: the worlds accessible from `w`
 which do not force `F`, with the domains and structures of `K`.
 
 - [vDMKV86] -/
 def prune (K : Kripke.Structure L) (w : K) (F : Semiformulaᵢ L ξ 0) (fv : ξ → K.Carrier)
-    (h : ¬w ⊩[![]|fv] F) : Kripke.Structure L where
-  World := {v : K // v ≤ w ∧ ¬v ⊩[![]|fv] F}
+    (h : w ⊮[![]|fv] F) : Kripke.Structure L where
+  World := {v : K // v ≤ w ∧ v ⊮[![]|fv] F}
   nonempty := ⟨⟨w, le_rfl, h⟩⟩
   Carrier := K.Carrier
   Domain v := K.Domain v.val
@@ -86,7 +62,7 @@ def prune (K : Kripke.Structure L) (w : K) (F : Semiformulaᵢ L ξ 0) (fv : ξ 
   func_eq h _ f _ hx := K.func_eq h f hx
   rel_monotone h _ R _ hx := K.rel_monotone h R hx
 
-variable {F : Semiformulaᵢ L ξ 0} {h : ¬w ⊩[![]|fv] F}
+variable {F : Semiformulaᵢ L ξ 0} {h : w ⊮[![]|fv] F}
 
 /-- Forcing in the pruning is forcing of Friedman's translation in the original model.
 
@@ -114,7 +90,7 @@ theorem forces_prune_iff (hfv : ∀ x, fv x ∈ K.Domain w) {v : K.prune w F fv 
     · intro H u hu hφ
       exact ihψ.mpr <| H u.val hu <| ihφ.mp hφ
   | hAll φ ih =>
-    rw [Semiformulaᵢ.friedmanTranslation_all, bShift_subst_nil]
+    rw [Semiformulaᵢ.friedmanTranslation_all, Semiformulaᵢ.bShift_subst_nil]
     constructor
     · intro H u hu x hx
       by_cases hF : u ⊩[![]|fv] F
@@ -127,7 +103,7 @@ theorem forces_prune_iff (hfv : ∀ x, fv x ∈ K.Domain w) {v : K.prune w F fv 
     · intro H u hu x hx
       exact ih.mpr <| H u.val hu x hx
   | hExs φ ih =>
-    rw [Semiformulaᵢ.friedmanTranslation_exs, bShift_subst_nil]
+    rw [Semiformulaᵢ.friedmanTranslation_exs, Semiformulaᵢ.bShift_subst_nil]
     exact exists_congr fun x ↦ and_congr_right fun _ ↦ ih
 
 /-- Forcing of a formula without bound variables in the pruning is forcing of its Friedman

@@ -5,6 +5,7 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionisti
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Coding
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Functions
 public import BetaHydri.FirstOrder.Arithmetic.HA.Basic
+public import BetaHydri.FirstOrder.Arithmetic.HA.Conservativity
 public import BetaHydri.FirstOrder.Arithmetic.HA.Friedman
 public import BetaHydri.FirstOrder.Arithmetic.HA.Slash
 public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.Basic
@@ -17,6 +18,7 @@ public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.Rewrite
 public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.Schema
 public import BetaHydri.FirstOrder.Arithmetic.Schemata
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Basic
+public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Decidable
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.NegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Numeral
 public import BetaHydri.FirstOrder.Arithmetic.iQ.Basic
@@ -33,6 +35,7 @@ public import BetaHydri.FirstOrder.LJ.Entailment
 public import BetaHydri.FirstOrder.LJ.Friedman
 public import BetaHydri.FirstOrder.LJ.GödelGentzen
 public import BetaHydri.FirstOrder.LJ.ToClassical
+public import BetaHydri.FirstOrder.Syntax.Classical.ToIntuitionistic
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.BinderNotation
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.Coding
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.Eq

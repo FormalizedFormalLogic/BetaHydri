@@ -1,5 +1,6 @@
 module
 
+public import BetaHydri.FirstOrder.Arithmetic.Basic
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.Eq
 public import Foundation.FirstOrder.Arithmetic.PeanoMinus.Basic
 
@@ -54,7 +55,7 @@ inductive IsIntuitionisticPeanoMinusAxiom : Sentenceᵢ ℒₒᵣ → Prop
   | ltTrans : IsIntuitionisticPeanoMinusAxiom IntuitionisticPeanoMinus.Axiom.ltTrans
   | ltTri : IsIntuitionisticPeanoMinusAxiom IntuitionisticPeanoMinus.Axiom.ltTri
 
-def IntuitionisticPeanoMinus : Theoryᵢ ℒₒᵣ := {σ | IsIntuitionisticPeanoMinusAxiom σ}
+def IntuitionisticPeanoMinus : ArithmeticTheoryᵢ := {σ | IsIntuitionisticPeanoMinusAxiom σ}
 
 notation "𝗶𝗣𝗔⁻" => IntuitionisticPeanoMinus
 

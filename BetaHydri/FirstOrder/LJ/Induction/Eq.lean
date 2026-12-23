@@ -66,6 +66,65 @@ lemma mp (h : Γ ⊢ᴵ[𝓢] some (φ 🡒 ψ)) (h' : Γ ⊢ᴵ[𝓢] some φ) 
     exact ⟨(Derivation.negativeImply (Δ := 0) d e).cast (by simp) rfl⟩
   exact h.cut d
 
+@[grind .]
+lemma of_mem (h : φ ∈ Γ) : Γ ⊢ᴵ[𝓢] some φ := by
+  obtain ⟨Δ, rfl⟩ := Multiset.exists_cons_of_mem h
+  rw [← Multiset.add_atom_eq_cons]
+  exact assumption _ _
+
+@[grind →]
+lemma cutOne (h : Γ ⊢ᴵ[𝓢] some φ) (h' : ⦃φ⦄ ⊢ᴵ[𝓢] Ξ) : Γ ⊢ᴵ[𝓢] Ξ := by
+  obtain ⟨d⟩ := h
+  exact h'.map d.cutOne
+
+@[grind →]
+lemma imply_intro (h : Γ + ⦃φ⦄ ⊢ᴵ[𝓢] some ψ) : Γ ⊢ᴵ[𝓢] some (φ 🡒 ψ) :=
+  h.map .positiveImply
+
+@[grind →]
+lemma and_intro (h₁ : Γ ⊢ᴵ[𝓢] some φ) (h₂ : Γ ⊢ᴵ[𝓢] some ψ) : Γ ⊢ᴵ[𝓢] some (φ ⋏ ψ) :=
+  have ⟨d₁⟩ := h₁
+  have ⟨d₂⟩ := h₂
+  ⟨d₁.positiveAnd d₂⟩
+
+@[grind →]
+lemma and_left (h : Γ ⊢ᴵ[𝓢] some (φ ⋏ ψ)) : Γ ⊢ᴵ[𝓢] some φ :=
+  h.trans_lj (LJ.Derivation.andLeft (LJ.Derivation.eta _))
+
+@[grind →]
+lemma and_right (h : Γ ⊢ᴵ[𝓢] some (φ ⋏ ψ)) : Γ ⊢ᴵ[𝓢] some ψ :=
+  h.trans_lj (LJ.Derivation.andRight (LJ.Derivation.eta _))
+
+@[grind .]
+lemma or_intro_left (h : Γ ⊢ᴵ[𝓢] some φ) : Γ ⊢ᴵ[𝓢] some (φ ⋎ ψ) :=
+  h.map .positiveOrLeft
+
+@[grind .]
+lemma or_intro_right (h : Γ ⊢ᴵ[𝓢] some ψ) : Γ ⊢ᴵ[𝓢] some (φ ⋎ ψ) :=
+  h.map .positiveOrRight
+
+@[grind →]
+lemma or_elim {χ : Propositionᵢ ℒₒᵣ} (h : Γ ⊢ᴵ[𝓢] some (φ ⋎ ψ))
+    (h₁ : Γ + ⦃φ⦄ ⊢ᴵ[𝓢] some χ) (h₂ : Γ + ⦃ψ⦄ ⊢ᴵ[𝓢] some χ) : Γ ⊢ᴵ[𝓢] some χ := by
+  obtain ⟨d₁⟩ := h₁
+  obtain ⟨d₂⟩ := h₂
+  exact h.cut ⟨d₁.negativeOr d₂⟩
+
+@[grind →]
+lemma all_intro {φ : Semipropositionᵢ ℒₒᵣ 1} (h : Γ⁺ ⊢ᴵ[𝓢] some (free φ)) :
+    Γ ⊢ᴵ[𝓢] some (∀¹ φ) :=
+  h.map .positiveForall
+
+@[grind .]
+lemma all_elim {φ : Semipropositionᵢ ℒₒᵣ 1} (h : Γ ⊢ᴵ[𝓢] some (∀¹ φ))
+    (t : SyntacticTerm ℒₒᵣ) : Γ ⊢ᴵ[𝓢] some (φ/[t]) :=
+  h.trans_lj <| LJ.Derivation.specialize (LJ.Derivation.eta _) t
+
+@[grind →]
+lemma exs_intro {φ : Semipropositionᵢ ℒₒᵣ 1} (t : SyntacticTerm ℒₒᵣ)
+    (h : Γ ⊢ᴵ[𝓢] some (φ/[t])) : Γ ⊢ᴵ[𝓢] some (∃¹ φ) :=
+  h.map .positiveExists
+
 lemma shift [RewriteClosedᵢ 𝓢.inductionClass] (h : Γ ⊢ᴵ[𝓢] Ξ) : Γ⁺ ⊢ᴵ[𝓢] LJ.Head.shift Ξ := by
   have e : LJ.Head.rewrite (fun x ↦ &(x + 1)) Ξ = LJ.Head.shift Ξ := by cases Ξ <;> rfl
   rw [← e]

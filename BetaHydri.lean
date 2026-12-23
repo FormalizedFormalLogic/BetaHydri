@@ -1,6 +1,7 @@
 module -- shake: keep-all -- deprecated_module: ignore
 
 public import BetaHydri.FirstOrder.Arithmetic.HA.Basic
+public import BetaHydri.FirstOrder.Arithmetic.HA.Friedman
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke
 public import BetaHydri.FirstOrder.Arithmetic.HA.Slash
 public import BetaHydri.FirstOrder.Arithmetic.Schemata
@@ -17,10 +18,12 @@ public import BetaHydri.FirstOrder.Kripke.Completeness.CanonicalModel
 public import BetaHydri.FirstOrder.Kripke.Completeness.Saturation
 public import BetaHydri.FirstOrder.Kripke.Soundness
 public import BetaHydri.FirstOrder.LJ.Derivable
+public import BetaHydri.FirstOrder.LJ.Friedman
 public import BetaHydri.FirstOrder.LJ.GödelGentzen
 public import BetaHydri.FirstOrder.LJ.Induction.Basic
 public import BetaHydri.FirstOrder.LJ.Induction.Entailment
 public import BetaHydri.FirstOrder.LJ.Induction.Eq
+public import BetaHydri.FirstOrder.LJ.Induction.Friedman
 public import BetaHydri.FirstOrder.LJ.Induction.GödelGentzen
 public import BetaHydri.FirstOrder.LJ.Induction.Kripke
 public import BetaHydri.FirstOrder.LJ.Induction.Rewrite
@@ -30,6 +33,7 @@ public import BetaHydri.FirstOrder.Syntax.Intuitionistic.BinderNotation
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.Coding
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.Eq
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.FreeVariables
+public import BetaHydri.FirstOrder.Syntax.Intuitionistic.Friedman
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.Open
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.ToClassical
 public import BetaHydri.FirstOrder.Tarski.Intuitionistic

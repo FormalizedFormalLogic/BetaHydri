@@ -1,10 +1,18 @@
 module -- shake: keep-all -- deprecated_module: ignore
 
+public import BetaHydri.FirstOrder.Arithmetic.Basic
 public import BetaHydri.FirstOrder.Arithmetic.HA.Basic
 public import BetaHydri.FirstOrder.Arithmetic.HA.Friedman
-public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke
 public import BetaHydri.FirstOrder.Arithmetic.HA.Sigma1
 public import BetaHydri.FirstOrder.Arithmetic.HA.Slash
+public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.Basic
+public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.Entailment
+public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.Eq
+public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.Friedman
+public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.GödelGentzen
+public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.Kripke
+public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.Rewrite
+public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.Schema
 public import BetaHydri.FirstOrder.Arithmetic.Schemata
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Basic
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Decidable
@@ -20,16 +28,9 @@ public import BetaHydri.FirstOrder.Kripke.Completeness.CanonicalModel
 public import BetaHydri.FirstOrder.Kripke.Completeness.Saturation
 public import BetaHydri.FirstOrder.Kripke.Soundness
 public import BetaHydri.FirstOrder.LJ.Derivable
+public import BetaHydri.FirstOrder.LJ.Entailment
 public import BetaHydri.FirstOrder.LJ.Friedman
 public import BetaHydri.FirstOrder.LJ.GödelGentzen
-public import BetaHydri.FirstOrder.LJ.Induction.Basic
-public import BetaHydri.FirstOrder.LJ.Induction.Entailment
-public import BetaHydri.FirstOrder.LJ.Induction.Eq
-public import BetaHydri.FirstOrder.LJ.Induction.Friedman
-public import BetaHydri.FirstOrder.LJ.Induction.GödelGentzen
-public import BetaHydri.FirstOrder.LJ.Induction.Kripke
-public import BetaHydri.FirstOrder.LJ.Induction.Rewrite
-public import BetaHydri.FirstOrder.LJ.Induction.Schema
 public import BetaHydri.FirstOrder.LJ.ToClassical
 public import BetaHydri.FirstOrder.Syntax.Classical.ToIntuitionistic
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.BinderNotation

@@ -2,7 +2,7 @@ module
 
 public import BetaHydri.FirstOrder.Arithmetic.HA.Basic
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Decidable
-public import BetaHydri.FirstOrder.LJ.Induction.Eq
+public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.Eq
 public import BetaHydri.FirstOrder.Syntax.Classical.ToIntuitionistic
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.Friedman
 public import Foundation.FirstOrder.Arithmetic.Basic.Hierarchy
@@ -12,27 +12,29 @@ public import Foundation.FirstOrder.LJ.GoedelGentzen
 /-!
 # Translations of `Σ₁` formulas in `𝗛𝗔`
 
-`𝗛𝗔` moves a double negation relativized to `A` out of a bounded universal quantifier, and derives
-`(φⁱ 🡒 A) 🡒 A` from the Friedman translation of the negative translation of a `Σ₁` formula `φ`.
+The system `𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]` of `𝗛𝗔` moves a double negation relativized to `A` out of a
+bounded universal quantifier, and derives `(φⁱ 🡒 A) 🡒 A` from the Friedman translation of the
+negative translation of a `Σ₁` formula `φ`.
 -/
 
 namespace FFL.FirstOrder.Arithmetic
 
-open Semiformulaᵢ Rewriting LawfulSyntacticRewriting LJI
+open Semiformulaᵢ Rewriting LawfulSyntacticRewriting InductionCalculus
 
 namespace HeytingArithmetic
 
 /-! ## Instances of the facts about `𝗶𝗣𝗔⁻` -/
 
-private lemma equality_subset_theory : 𝗘𝗤ᵢ ℒₒᵣ ⊆ 𝗛𝗔.theory := fun σ h ↦ .equal σ h
+private lemma equality_subset_theory : 𝗘𝗤ᵢ ℒₒᵣ ⊆ (𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]).theory :=
+  fun σ h ↦ .equal σ h
 
 private lemma derivable_of_provable_allClosure {k : ℕ} {φ : Semisentenceᵢ ℒₒᵣ k}
     (h : 𝗶𝗣𝗔⁻ ⊢ ∀¹* φ) (Γ : LJ.Sequent ℒₒᵣ) (w : Fin k → SyntacticTerm ℒₒᵣ) :
-    Γ ⊢ᴵ[𝗛𝗔] some ((Rewriting.emb φ : Semipropositionᵢ ℒₒᵣ k) ⇜ w) := by
-  have h' : 0 ⊢ᴵ[𝗛𝗔] some (∀¹* (Rewriting.emb φ : Semipropositionᵢ ℒₒᵣ k)) := by
-    unfold HeytingArithmetic
-    simpa using LJI.provable_iff_derivable.mp <|
-      LJI.provable_of_provable (D := fun _ ↦ True) h
+    Γ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some ((Rewriting.emb φ : Semipropositionᵢ ℒₒᵣ k) ⇜ w) := by
+  have h' : 0 ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]]
+      some (∀¹* (Rewriting.emb φ : Semipropositionᵢ ℒₒᵣ k)) := by
+    simpa using InductionCalculus.provable_iff_derivable.mp <|
+      InductionCalculus.provable_of_provable (D := fun _ ↦ True) h
   exact (h'.subst_of_allClosure w).of_empty Γ
 
 private lemma swap_eq (v : Fin 2 → SyntacticTerm ℒₒᵣ) :
@@ -43,43 +45,46 @@ private lemma swap_eq (v : Fin 2 → SyntacticTerm ℒₒᵣ) :
 
 private lemma derivable_rel_or_not_rel {k : ℕ} (r : (ℒₒᵣ).Rel k)
     (v : Fin k → SyntacticTerm ℒₒᵣ) (Γ : LJ.Sequent ℒₒᵣ) :
-    Γ ⊢ᴵ[𝗛𝗔] some (rel r v ⋎ ∼rel r v) := by
+    Γ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some (rel r v ⋎ ∼rel r v) := by
   cases r with
   | eq =>
     rw [show v = ![v 0, v 1] from Matrix.fun_eq_vec_two v]
-    change Γ ⊢ᴵ[𝗛𝗔] some (rel Language.Eq.eq ![v 0, v 1] ⋎ ∼rel Language.Eq.eq ![v 0, v 1])
+    change Γ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]]
+        some (rel Language.Eq.eq ![v 0, v 1] ⋎ ∼rel Language.Eq.eq ![v 0, v 1])
     have := derivable_of_provable_allClosure (k := 2) (φ := ᵢ“y x. x = y ∨ ¬x = y”)
       (by simp [allClosure_succ]) Γ
       ![v 1, v 0]
     simpa [Rewriting.subst, rew_rel, swap_eq] using this
   | lt =>
     rw [show v = ![v 0, v 1] from Matrix.fun_eq_vec_two v]
-    change Γ ⊢ᴵ[𝗛𝗔] some (rel Language.LT.lt ![v 0, v 1] ⋎ ∼rel Language.LT.lt ![v 0, v 1])
+    change Γ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]]
+        some (rel Language.LT.lt ![v 0, v 1] ⋎ ∼rel Language.LT.lt ![v 0, v 1])
     have := derivable_of_provable_allClosure (k := 2) (φ := ᵢ“y x. x < y ∨ ¬x < y”)
       (by simp [allClosure_succ]) Γ
       ![v 1, v 0]
     simpa [Rewriting.subst, rew_rel, swap_eq] using this
 
 private lemma derivable_not_lt_zero (t : SyntacticTerm ℒₒᵣ) (Γ : LJ.Sequent ℒₒᵣ) :
-    Γ ⊢ᴵ[𝗛𝗔] some (∼ᵢ“!!t < 0”) := by
+    Γ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some (∼ᵢ“!!t < 0”) := by
   have := derivable_of_provable_allClosure (k := 1) (φ := ᵢ“x. ¬x < 0”)
     (by simp [allClosure_succ]) Γ ![t]
   simpa [Rewriting.subst, rew_rel, Matrix.fun_eq_vec_two] using this
 
 private lemma derivable_lt_succ_self (t : SyntacticTerm ℒₒᵣ) (Γ : LJ.Sequent ℒₒᵣ) :
-    Γ ⊢ᴵ[𝗛𝗔] some ᵢ“!!t < !!t + 1” := by
+    Γ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some ᵢ“!!t < !!t + 1” := by
   have := derivable_of_provable_allClosure (k := 1) (φ := ᵢ“x. x < x + 1”)
     (by simp [allClosure_succ]) Γ ![t]
   simpa [Rewriting.subst, rew_rel, Matrix.fun_eq_vec_two] using this
 
 private lemma derivable_lt_succ_of_lt (t u : SyntacticTerm ℒₒᵣ) (Γ : LJ.Sequent ℒₒᵣ) :
-    Γ ⊢ᴵ[𝗛𝗔] some ((ᵢ“!!t < !!u” : Propositionᵢ ℒₒᵣ) 🡒 ᵢ“!!t < !!u + 1”) := by
+    Γ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some ((ᵢ“!!t < !!u” : Propositionᵢ ℒₒᵣ) 🡒 ᵢ“!!t < !!u + 1”) := by
   have := derivable_of_provable_allClosure (k := 2) (φ := ᵢ“u x. x < u → x < u + 1”)
     (by simp [allClosure_succ]) Γ ![u, t]
   simpa [Rewriting.subst, rew_rel, Matrix.fun_eq_vec_two] using this
 
 private lemma derivable_lt_or_eq_of_lt_succ (t u : SyntacticTerm ℒₒᵣ) (Γ : LJ.Sequent ℒₒᵣ) :
-    Γ ⊢ᴵ[𝗛𝗔] some ((ᵢ“!!t < !!u + 1” : Propositionᵢ ℒₒᵣ) 🡒 ᵢ“!!t < !!u ∨ !!t = !!u”) := by
+    Γ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]]
+        some ((ᵢ“!!t < !!u + 1” : Propositionᵢ ℒₒᵣ) 🡒 ᵢ“!!t < !!u ∨ !!t = !!u”) := by
   have := derivable_of_provable_allClosure (k := 2) (φ := ᵢ“u x. x < u + 1 → x < u ∨ x = u”)
     (by simp [allClosure_succ])
     Γ ![u, t]
@@ -119,7 +124,7 @@ private abbrev hyp (t : SyntacticTerm ℒₒᵣ) : Propositionᵢ ℒₒᵣ :=
 private abbrev ballDN (t : SyntacticTerm ℒₒᵣ) : Propositionᵢ ℒₒᵣ :=
   hyp φ A t 🡒 ((∀¹ bounded t φ) 🡒 A) 🡒 A
 
-private lemma derivable_ballDN_zero : 0 ⊢ᴵ[𝗛𝗔] some (ballDN φ A ‘0’) := by
+private lemma derivable_ballDN_zero : 0 ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some (ballDN φ A ‘0’) := by
   refine .imply_intro <| .imply_intro <| .mp (φ := ∀¹ bounded ‘0’ φ)
     (.of_mem (Multiset.mem_add.mpr (.inr (by simp)))) ?_
   refine .all_intro ?_
@@ -129,14 +134,15 @@ private lemma derivable_ballDN_zero : 0 ⊢ᴵ[𝗛𝗔] some (ballDN φ A ‘0�
   simpa [neg_def] using derivable_not_lt_zero &0 _
 
 private lemma derivable_ballDN_succ (a : SyntacticTerm ℒₒᵣ) :
-    ⦃ballDN φ A a⦄ ⊢ᴵ[𝗛𝗔] some (ballDN φ A ‘!!a + 1’) := by
+    ⦃ballDN φ A a⦄ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some (ballDN φ A ‘!!a + 1’) := by
   refine .imply_intro <| .imply_intro ?_
   set Γ : LJ.Sequent ℒₒᵣ := ⦃ballDN φ A a⦄ + ⦃hyp φ A ‘!!a + 1’⦄ +
     ⦃(∀¹ bounded ‘!!a + 1’ φ) 🡒 A⦄ with hΓ
-  have hH : Γ ⊢ᴵ[𝗛𝗔] some (hyp φ A ‘!!a + 1’) := .of_mem (by simp [hΓ])
-  have hK : Γ ⊢ᴵ[𝗛𝗔] some ((∀¹ bounded ‘!!a + 1’ φ) 🡒 A) := .of_mem (by simp [hΓ])
-  have hB : Γ ⊢ᴵ[𝗛𝗔] some (ballDN φ A a) := .of_mem (by simp [hΓ])
-  have hHa : Γ ⊢ᴵ[𝗛𝗔] some (hyp φ A a) := by
+  have hH : Γ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some (hyp φ A ‘!!a + 1’) := .of_mem (by simp [hΓ])
+  have hK : Γ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]]
+      some ((∀¹ bounded ‘!!a + 1’ φ) 🡒 A) := .of_mem (by simp [hΓ])
+  have hB : Γ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some (ballDN φ A a) := .of_mem (by simp [hΓ])
+  have hHa : Γ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some (hyp φ A a) := by
     refine .all_intro ?_
     rw [free_bounded]
     refine .imply_intro ?_
@@ -149,7 +155,7 @@ private lemma derivable_ballDN_succ (a : SyntacticTerm ℒₒᵣ) :
     refine .mp (derivable_lt_succ_of_lt &0 (Rew.shift a) _)
       (.of_mem (Multiset.mem_add.mpr (.inr (by simp))))
   refine (hB.mp hHa).mp <| .imply_intro ?_
-  have hna : Γ + ⦃∀¹ bounded a φ⦄ ⊢ᴵ[𝗛𝗔] some ((φ/[a] 🡒 A) 🡒 A) := by
+  have hna : Γ + ⦃∀¹ bounded a φ⦄ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some ((φ/[a] 🡒 A) 🡒 A) := by
     have h := (hH.weaken ⦃∀¹ bounded a φ⦄).all_elim a
     rw [subst_bounded] at h
     simpa [Rewriting.subst, ← TransitiveRewriting.comp_app, Rew.subst_comp_bShift_eq_id]
@@ -159,13 +165,13 @@ private lemma derivable_ballDN_succ (a : SyntacticTerm ℒₒᵣ) :
   refine .imply_intro ?_
   set Δ : LJ.Sequent ℒₒᵣ := (Γ + ⦃∀¹ bounded a φ⦄ + ⦃φ/[a]⦄)⁺ +
     ⦃ᵢ“&0 < !!(Rew.shift ‘!!a + 1’)”⦄ with hΔ
-  have hlt : Δ ⊢ᴵ[𝗛𝗔] some ᵢ“&0 < !!(Rew.shift a) + 1” :=
+  have hlt : Δ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some ᵢ“&0 < !!(Rew.shift a) + 1” :=
     .of_mem (by simp [hΔ, Matrix.fun_eq_vec_two])
-  have hL : Δ ⊢ᴵ[𝗛𝗔] some (∀¹ bounded (Rew.shift a) (shift φ)) := by
+  have hL : Δ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some (∀¹ bounded (Rew.shift a) (shift φ)) := by
     refine .of_mem (Multiset.mem_add.mpr (.inl ?_))
     exact Multiset.mem_map.mpr ⟨∀¹ bounded a φ, by simp, by
       rw [Rewriting.app_all, Rew.q_shift, shift_bounded]⟩
-  have ha : Δ ⊢ᴵ[𝗛𝗔] some (shift (φ/[a])) :=
+  have ha : Δ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some (shift (φ/[a])) :=
     .of_mem (Multiset.mem_add.mpr (.inl (Multiset.mem_map_of_mem _ (by simp))))
   refine .or_elim ((derivable_lt_or_eq_of_lt_succ &0 (Rew.shift a) _).mp hlt) ?_ ?_
   · have h := (hL.weaken ⦃ᵢ“&0 < !!(Rew.shift a)”⦄).all_elim &0
@@ -182,7 +188,8 @@ private lemma derivable_ballDN_succ (a : SyntacticTerm ℒₒᵣ) :
     rw [e] at ha
     refine Derivable.replace equality_subset_theory (ω₁ := Rew.subst ![Rew.shift a])
       (ω₂ := Rew.subst ![&0]) (fun i ↦ ?_) (fun x ↦ ?_) _ (ha.weaken _)
-    · have h : Δ + ⦃ᵢ“&0 = !!(Rew.shift a)”⦄ ⊢ᴵ[𝗛𝗔] some ᵢ“&0 = !!(Rew.shift a)” :=
+    · have h : Δ + ⦃ᵢ“&0 = !!(Rew.shift a)”⦄ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]]
+        some ᵢ“&0 = !!(Rew.shift a)” :=
         .assumption _ _
       simpa [Fin.eq_zero i] using h.eq_symm equality_subset_theory
     · simpa using derivable_eq_refl equality_subset_theory _ &x
@@ -234,25 +241,30 @@ private lemma shift_ballDNFormula :
   simp [ballDNFormula, Rewriting.shift, Rewriting.subst, ← TransitiveRewriting.comp_app, e₁, e₂,
     e₃, rew_rel, Matrix.fun_eq_vec_two]
 
-private lemma derivable_ballDN (t : SyntacticTerm ℒₒᵣ) : 0 ⊢ᴵ[𝗛𝗔] some (ballDN φ A t) := by
-  have step : (0 : LJ.Sequent ℒₒᵣ)⁺ + ⦃free (ballDNFormula φ A)⦄ ⊢ᴵ[𝗛𝗔]
+private lemma derivable_ballDN (t : SyntacticTerm ℒₒᵣ) :
+    0 ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some (ballDN φ A t) := by
+  have step : (0 : LJ.Sequent ℒₒᵣ)⁺ + ⦃free (ballDNFormula φ A)⦄ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]]
       some ((shift (ballDNFormula φ A))/[‘&0 + 1’]) := by
     rw [← app_subst_fbar_zero_comp_shift_eq_free, shift_ballDNFormula, subst_ballDNFormula,
       subst_ballDNFormula]
     simpa using derivable_ballDN_succ (shift φ) (shift A) &0
+  have base : (0 : LJ.Sequent ℒₒᵣ) ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]]
+      some ((ballDNFormula φ A)/[‘0’]) := by
+    rw [subst_ballDNFormula]
+    exact derivable_ballDN_zero φ A
+  obtain ⟨d₀⟩ := base
   obtain ⟨d⟩ := step
-  have i : 0 + ⦃(ballDNFormula φ A)/[‘0’]⦄ ⊢ᴵ[𝗛𝗔] some ((ballDNFormula φ A)/[t]) :=
-    ⟨.ind _ trivial t d⟩
-  rw [subst_ballDNFormula, subst_ballDNFormula] at i
-  exact (derivable_ballDN_zero φ A).cut i
+  rw [← subst_ballDNFormula]
+  exact ⟨.ind _ trivial t d₀ d⟩
 
-/-- `𝗛𝗔` derives the double negation relativized to `A` of `∀ x < t, φ x` from
+/-- `𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]` derives the double negation relativized to `A` of `∀ x < t, φ x` from
 `∀ x < t, (φ x 🡒 A) 🡒 A`.
 
 - [TvD88] -/
 theorem derivable_ball_dn (φ : Semipropositionᵢ ℒₒᵣ 1) (A : Propositionᵢ ℒₒᵣ)
     (t : SyntacticTerm ℒₒᵣ) :
-    ⦃∀¹ (ᵢ“x. x < !!(Rew.bShift t)” 🡒 (φ 🡒 Rew.bShift ▹ A) 🡒 Rew.bShift ▹ A)⦄ ⊢ᴵ[𝗛𝗔]
+    ⦃∀¹ (ᵢ“x. x < !!(Rew.bShift t)” 🡒 (φ 🡒 Rew.bShift ▹ A) 🡒 Rew.bShift ▹ A)⦄
+      ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]]
       some (((∀¹ (ᵢ“x. x < !!(Rew.bShift t)” 🡒 φ)) 🡒 A) 🡒 A) :=
   ((derivable_ballDN φ A t).of_empty _).mp (.of_mem (by simp))
 
@@ -260,7 +272,7 @@ theorem derivable_ball_dn (φ : Semipropositionᵢ ℒₒᵣ 1) (A : Proposition
 
 private lemma derivable_dn_of_friedman_rel {k : ℕ} (r : (ℒₒᵣ).Rel k)
     (v : Fin k → SyntacticTerm ℒₒᵣ) (A : Propositionᵢ ℒₒᵣ) :
-    ⦃((rel r v ⋎ A) 🡒 A) 🡒 A⦄ ⊢ᴵ[𝗛𝗔] some ((rel r v 🡒 A) 🡒 A) := by
+    ⦃((rel r v ⋎ A) 🡒 A) 🡒 A⦄ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some ((rel r v 🡒 A) 🡒 A) := by
   refine .imply_intro <| .mp (φ := (rel r v ⋎ A) 🡒 A)
     (.of_mem (Multiset.mem_add.mpr (.inl (by simp)))) <| .imply_intro ?_
   refine .or_elim (.of_mem (Multiset.mem_add.mpr (.inr (Multiset.mem_singleton_self _)))) ?_
@@ -270,7 +282,7 @@ private lemma derivable_dn_of_friedman_rel {k : ℕ} (r : (ℒₒᵣ).Rel k)
 
 private lemma derivable_dn_of_friedman_nrel {k : ℕ} (r : (ℒₒᵣ).Rel k)
     (v : Fin k → SyntacticTerm ℒₒᵣ) (A : Propositionᵢ ℒₒᵣ) :
-    ⦃(rel r v ⋎ A) 🡒 A⦄ ⊢ᴵ[𝗛𝗔] some ((∼rel r v 🡒 A) 🡒 A) := by
+    ⦃(rel r v ⋎ A) 🡒 A⦄ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some ((∼rel r v 🡒 A) 🡒 A) := by
   refine .imply_intro <| .or_elim (derivable_rel_or_not_rel r v _) ?_ ?_
   · refine .mp (φ := rel r v ⋎ A) (.of_mem ?_) (.or_intro_left (.assumption _ _))
     simp
@@ -278,10 +290,11 @@ private lemma derivable_dn_of_friedman_nrel {k : ℕ} (r : (ℒₒᵣ).Rel k)
     simp
 
 private lemma derivable_dn_of_friedman_and {X Y φ ψ A : Propositionᵢ ℒₒᵣ}
-    (hφ : ⦃X⦄ ⊢ᴵ[𝗛𝗔] some ((φ 🡒 A) 🡒 A)) (hψ : ⦃Y⦄ ⊢ᴵ[𝗛𝗔] some ((ψ 🡒 A) 🡒 A)) :
-    ⦃X ⋏ Y⦄ ⊢ᴵ[𝗛𝗔] some ((φ ⋏ ψ 🡒 A) 🡒 A) := by
+    (hφ : ⦃X⦄ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some ((φ 🡒 A) 🡒 A))
+    (hψ : ⦃Y⦄ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some ((ψ 🡒 A) 🡒 A)) :
+    ⦃X ⋏ Y⦄ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some ((φ ⋏ ψ 🡒 A) 🡒 A) := by
   refine .imply_intro ?_
-  have hX : ⦃X ⋏ Y⦄ + ⦃φ ⋏ ψ 🡒 A⦄ ⊢ᴵ[𝗛𝗔] some (X ⋏ Y) :=
+  have hX : ⦃X ⋏ Y⦄ + ⦃φ ⋏ ψ 🡒 A⦄ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some (X ⋏ Y) :=
     .of_mem (Multiset.mem_add.mpr (.inl (by simp)))
   refine .mp (hX.and_left.cutOne hφ) <| .imply_intro ?_
   refine .mp ((hX.and_right.weaken _).cutOne hψ) <| .imply_intro ?_
@@ -289,8 +302,9 @@ private lemma derivable_dn_of_friedman_and {X Y φ ψ A : Propositionᵢ ℒₒ�
   simp
 
 private lemma derivable_dn_of_friedman_or {X Y φ ψ A : Propositionᵢ ℒₒᵣ}
-    (hφ : ⦃X⦄ ⊢ᴵ[𝗛𝗔] some ((φ 🡒 A) 🡒 A)) (hψ : ⦃Y⦄ ⊢ᴵ[𝗛𝗔] some ((ψ 🡒 A) 🡒 A)) :
-    ⦃(X 🡒 A) ⋏ (Y 🡒 A) 🡒 A⦄ ⊢ᴵ[𝗛𝗔] some ((φ ⋎ ψ 🡒 A) 🡒 A) := by
+    (hφ : ⦃X⦄ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some ((φ 🡒 A) 🡒 A))
+    (hψ : ⦃Y⦄ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some ((ψ 🡒 A) 🡒 A)) :
+    ⦃(X 🡒 A) ⋏ (Y 🡒 A) 🡒 A⦄ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some ((φ ⋎ ψ 🡒 A) 🡒 A) := by
   refine .imply_intro <| .mp (φ := (X 🡒 A) ⋏ (Y 🡒 A))
     (.of_mem (Multiset.mem_add.mpr (.inl (by simp)))) <| .and_intro ?_ ?_
   · refine .imply_intro <| .mp ((Derivable.assumption _ _).cutOne hφ) <| .imply_intro ?_
@@ -302,8 +316,8 @@ private lemma derivable_dn_of_friedman_or {X Y φ ψ A : Propositionᵢ ℒₒ�
 
 private lemma derivable_dn_of_friedman_exs {φ : Semipropositionᵢ ℒₒᵣ 1}
     {X : Semipropositionᵢ ℒₒᵣ 1} {A : Propositionᵢ ℒₒᵣ}
-    (h : ⦃(free X)⦄ ⊢ᴵ[𝗛𝗔] some ((free φ 🡒 shift A) 🡒 shift A)) :
-    ⦃∀¹ (X 🡒 Rew.bShift ▹ A) 🡒 A⦄ ⊢ᴵ[𝗛𝗔] some ((∃¹ φ 🡒 A) 🡒 A) := by
+    (h : ⦃(free X)⦄ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some ((free φ 🡒 shift A) 🡒 shift A)) :
+    ⦃∀¹ (X 🡒 Rew.bShift ▹ A) 🡒 A⦄ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some ((∃¹ φ 🡒 A) 🡒 A) := by
   refine .imply_intro <| .mp (φ := ∀¹ (X 🡒 Rew.bShift ▹ A))
     (.of_mem (Multiset.mem_add.mpr (.inl (by simp)))) <| .all_intro ?_
   simp only [LogicalConnective.HomClass.map_imply, free_bShift]
@@ -318,23 +332,23 @@ private lemma derivable_dn_of_friedman_exs {φ : Semipropositionᵢ ℒₒᵣ 1}
 
 private lemma derivable_dn_of_friedman_ball {θ X : Semipropositionᵢ ℒₒᵣ 1}
     {A : Propositionᵢ ℒₒᵣ} {s : SyntacticTerm ℒₒᵣ}
-    (h : ⦃(free X)⦄ ⊢ᴵ[𝗛𝗔] some ((free θ 🡒 shift A) 🡒 shift A)) :
+    (h : ⦃(free X)⦄ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some ((free θ 🡒 shift A) 🡒 shift A)) :
     ⦃∀¹ ((((ᵢ“x. x < !!(Rew.bShift s)” ⋎ Rew.bShift ▹ A) 🡒 Rew.bShift ▹ A) 🡒 Rew.bShift ▹ A) ⋏
-      (X 🡒 Rew.bShift ▹ A) 🡒 Rew.bShift ▹ A)⦄ ⊢ᴵ[𝗛𝗔]
+      (X 🡒 Rew.bShift ▹ A) 🡒 Rew.bShift ▹ A)⦄ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]]
         some ((∀¹ (∼ᵢ“x. x < !!(Rew.bShift s)” ⋎ θ) 🡒 A) 🡒 A) := by
   set χ : Propositionᵢ ℒₒᵣ :=
     ∀¹ ((((ᵢ“x. x < !!(Rew.bShift s)” ⋎ Rew.bShift ▹ A) 🡒 Rew.bShift ▹ A) 🡒 Rew.bShift ▹ A) ⋏
       (X 🡒 Rew.bShift ▹ A) 🡒 Rew.bShift ▹ A) with hχ
   refine .imply_intro ?_
   set Γ : LJ.Sequent ℒₒᵣ := ⦃χ⦄ + ⦃∀¹ (∼ᵢ“x. x < !!(Rew.bShift s)” ⋎ θ) 🡒 A⦄ with hΓ
-  have hH : Γ ⊢ᴵ[𝗛𝗔] some (hyp θ A s) := by
+  have hH : Γ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some (hyp θ A s) := by
     refine .all_intro ?_
     rw [free_bounded]
     simp only [LogicalConnective.HomClass.map_imply, free_bShift]
     refine .imply_intro <| .imply_intro ?_
     set Δ : LJ.Sequent ℒₒᵣ :=
       Γ⁺ + ⦃ᵢ“&0 < !!(Rew.shift s)”⦄ + ⦃free θ 🡒 shift A⦄ with hΔ
-    have hχ' : Δ ⊢ᴵ[𝗛𝗔] some (shift χ) :=
+    have hχ' : Δ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some (shift χ) :=
       .of_mem (Multiset.mem_add.mpr (.inl (Multiset.mem_add.mpr (.inl
         (Multiset.mem_map_of_mem _ (by simp [hΓ]))))))
     rw [hχ, Rewriting.app_all, Rew.q_shift] at hχ'
@@ -349,7 +363,7 @@ private lemma derivable_dn_of_friedman_ball {θ X : Semipropositionᵢ ℒₒᵣ
       simp [hΔ, rew_rel, Matrix.fun_eq_vec_two, e]
     · refine .mp ((Derivable.assumption _ _).cutOne h) (.of_mem ?_)
       simp [hΔ]
-  have hL : Γ ⊢ᴵ[𝗛𝗔] some ((∀¹ bounded s θ 🡒 A) 🡒 A) :=
+  have hL : Γ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some ((∀¹ bounded s θ 🡒 A) 🡒 A) :=
     hH.cutOne (derivable_ball_dn θ A s)
   refine hL.mp <| .imply_intro <| .mp (φ := ∀¹ (∼ᵢ“x. x < !!(Rew.bShift s)” ⋎ θ))
     (.of_mem (Multiset.mem_add.mpr (.inl (by simp [hΓ])))) <| .all_intro ?_
@@ -362,7 +376,7 @@ private lemma derivable_dn_of_friedman_ball {θ X : Semipropositionᵢ ℒₒᵣ
   refine .or_elim (derivable_rel_or_not_rel Language.LT.lt ![&0, Rew.shift s] _) ?_
     (.or_intro_left (.assumption _ _))
   refine .or_intro_right ?_
-  have hb : (Γ + ⦃∀¹ bounded s θ⦄)⁺ + ⦃ᵢ“&0 < !!(Rew.shift s)”⦄ ⊢ᴵ[𝗛𝗔]
+  have hb : (Γ + ⦃∀¹ bounded s θ⦄)⁺ + ⦃ᵢ“&0 < !!(Rew.shift s)”⦄ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]]
       some (∀¹ bounded (Rew.shift s) (shift θ)) := by
     refine .of_mem (Multiset.mem_add.mpr (.inl ?_))
     exact Multiset.mem_map.mpr ⟨∀¹ bounded s θ, by simp, by
@@ -373,7 +387,7 @@ private lemma derivable_dn_of_friedman_ball {θ X : Semipropositionᵢ ℒₒᵣ
 
 private lemma derivable_dn_of_friedman_rew {n : ℕ} {φ : ArithmeticSemiproposition n}
     (hφ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 1 φ) (ω : Rew ℒₒᵣ ℕ n ℕ 0) (A : Propositionᵢ ℒₒᵣ) :
-    ⦃(ω ▹ φ)ᴺ^[A]⦄ ⊢ᴵ[𝗛𝗔] some (((ω ▹ φ)ⁱ 🡒 A) 🡒 A) := by
+    ⦃(ω ▹ φ)ᴺ^[A]⦄ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some (((ω ▹ φ)ⁱ 🡒 A) 🡒 A) := by
   revert ω A
   induction hφ using Bounding.Hierarchy.sigma₁_induction with
   | verum n =>
@@ -423,14 +437,14 @@ private lemma derivable_dn_of_friedman_rew {n : ℕ} {φ : ArithmeticSemiproposi
     simpa [Semiformula.Operator.lt_def, Semiformula.rew_rel, neg_def]
       using derivable_dn_of_friedman_rel Language.LT.lt (ω ∘ ![#0, Rew.bShift t]) A
 
-/-- For a `Σ₁` formula `φ`, `𝗛𝗔` derives `(φⁱ 🡒 A) 🡒 A` from the Friedman translation of the
-negative translation of `φ`.
+/-- For a `Σ₁` formula `φ`, `𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]` derives `(φⁱ 🡒 A) 🡒 A` from the Friedman
+translation of the negative translation of `φ`.
 
 - [Fri78]
 - [TvD88] -/
 theorem derivable_dn_of_friedman {φ : ArithmeticProposition}
     (hφ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 1 φ) (A : Propositionᵢ ℒₒᵣ) :
-    ⦃φᴺ^[A]⦄ ⊢ᴵ[𝗛𝗔] some ((φⁱ 🡒 A) 🡒 A) := by
+    ⦃φᴺ^[A]⦄ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ True]] some ((φⁱ 🡒 A) 🡒 A) := by
   simpa using derivable_dn_of_friedman_rew hφ Rew.id A
 
 end HeytingArithmetic

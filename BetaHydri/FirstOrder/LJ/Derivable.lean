@@ -194,8 +194,8 @@ shift. -/
 lemma all_of_free {φ : Semipropositionᵢ L 1} (hΓ : ∀ ψ ∈ Γ, Rewriting.shift ψ = ψ)
     (h : Derivable Γ (Rewriting.free φ)) : Derivable Γ (∀¹ φ) := by
   obtain ⟨Δ, hΔ, ⟨d⟩⟩ := h
-  refine ⟨Δ, hΔ, ⟨.positiveForall <| d.cast ?_ rfl⟩⟩
-  exact ((Multiset.map_congr rfl fun ψ hψ ↦ hΓ ψ (hΔ ψ hψ)).trans Δ.map_id').symm
+  have e : Δ⁺ = Δ := (Multiset.map_congr rfl fun ψ hψ ↦ hΓ ψ (hΔ ψ hψ)).trans Δ.map_id'
+  exact ⟨Δ, hΔ, ⟨.positiveForall <| d.cast e.symm rfl⟩⟩
 
 /-- A universal closure of a formula without free variables is derivable if its instance at
 pairwise distinct free variables is, from a set of propositions unchanged by the shift. -/
@@ -215,18 +215,8 @@ lemma allClosure_of_subst_fvar {k : ℕ} {φ : Semisentenceᵢ L k}
     have h' : Derivable Γ ((Rewriting.emb (∀¹ φ) : Semipropositionᵢ L k) ⇜
         fun i ↦ &(i : ℕ)) := by
       simp only [Rewriting.app_all, Rewriting.subst, Rew.q_emb]
-      refine all_of_free hΓ ?_
-      have e : (Rew.free.comp (Rew.subst fun i : Fin k ↦ (&(i : ℕ) : SyntacticTerm L)).q).comp
-          Rew.emb = (Rew.subst fun i : Fin (k + 1) ↦ &(i : ℕ)).comp
-            (Rew.emb : Rew L Empty (k + 1) ℕ (k + 1)) := by
-        ext x
-        · cases x using Fin.cases
-          · simp [Rew.comp_app]
-          · simp [Rew.comp_app]
-        · exact x.elim
-      have e' := congrArg (fun ω : Rew L Empty (k + 1) ℕ 0 ↦ ω ▹ φ) e
-      simp only [TransitiveRewriting.comp_app] at e'
-      rwa [Rewriting.free, e']
+      apply all_of_free hΓ
+      rwa [Semiformulaᵢ.free_q_subst_fvar_emb]
     simpa [allClosure_succ] using ih h'
 
 /-- A proposition is derivable from its universal closure. -/

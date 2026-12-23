@@ -96,9 +96,10 @@ private lemma derivable_lt_tri :
 
 private lemma derivable_eq_or_not_eq :
     Derivable Γ ((ᵢ“!!t = !!u” : Propositionᵢ ℒₒᵣ) ⋎ ∼ᵢ“!!t = !!u”) := by
-  refine (derivable_lt_tri hΓ t u).or_elim ?lt <| Derivable.insert_or ?eq ?gt
+  apply (derivable_lt_tri hΓ t u).or_elim ?lt <| Derivable.insert_or ?eq ?gt
   case lt =>
-    refine .or_intro_right <| .deduct ?_
+    apply Derivable.or_intro_right
+    apply Derivable.deduct
     have hΓ' : Γ₀ ⊆ insert ᵢ“!!t = !!u” (insert ᵢ“!!t < !!u” Γ) :=
       hΓ.trans <| (Set.subset_insert _ _).trans (Set.subset_insert _ _)
     have he : Derivable (insert ᵢ“!!t = !!u” (insert ᵢ“!!t < !!u” Γ)) ᵢ“!!t = !!u” :=
@@ -107,7 +108,8 @@ private lemma derivable_eq_or_not_eq :
       (derivable_eq_symm hΓ' t u he) (.of_mem (by simp))
   case eq => exact .or_intro_left <| .of_mem (Set.mem_insert _ _)
   case gt =>
-    refine .or_intro_right <| .deduct ?_
+    apply Derivable.or_intro_right
+    apply Derivable.deduct
     have hΓ' : Γ₀ ⊆ insert ᵢ“!!t = !!u” (insert ᵢ“!!u < !!t” Γ) :=
       hΓ.trans <| (Set.subset_insert _ _).trans (Set.subset_insert _ _)
     have he : Derivable (insert ᵢ“!!t = !!u” (insert ᵢ“!!u < !!t” Γ)) ᵢ“!!t = !!u” :=
@@ -117,10 +119,11 @@ private lemma derivable_eq_or_not_eq :
 
 private lemma derivable_lt_or_not_lt :
     Derivable Γ ((ᵢ“!!t < !!u” : Propositionᵢ ℒₒᵣ) ⋎ ∼ᵢ“!!t < !!u”) := by
-  refine (derivable_lt_tri hΓ t u).or_elim ?lt <| Derivable.insert_or ?eq ?gt
+  apply (derivable_lt_tri hΓ t u).or_elim ?lt <| Derivable.insert_or ?eq ?gt
   case lt => exact .or_intro_left <| .of_mem (Set.mem_insert _ _)
   case eq =>
-    refine .or_intro_right <| .deduct ?_
+    apply Derivable.or_intro_right
+    apply Derivable.deduct
     have hΓ' : Γ₀ ⊆ insert ᵢ“!!t < !!u” (insert ᵢ“!!t = !!u” Γ) :=
       hΓ.trans <| (Set.subset_insert _ _).trans (Set.subset_insert _ _)
     have he : Derivable (insert ᵢ“!!t < !!u” (insert ᵢ“!!t = !!u” Γ)) ᵢ“!!t = !!u” :=
@@ -128,7 +131,8 @@ private lemma derivable_lt_or_not_lt :
     exact derivable_lt_irrefl hΓ' t <| derivable_lt_congr hΓ' t u (derivable_eq_refl hΓ' t)
       (derivable_eq_symm hΓ' t u he) (.of_mem (by simp))
   case gt =>
-    refine .or_intro_right <| .deduct ?_
+    apply Derivable.or_intro_right
+    apply Derivable.deduct
     have hΓ' : Γ₀ ⊆ insert ᵢ“!!t < !!u” (insert ᵢ“!!u < !!t” Γ) :=
       hΓ.trans <| (Set.subset_insert _ _).trans (Set.subset_insert _ _)
     exact derivable_lt_irrefl hΓ' t <| derivable_lt_trans hΓ' t u t (.of_mem (by simp))
@@ -186,14 +190,15 @@ private lemma derivable_of_open {n : ℕ} {φ : ArithmeticSemiproposition n} (h�
       (Derivable.deduct (Γ := Γ) (.of_mem (Set.mem_insert ⊥ Γ))).or_intro_right
   | hrel r v =>
     have h := derivable_rel_or_not_rel hΓ r fun i ↦ Rew.subst w (v i)
-    refine ⟨by simpa [Rewriting.subst, Semiformulaᵢ.rew_rel, Function.comp_def] using h,
-      fun hn ↦ ?_⟩
-    replace hn : Derivable Γ (∼∼Semiformulaᵢ.rel r fun i ↦ Rew.subst w (v i)) := by
-      simpa [Rewriting.subst, Semiformulaᵢ.rew_rel] using hn
-    have : Derivable Γ (Semiformulaᵢ.rel r fun i ↦ Rew.subst w (v i)) :=
-      h.or_elim (.of_mem (Set.mem_insert _ _)) <| .of_falsum <|
-        (hn.mono (Set.subset_insert _ _)).mp (.of_mem (Set.mem_insert _ _))
-    simpa [Rewriting.subst, Semiformulaᵢ.rew_rel] using this
+    constructor
+    · simpa [Rewriting.subst, Semiformulaᵢ.rew_rel, Function.comp_def] using h
+    · intro hn
+      replace hn : Derivable Γ (∼∼Semiformulaᵢ.rel r fun i ↦ Rew.subst w (v i)) := by
+        simpa [Rewriting.subst, Semiformulaᵢ.rew_rel] using hn
+      have : Derivable Γ (Semiformulaᵢ.rel r fun i ↦ Rew.subst w (v i)) :=
+        h.or_elim (.of_mem (Set.mem_insert _ _)) <| .of_falsum <|
+          (hn.mono (Set.subset_insert _ _)).mp (.of_mem (Set.mem_insert _ _))
+      simpa [Rewriting.subst, Semiformulaᵢ.rew_rel] using this
   | hnrel r v =>
     have h := derivable_rel_or_not_rel hΓ r fun i ↦ Rew.subst w (v i)
     have e₁ : (Semiformula.nrel r v)ⁱ ⇜ w = ∼Semiformulaᵢ.rel r fun i ↦ Rew.subst w (v i) := by
@@ -201,26 +206,31 @@ private lemma derivable_of_open {n : ℕ} {φ : ArithmeticSemiproposition n} (h�
     have e₂ : (Semiformula.nrel r v)ᴺ ⇜ w = ∼Semiformulaᵢ.rel r fun i ↦ Rew.subst w (v i) := by
       simp [Rewriting.subst, Semiformulaᵢ.rew_rel]
     rw [e₁, e₂]
-    refine ⟨h.or_elim (.or_intro_right <| .deduct ?_)
-      (.or_intro_left <| .of_mem (Set.mem_insert _ _)), id⟩
-    exact .mp (.of_mem (Set.mem_insert _ _))
-      (.of_mem (Set.mem_insert_of_mem _ (Set.mem_insert _ _)))
+    and_intros
+    · apply h.or_elim _ (.or_intro_left <| .of_mem (Set.mem_insert _ _))
+      apply Derivable.or_intro_right
+      apply Derivable.deduct
+      exact .mp (.of_mem (Set.mem_insert _ _))
+        (.of_mem (Set.mem_insert_of_mem _ (Set.mem_insert _ _)))
+    · exact id
   | hand φ ψ ihφ ihψ =>
     simp only [Semiformula.open_and] at hφ
     simp only [Semiformula.toIntuitionistic_and, Semiformula.doubleNegation_and,
       LogicalConnective.HomClass.map_and]
     constructor
-    · refine (ihφ hφ.1 w hΓ).1.or_elim ?_ ?_
-      · refine (ihψ hφ.2 w (hΓ.trans (Set.subset_insert _ _))).1.or_elim ?_ ?_
+    · apply (ihφ hφ.1 w hΓ).1.or_elim
+      · apply (ihψ hφ.2 w (hΓ.trans (Set.subset_insert _ _))).1.or_elim
         · exact .or_intro_left <| Derivable.and_iff.mpr
             ⟨.of_mem (Set.mem_insert_of_mem _ (Set.mem_insert _ _)),
               .of_mem (Set.mem_insert _ _)⟩
-        · refine .or_intro_right <| .deduct ?_
-          refine .mp (φ := ψⁱ ⇜ w) (.of_mem (Set.mem_insert_of_mem _ (Set.mem_insert _ _))) ?_
-          exact (Derivable.and_iff.mp (.of_mem (Set.mem_insert _ _))).2
-      · refine .or_intro_right <| .deduct ?_
-        refine .mp (φ := φⁱ ⇜ w) (.of_mem (Set.mem_insert_of_mem _ (Set.mem_insert _ _))) ?_
-        exact (Derivable.and_iff.mp (.of_mem (Set.mem_insert _ _))).1
+        · apply Derivable.or_intro_right
+          apply Derivable.deduct
+          exact .mp (φ := ψⁱ ⇜ w) (.of_mem (Set.mem_insert_of_mem _ (Set.mem_insert _ _)))
+            (Derivable.and_iff.mp (.of_mem (Set.mem_insert _ _))).2
+      · apply Derivable.or_intro_right
+        apply Derivable.deduct
+        exact .mp (φ := φⁱ ⇜ w) (.of_mem (Set.mem_insert_of_mem _ (Set.mem_insert _ _)))
+          (Derivable.and_iff.mp (.of_mem (Set.mem_insert _ _))).1
     · intro h
       exact Derivable.and_iff.mpr ⟨(ihφ hφ.1 w hΓ).2 (Derivable.and_iff.mp h).1,
         (ihψ hφ.2 w hΓ).2 (Derivable.and_iff.mp h).2⟩
@@ -232,33 +242,33 @@ private lemma derivable_of_open {n : ℕ} {φ : ArithmeticSemiproposition n} (h�
     have dφ := (ihφ hφ.1 w hΓ).1
     have dψ {Δ} (hΔ : Γ ⊆ Δ) := (ihψ hφ.2 w (hΓ.trans hΔ)).1
     constructor
-    · refine dφ.or_elim (.or_intro_left <| .or_intro_left <| .of_mem (Set.mem_insert _ _)) ?_
-      refine (dψ (Set.subset_insert _ _)).or_elim
-        (.or_intro_left <| .or_intro_right <| .of_mem (Set.mem_insert _ _)) <|
-        .or_intro_right <| .deduct ?_
-      refine (Derivable.of_mem (Set.mem_insert _ _)).or_elim ?_ ?_
-      · refine .mp (φ := φⁱ ⇜ w) (.of_mem ?_) (.of_mem (Set.mem_insert _ _))
-        simp [Semiformulaᵢ.neg_def]
-      · refine .mp (φ := ψⁱ ⇜ w) (.of_mem ?_) (.of_mem (Set.mem_insert _ _))
-        simp [Semiformulaᵢ.neg_def]
+    · apply dφ.or_elim (.or_intro_left <| .or_intro_left <| .of_mem (Set.mem_insert _ _))
+      apply (dψ (Set.subset_insert _ _)).or_elim
+        (.or_intro_left <| .or_intro_right <| .of_mem (Set.mem_insert _ _))
+      apply Derivable.or_intro_right
+      apply Derivable.deduct
+      apply (Derivable.of_mem (Set.mem_insert _ _)).or_elim
+      · exact .mp (φ := φⁱ ⇜ w) (.of_mem (by simp [Semiformulaᵢ.neg_def]))
+          (.of_mem (Set.mem_insert _ _))
+      · exact .mp (φ := ψⁱ ⇜ w) (.of_mem (by simp [Semiformulaᵢ.neg_def]))
+          (.of_mem (Set.mem_insert _ _))
     · intro h
-      refine dφ.or_elim (.or_intro_left <| .of_mem (Set.mem_insert _ _)) ?_
-      refine (dψ (Set.subset_insert _ _)).or_elim
-        (.or_intro_right <| .of_mem (Set.mem_insert _ _)) ?_
+      apply dφ.or_elim (.or_intro_left <| .of_mem (Set.mem_insert _ _))
+      apply (dψ (Set.subset_insert _ _)).or_elim
+        (.or_intro_right <| .of_mem (Set.mem_insert _ _))
       set Δ := insert (∼(ψⁱ ⇜ w)) (insert (∼(φⁱ ⇜ w)) Γ) with hΔ
       have hsub : Γ ⊆ Δ := (Set.subset_insert _ _).trans (Set.subset_insert _ _)
       have nφ : Derivable Δ (∼(φᴺ ⇜ w)) := by
-        refine .deduct ?_
-        refine .mp (φ := φⁱ ⇜ w) (.of_mem ?_) <|
+        apply Derivable.deduct
+        exact .mp (φ := φⁱ ⇜ w)
+          (.of_mem <| Set.mem_insert_of_mem _ <| Set.mem_insert_of_mem _ (Set.mem_insert _ _)) <|
           (ihφ hφ.1 w (hΓ.trans <| hsub.trans (Set.subset_insert _ _))).2
             (.of_mem (Set.mem_insert _ _))
-        exact Set.mem_insert_of_mem _ <| Set.mem_insert_of_mem _ (Set.mem_insert _ _)
       have nψ : Derivable Δ (∼(ψᴺ ⇜ w)) := by
-        refine .deduct ?_
-        refine .mp (φ := ψⁱ ⇜ w) (.of_mem ?_) <|
+        apply Derivable.deduct
+        exact .mp (φ := ψⁱ ⇜ w) (.of_mem <| Set.mem_insert_of_mem _ (Set.mem_insert _ _)) <|
           (ihψ hφ.2 w (hΓ.trans <| hsub.trans (Set.subset_insert _ _))).2
             (.of_mem (Set.mem_insert _ _))
-        exact Set.mem_insert_of_mem _ (Set.mem_insert _ _)
       exact .of_falsum <| (h.mono hsub).mp <| Derivable.and_iff.mpr ⟨nφ, nψ⟩
   | hall => simp at hφ
   | hexs => simp at hφ
@@ -326,11 +336,11 @@ theorem provable_lt_succ_of_lt : 𝗶𝗣𝗔⁻ ⊢ ᵢ“∀ x u, x < u → x 
       simpa using fun hx : e 1 < e 0 ↦ lt_trans hx (lt_add_one (e 0))
   have d := derivable_of_provable_open (by simp) h ![&0, &1]
   have i : Derivable Γ₀ ((ᵢ“&1 < &0” : Propositionᵢ ℒₒᵣ) 🡒 ᵢ“&1 < &0 + 1”) := by
-    refine .deduct ?_
+    apply Derivable.deduct
     have d' : Derivable Γ₀ (∼(ᵢ“&1 < &0” : Propositionᵢ ℒₒᵣ) ⋎ ᵢ“&1 < &0 + 1”) := by
       simpa [Rewriting.subst, Semiformulaᵢ.rew_rel, Semiformula.Operator.lt_def,
         Semiformula.Operator.eq_def, Semiformula.imp_eq, Matrix.fun_eq_vec_two] using d
-    refine (d'.mono (Set.subset_insert _ _)).or_elim ?_ (.of_mem (Set.mem_insert _ _))
+    apply (d'.mono (Set.subset_insert _ _)).or_elim _ (.of_mem (Set.mem_insert _ _))
     exact .of_falsum <| .mp (.of_mem (Set.mem_insert _ _))
       (.of_mem (Set.mem_insert_of_mem _ (Set.mem_insert _ _)))
   rw [Theoryᵢ.provable_iff_derivable]
@@ -352,11 +362,11 @@ theorem provable_lt_or_eq_of_lt_succ :
       simpa [lt_succ_iff_le] using fun hx : e 1 ≤ e 0 ↦ lt_or_eq_of_le hx
   have d := derivable_of_provable_open (by simp) h ![&0, &1]
   have i : Derivable Γ₀ ((ᵢ“&1 < &0 + 1” : Propositionᵢ ℒₒᵣ) 🡒 ᵢ“&1 < &0 ∨ &1 = &0”) := by
-    refine .deduct ?_
+    apply Derivable.deduct
     have d' : Derivable Γ₀ (∼(ᵢ“&1 < &0 + 1” : Propositionᵢ ℒₒᵣ) ⋎ ᵢ“&1 < &0 ∨ &1 = &0”) := by
       simpa [Rewriting.subst, Semiformulaᵢ.rew_rel, Semiformula.Operator.lt_def,
         Semiformula.Operator.eq_def, Semiformula.imp_eq, Matrix.fun_eq_vec_two] using d
-    refine (d'.mono (Set.subset_insert _ _)).or_elim ?_ (.of_mem (Set.mem_insert _ _))
+    apply (d'.mono (Set.subset_insert _ _)).or_elim _ (.of_mem (Set.mem_insert _ _))
     exact .of_falsum <| .mp (.of_mem (Set.mem_insert _ _))
       (.of_mem (Set.mem_insert_of_mem _ (Set.mem_insert _ _)))
   rw [Theoryᵢ.provable_iff_derivable]

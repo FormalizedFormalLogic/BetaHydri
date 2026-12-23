@@ -149,6 +149,28 @@ lemma subst_of_allClosure {k : ℕ} {φ : Semipropositionᵢ ℒₒᵣ k} (h : �
       · simp [Rew.comp_app]
     rwa [e] at this
 
+/-- A universal closure of a formula without free variables is derivable from the empty sequent if
+its instance at pairwise distinct free variables is. -/
+@[grind →]
+lemma allClosure_of_subst_fvar {k : ℕ} {φ : Semisentenceᵢ ℒₒᵣ k}
+    (h : 0 ⊢ᴵ[𝓢] some ((Rewriting.emb φ : Semipropositionᵢ ℒₒᵣ k) ⇜ fun i ↦ &(i : ℕ))) :
+    0 ⊢ᴵ[𝓢] some (∀¹* (Rewriting.emb φ : Semipropositionᵢ ℒₒᵣ k)) := by
+  induction k with
+  | zero =>
+    have e : (Rewriting.emb φ : Semipropositionᵢ ℒₒᵣ 0) ⇜ (fun i : Fin 0 ↦ &(i : ℕ)) =
+        Rewriting.emb φ := by
+      rw [Subsingleton.elim (fun i : Fin 0 ↦ (&(i : ℕ) : SyntacticTerm ℒₒᵣ)) ![]]
+      simp [Rewriting.subst]
+    rwa [e] at h
+  | succ k ih =>
+    have h' : 0 ⊢ᴵ[𝓢] some ((Rewriting.emb (∀¹ φ) : Semipropositionᵢ ℒₒᵣ k) ⇜
+        fun i ↦ &(i : ℕ)) := by
+      simp only [Rewriting.app_all, Rewriting.subst, Rew.q_emb]
+      apply all_intro
+      rw [free_q_subst_fvar_emb]
+      simpa [Rewriting.shifts] using h
+    simpa [allClosure_succ] using ih h'
+
 end Derivable
 
 /-! ## Equality -/

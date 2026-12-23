@@ -4,6 +4,25 @@
 # The keys are the citation keys used in docstrings, e.g. `- [TvD88, Theorem 3.4]`;
 # see docs/conventions.md. Entries are sorted by key. The first entry replaces the `{}` below.
 
+Fri78:
+  type: Chapter
+  title: Classically and intuitionistically provably recursive functions
+  author: Friedman, Harvey
+  page-range: 21-27
+  date: 1978
+  serial-number:
+    doi: 10.1007/BFb0103100
+  parent:
+    type: Anthology
+    title: Higher Set Theory
+    editor: ["Müller, Gert H.", "Scott, Dana S."]
+    date: 1978
+    publisher: Springer
+    parent:
+      type: Anthology
+      title: Lecture Notes in Mathematics
+      volume: 669
+
 Tro73:
   type: book
   title: Metamathematical Investigation of Intuitionistic Arithmetic and Analysis
@@ -27,3 +46,18 @@ TvD88:
     type: book
     title: Studies in Logic and the Foundations of Mathematics
     volume: 121
+
+Vis82:
+  type: article
+  title: "On the completeness principle: A study of provability in Heyting's arithmetic and extensions"
+  author: Visser, Albert
+  date: 1982
+  page-range: 263-295
+  serial-number:
+    doi: 10.1016/0003-4843(82)90024-9
+  parent:
+    type: periodical
+    title: Annals of Mathematical Logic
+    volume: 22
+    issue: 3
+

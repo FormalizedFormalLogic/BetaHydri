@@ -19,11 +19,11 @@ namespace FFL.FirstOrder.Arithmetic.HeytingArithmetic
 
 - [Kha22]
 - [Weh96] -/
-theorem domainStructure_models_of_peano_pi2 {𝓚 : Kripke.Structure ℒₒᵣ} (h𝓚 : 𝓚 ⊧* 𝗛𝗔) (w : 𝓚)
+theorem domainStructure_models_of_peano_pi2 {K : Kripke.Structure ℒₒᵣ} (hK : K ⊧* 𝗛𝗔) (w : K)
     {k : ℕ} {ψ : ArithmeticSemisentence k} (hψ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 1 ψ)
-    (h : 𝗣𝗔 ⊢ ∀¹* ψ) : (𝓚.domainStructure w).toStruc ⊧ ∀¹* ψ := by
+    (h : 𝗣𝗔 ⊢ ∀¹* ψ) : (K.domainStructure w).toStruc ⊧ ∀¹* ψ := by
   apply Kripke.Structure.domainStructure_models_of_models_toIntuitionistic
   rw [Semiformula.toIntuitionistic_allClosure]
-  exact Kripke.Structure.sound_theory (provable_of_peano_pi2 hψ h) h𝓚
+  exact Kripke.Structure.sound_theory (provable_of_peano_pi2 hψ h) hK
 
 end FFL.FirstOrder.Arithmetic.HeytingArithmetic

@@ -50,3 +50,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGL.GL
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Gentzen.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Gentzen.Kripke
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Unprovable
+public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Basic
+public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Completeness
+public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Basic
+public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Kripke

@@ -18,7 +18,7 @@ namespace FFL.FirstOrder.Arithmetic
 empty succedent becomes `A`. -/
 theorem HeytingArithmetic.derivable_friedman (A : Propositionᵢ ℒₒᵣ) {Γ : LJ.Sequent ℒₒᵣ}
     {Ξ : LJ.Head ℒₒᵣ} (h : Γ ⊢ᴵ[𝗛𝗔] Ξ) :
-    Γ.map (Semiformulaᵢ.friedman A) ⊢ᴵ[𝗛𝗔] some (Ξ.elim A (Semiformulaᵢ.friedman A)) :=
+    Γ.map (·^[A]) ⊢ᴵ[𝗛𝗔] some (Ξ.elim A (·^[A])) :=
   LJI.Derivable.friedman (fun A σ hσ ↦
     ⟨(LJI.Derivation.axm hσ).cutOne <| .ofLJ <|
       LJ.Derivation.friedmanOfHasCoherentAntecedents A _

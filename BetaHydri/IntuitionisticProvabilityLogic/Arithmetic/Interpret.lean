@@ -35,6 +35,18 @@ def interpret (f : Realization α L) (𝔅 : Provabilityᵢ 𝓢₀ 𝓢) : Form
   | A 🡒 B => A.interpret f 𝔅 🡒 B.interpret f 𝔅
   | □A    => 𝔅 (A.interpret f 𝔅)
 
+variable {f : Realization α L} {𝔅 : Provabilityᵢ 𝓢₀ 𝓢} {A B : Formula α}
+
+@[simp, grind =]
+lemma interpret_neg : (∼A).interpret f 𝔅 = ∼A.interpret f 𝔅 := rfl
+
+@[simp, grind =]
+lemma interpret_top : (⊤ : Formula α).interpret f 𝔅 = ⊤ := rfl
+
+lemma interpret_subst {β : Type*} {s : Substitution β α} {A : Formula β} :
+    (A⟦s⟧).interpret f 𝔅 = A.interpret ⟨fun a ↦ (s a).interpret f 𝔅⟩ 𝔅 := by
+  induction A <;> simp_all
+
 end Formula
 
 end FFL.IntuitionisticProvabilityLogic

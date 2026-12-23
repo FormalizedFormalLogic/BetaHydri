@@ -28,6 +28,23 @@ Iem01:
     title: Advances in Modal Logic, Volume 2
     publisher: CSLI Publications
 
+Iem01A:
+  type: thesis
+  title: Provability Logic and Admissible Rules
+  author: Iemhoff, Rosalie
+  date: 2001
+  genre: PhD thesis
+  publisher: University of Amsterdam
+
+Moj22:
+  type: article
+  title: On provability logic of HA
+  author: Mojtahedi, Mojtaba
+  date: 2022
+  url: https://arxiv.org/abs/2206.00445
+  serial-number:
+    arxiv: "2206.00445"
+
 Sat26:
   type: article
   title: Intuitionistic and constructive modal logics for classical modal logicians
@@ -36,6 +53,16 @@ Sat26:
   serial-number:
     arxiv: "2608.29708"
   url: https://arxiv.org/abs/2608.29708
+
+Smo85:
+  type: book
+  title: Self-Reference and Modal Logic
+  author: Smoryński, Craig
+  date: 1985
+  publisher: Springer
+  parent:
+    type: book
+    title: Universitext
 
 Tro73:
   type: book
@@ -74,3 +101,16 @@ Urs79:
     title: Studia Logica
     volume: 38
     issue: 3
+
+Vis82:
+  type: article
+  title: "On the completeness principle: A study of provability in Heyting's arithmetic and extensions"
+  author: Visser, Albert
+  date: 1982
+  page-range: 263-295
+  serial-number:
+    doi: 10.1016/0003-4843(82)90024-9
+  parent:
+    type: periodical
+    title: Annals of Mathematical Logic
+    volume: 22

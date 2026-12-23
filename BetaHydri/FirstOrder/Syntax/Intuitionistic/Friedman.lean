@@ -8,10 +8,6 @@ public import Foundation.FirstOrder.Syntax.Intuitionistic.Rew
 
 `φ^[A]` replaces `⊥` in `φ` by `A` and each atom `P` by `P ⋎ A`, and keeps the other
 constructors. Under a binder `A` is shifted.
-
-- [Fri78]
-- [TvD88, Ch. 3]
-- [Vis82, 2.15]
 -/
 
 namespace FFL.FirstOrder
@@ -22,7 +18,11 @@ namespace Semiformulaᵢ
 
 open Rewriting
 
-/-- The Friedman translation `φ^A`. -/
+/-- The Friedman translation `φ^A`.
+
+- [Fri78]
+- [TvD88]
+- [Vis82] -/
 def friedman : {n : ℕ} → Semiformulaᵢ L ξ n → Semiformulaᵢ L ξ n → Semiformulaᵢ L ξ n
   | _, A, .falsum => A
   | _, A, .rel R v => .rel R v ⋎ A

@@ -6,9 +6,6 @@ public import BetaHydri.FirstOrder.LJ.Induction.Basic
 @[expose] public section
 /-!
 # Friedman's translation of `LJI` derivations
-
-- [Fri78]
-- [TvD88, Ch. 3]
 -/
 
 namespace FFL.FirstOrder.Arithmetic

@@ -7,9 +7,6 @@ public import Foundation.FirstOrder.LJ.Basic
 @[expose] public section
 /-!
 # Friedman's translation of `LJ` derivations
-
-- [Fri78]
-- [TvD88, Ch. 3]
 -/
 
 namespace FFL.FirstOrder
@@ -128,7 +125,10 @@ def friedmanOfHasCoherentAntecedents (A : Propositionᵢ L) : (φ : Proposition�
         (by simp) (by simp [Semiformulaᵢ.free_friedman]))
   termination_by φ => φ.complexity
 
-/-- The Friedman translation of a derivation, where an empty succedent becomes `A`. -/
+/-- The Friedman translation of a derivation, where an empty succedent becomes `A`.
+
+- [Fri78]
+- [TvD88] -/
 def friedman {Γ : LJ.Sequent L} {Ξ : LJ.Head L} :
     Γ ⊢ᴸᴶ¹ Ξ → ∀ A : Propositionᵢ L, Γ.map (·^[A]) ⊢ᴸᴶ¹ some (Ξ.elim A (·^[A]))
   | identity R v, A => (eta (.rel R v ⋎ A)).cast (by simp)

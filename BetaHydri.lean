@@ -33,6 +33,7 @@ public import BetaHydri.FirstOrder.Arithmetic.iQ.Basic
 public import BetaHydri.FirstOrder.Arithmetic.iQ.NegativeTranslation
 public import BetaHydri.FirstOrder.Incompleteness.Intuitionistic.Definability
 public import BetaHydri.FirstOrder.Incompleteness.Intuitionistic.FefermanProvability
+public import BetaHydri.FirstOrder.Incompleteness.Intuitionistic.Second
 public import BetaHydri.FirstOrder.Incompleteness.Intuitionistic.SigmaOneCompleteness
 public import BetaHydri.FirstOrder.Incompleteness.ProvabilityAbstraction.Intuitionistic.Basic
 public import BetaHydri.FirstOrder.Incompleteness.ProvabilityAbstraction.Intuitionistic.Preservativity

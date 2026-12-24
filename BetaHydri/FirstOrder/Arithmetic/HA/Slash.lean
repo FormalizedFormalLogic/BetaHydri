@@ -481,6 +481,15 @@ end InductionCalculus
 
 namespace HeytingArithmetic
 
+@[grind →]
+lemma models_of_provable_toIntuitionistic {σ : ArithmeticSentence} (h : 𝗛𝗔 ⊢ σⁱ) :
+    ℕ↓[ℒₒᵣ] ⊧ σ := by
+  simpa [models_iff] using InductionCalculus.eval_nat_of_provable (provable_iff.mp h)
+
+instance : Entailment.Consistent 𝗛𝗔 :=
+  Entailment.consistent_iff_unprovable_bot.mpr fun h ↦ by
+    simpa using InductionCalculus.eval_nat_of_provable (provable_iff.mp h)
+
 /-- The disjunction property of `𝗛𝗔`.
 - [TvD88] -/
 instance : Entailment.Disjunctive 𝗛𝗔 where

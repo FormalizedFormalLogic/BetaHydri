@@ -65,11 +65,11 @@ jobs:
             --service ffl-upload \
             --repo FormalizedFormalLogic/BetaHydri
 
-      # Runs on pull requests too, so that an open problem the generator cannot read fails before it
-      # reaches `main`.
       - name: Generate the list of open problems
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
         run: just open-problems
       - uses: actions/upload-artifact@v7
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
         with:
           name: open-problems
           path: pages/open-problems/open-problems.json

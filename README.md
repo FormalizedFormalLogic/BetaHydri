@@ -20,7 +20,6 @@ Mathlib comes from its own cache, and Foundation, AlphaCentauri and this library
 just cache           # the prebuilt artifacts of the dependencies and of this library
 just build           # the above, then BetaHydri
 just axiom-audit     # the axiom allowlist
-just no-sorry        # sorry-freeness
 just mk-all          # regenerate BetaHydri.lean
 just import-graph    # the module import graph, as import_graph.{png,pdf,html}
 ```

@@ -8,6 +8,7 @@ public import BetaHydri.FirstOrder.Arithmetic.HA.Basic
 public import BetaHydri.FirstOrder.Arithmetic.HA.BoundedQuantifier
 public import BetaHydri.FirstOrder.Arithmetic.HA.Conservativity
 public import BetaHydri.FirstOrder.Arithmetic.HA.Decidable
+public import BetaHydri.FirstOrder.Arithmetic.HA.FixedPoint
 public import BetaHydri.FirstOrder.Arithmetic.HA.Friedman
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke
 public import BetaHydri.FirstOrder.Arithmetic.HA.Slash

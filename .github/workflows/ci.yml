@@ -38,27 +38,14 @@ jobs:
 
       - run: lake build BetaHydri --wfail
 
-      - name: Forbid sorry
-        run: |
-          if grep -rnE '\bsorry' --include='*.lean' BetaHydri.lean BetaHydri; then
-            echo "'sorry' is not allowed; declare the unproved statement as an 'axiom'"
-            echo "under the name its theorem will keep and list it in forgive.yml"
-            exit 1
-          fi
-          if [ "$(yq '[.. | select(. == "sorryAx")] | length' forgive.yml)" != 0 ]; then
-            echo "forgive.yml forgives 'sorryAx'; forgive the axiom's own name instead"
-            exit 1
-          fi
-
+      # `forgive.yml` can forgive a declaration proved by `sorry`, so `sorryAx` is rejected apart.
       - name: Audit axioms
-        id: audit
-        continue-on-error: true
-        run: lake exe forgive BetaHydri
-      - name: Fail if the audit failed
-        if: steps.audit.outcome != 'success'
         run: |
-          echo "the axiom audit failed; see the 'Audit axioms' step"
-          exit 1
+          lake exe forgive BetaHydri --json "$RUNNER_TEMP/forgive.json"
+          if jq -e '.axiomsUsed | index("sorryAx")' "$RUNNER_TEMP/forgive.json" >/dev/null; then
+            echo "'sorry' is not allowed; declare the unproved statement as an 'axiom'"
+            exit 1
+          fi
 
       - name: Save remote cache
         if: >-

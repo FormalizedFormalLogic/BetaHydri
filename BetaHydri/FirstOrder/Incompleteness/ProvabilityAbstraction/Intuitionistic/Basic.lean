@@ -28,8 +28,6 @@ variable {L₀ L : Language}
 /-- A provability predicate of `T` over `T₀`. -/
 structure Provabilityᵢ [L.ReferenceableByᵢ L₀] (T₀ : Theoryᵢ L₀) (T : Theoryᵢ L) where
   prov : Semisentenceᵢ L₀ 1
-  /-- Derivability condition `D1` -/
-  bew_def {σ : Sentenceᵢ L} : T ⊢ σ → T₀ ⊢ prov/[⌜σ⌝]
 
 namespace Provabilityᵢ
 
@@ -44,8 +42,11 @@ instance : CoeFun (Provabilityᵢ T₀ T) (fun _ ↦ Sentenceᵢ L → Sentence�
 /-- The consistency statement of `𝔅`. -/
 def con (𝔅 : Provabilityᵢ T₀ T) : Sentenceᵢ L₀ := ∼𝔅 ⊥
 
-@[grind <=]
-lemma D1 {𝔅 : Provabilityᵢ T₀ T} {σ : Sentenceᵢ L} : T ⊢ σ → T₀ ⊢ 𝔅 σ := fun h ↦ 𝔅.bew_def h
+/-- Derivability condition `D1`. -/
+class HBL1 (𝔅 : Provabilityᵢ T₀ T) where
+  D1 {σ : Sentenceᵢ L} : T ⊢ σ → T₀ ⊢ 𝔅 σ
+export HBL1 (D1)
+attribute [grind <=] D1
 
 /-- Derivability condition `D2`. -/
 class HBL2 (𝔅 : Provabilityᵢ T₀ T) where
@@ -71,8 +72,8 @@ section
 variable [L.ReferenceableByᵢ L₀] {T₀ : Theoryᵢ L₀} {T : Theoryᵢ L}
   {𝔅 : Provabilityᵢ T₀ T}
 
-instance [𝔅.HBL2] : 𝔅.Mono := ⟨fun h ↦ D2 ⨀ (D1 h)⟩
-instance [𝔅.HBL2] : 𝔅.Ext :=
+instance [𝔅.HBL1] [𝔅.HBL2] : 𝔅.Mono := ⟨fun h ↦ D2 ⨀ (D1 h)⟩
+instance [𝔅.HBL1] [𝔅.HBL2] : 𝔅.Ext :=
   ⟨fun h ↦ E_intro (mono <| K_left h) (mono <| K_right h)⟩
 
 end
@@ -86,8 +87,8 @@ class HBL3 (𝔅 : Provabilityᵢ T₀ T) where
   D3 {σ : Sentenceᵢ L} : T₀ ⊢ 𝔅 σ 🡒 𝔅 (𝔅 σ)
 export HBL3 (D3)
 
-/-- The Hilbert–Bernays–Löb derivability conditions `D2` and `D3`. -/
-class HBL (𝔅 : Provabilityᵢ T₀ T) extends 𝔅.HBL2, 𝔅.HBL3
+/-- The Hilbert–Bernays–Löb derivability conditions. -/
+class HBL (𝔅 : Provabilityᵢ T₀ T) extends 𝔅.HBL1, 𝔅.HBL2, 𝔅.HBL3
 
 /-- Formalized completeness of `𝔅` for `σ`. -/
 class FormalizedCompleteOn (𝔅 : Provabilityᵢ T₀ T) (σ : Sentenceᵢ L) where
@@ -143,14 +144,14 @@ lemma gödel_spec : T₀ ⊢ 𝔅.gödel 🡘 ∼𝔅 𝔅.gödel := by
 
 - [Smo85]
 -/
-theorem unprovable_gödel [T₀ ⪯ T] [Entailment.Consistent T] : T ⊬ 𝔅.gödel := fun h ↦ by
+theorem unprovable_gödel [𝔅.HBL1] [T₀ ⪯ T] [Entailment.Consistent T] : T ⊬ 𝔅.gödel := fun h ↦ by
   have h₁ : T ⊢ ∼𝔅 𝔅.gödel := WeakerThan.pbl (K_left (gödel_spec (𝔅 := 𝔅))) ⨀ h
   have h₂ : T ⊢ 𝔅 𝔅.gödel := WeakerThan.pbl (𝔅.D1 h)
   exact unprovable_bot (𝓢 := T) <| h₁ ⨀ h₂
 
 end First
 
-lemma formalized_consistent_of_existance_unprovable [𝔅.HBL2] : T₀ ⊢ ∼𝔅 σ 🡒 𝔅.con :=
+lemma formalized_consistent_of_existance_unprovable [𝔅.HBL1] [𝔅.HBL2] : T₀ ⊢ ∼𝔅 σ 🡒 𝔅.con :=
   contra <| mono efq
 
 section Second

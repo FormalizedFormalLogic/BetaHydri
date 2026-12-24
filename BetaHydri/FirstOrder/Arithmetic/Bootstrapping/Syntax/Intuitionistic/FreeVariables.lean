@@ -1,12 +1,14 @@
 module
 
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Coding
+public import Foundation.FirstOrder.Arithmetic.Bootstrapping.Syntax.FreeVariables
 
 /-!
-# Coded intuitionistic sentences and their quotes
+# Free variables of coded intuitionistic formulas
 
-The codes of intuitionistic sentences inside a model of `𝗜𝚺₁`, and the codes of universal closures
-and of the formulas obtained by exchanging free and bound variables.
+The finite set of the free variables of a coded intuitionistic formula inside a model of `𝗜𝚺₁`,
+coded intuitionistic sentences, and the codes of universal closures and of the formulas obtained by
+exchanging free and bound variables.
 -/
 
 @[expose] public section
@@ -17,21 +19,137 @@ namespace FFL.FirstOrder.Arithmetic.Bootstrapping
 
 variable {V : Type*} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁]
 
-variable (L : Language) [L.Encodable] [L.LORDefinable]
+variable {L : Language} [L.Encodable] [L.LORDefinable]
+
+namespace FreeVariablesᵢ
+
+variable (L)
+
+noncomputable def blueprint : UformulaRec1ᵢ.Blueprint where
+  rel := .mkSigma “y param k R v. ∃ M, !(termFreeVariablesVecGraph L) M k v ∧ !listUnionDef y M”
+  falsum := .mkSigma “y param. y = 0”
+  and := .mkSigma “y param p₁ p₂ y₁ y₂. !unionDef y y₁ y₂”
+  or := .mkSigma “y param p₁ p₂ y₁ y₂. !unionDef y y₁ y₂”
+  imp := .mkSigma “y param p₁ p₂ y₁ y₂. !unionDef y y₁ y₂”
+  all := .mkSigma “y param p₁ ys. ∃ y₁, !nthDef y₁ ys 0 ∧ y = y₁”
+  exs := .mkSigma “y param p₁ ys. ∃ y₁, !nthDef y₁ ys 0 ∧ y = y₁”
+
+noncomputable def construction : UformulaRec1ᵢ.Construction V (blueprint L) where
+  rel {_} := fun k _ v ↦ listUnion (termFreeVariablesVec L k v)
+  falsum {_} := ∅
+  and {_} := fun _ _ y₁ y₂ ↦ y₁ ∪ y₂
+  or {_} := fun _ _ y₁ y₂ ↦ y₁ ∪ y₂
+  imp {_} := fun _ _ y₁ y₂ ↦ y₁ ∪ y₂
+  all {_} := fun _ ys ↦ ys.[0]
+  exs {_} := fun _ ys ↦ ys.[0]
+  rel_defined := .mk fun v ↦ by
+    simp only [blueprint, Bounding.HierarchySymbol.Semiformula.val_mkSigma]; simp
+  falsum_defined := .mk fun v ↦ by simp [blueprint, emptyset_def]
+  and_defined := .mk fun v ↦ by simp [blueprint]
+  or_defined := .mk fun v ↦ by simp [blueprint]
+  imp_defined := .mk fun v ↦ by simp [blueprint]
+  all_defined := .mk fun v ↦ by simp [blueprint]
+  exs_defined := .mk fun v ↦ by simp [blueprint]
+
+end FreeVariablesᵢ
+
+section freeVariablesᵢ
+
+open FreeVariablesᵢ
+
+variable {Γ : Polarity} {m : ℕ} {k p q v R : V}
+
+variable (L)
+
+noncomputable def freeVariablesᵢ (p : V) : V := (construction L).result L 0 p
+
+noncomputable def freeVariablesᵢGraph : 𝚺ᴬ₁.Semisentence 2 :=
+  (blueprint L).result L |>.rew (Rew.subst ![#0, ‘0’, #1])
+
+variable {L}
+
+instance freeVariablesᵢ.defined : 𝚺ᴬ₁-Function₁[V] freeVariablesᵢ L via freeVariablesᵢGraph L :=
+  .mk fun v ↦ by
+    simpa [freeVariablesᵢGraph, Matrix.comp_vecCons', Matrix.constant_eq_singleton]
+      using! (construction L).result_defined.defined ![v 0, 0, v 1]
+
+instance freeVariablesᵢ.definable : 𝚺ᴬ₁-Function₁[V] freeVariablesᵢ L :=
+  freeVariablesᵢ.defined.to_definable
+
+instance freeVariablesᵢ.definable' : Γᴬ_[m + 1]-Function₁[V] freeVariablesᵢ L :=
+  freeVariablesᵢ.definable.of_sigmaOne
+
+@[simp, grind =]
+lemma freeVariablesᵢ_rel (hR : L.IsRel k R) (hv : IsUTermVec L k v) :
+    freeVariablesᵢ L (^rel k R v) = listUnion (termFreeVariablesVec L k v) := by
+  simp [freeVariablesᵢ, hR, hv, construction]
+
+@[simp, grind =]
+lemma freeVariablesᵢ_falsum : freeVariablesᵢ L (^⊥ : V) = ∅ := by
+  simp [freeVariablesᵢ, construction]
+
+@[simp, grind =]
+lemma freeVariablesᵢ_and (hp : IsUFormulaᵢ L p) (hq : IsUFormulaᵢ L q) :
+    freeVariablesᵢ L (p ^⋏ q) = freeVariablesᵢ L p ∪ freeVariablesᵢ L q := by
+  simp [freeVariablesᵢ, hp, hq, construction]
+
+@[simp, grind =]
+lemma freeVariablesᵢ_or (hp : IsUFormulaᵢ L p) (hq : IsUFormulaᵢ L q) :
+    freeVariablesᵢ L (p ^⋎ q) = freeVariablesᵢ L p ∪ freeVariablesᵢ L q := by
+  simp [freeVariablesᵢ, hp, hq, construction]
+
+@[simp, grind =]
+lemma freeVariablesᵢ_imp (hp : IsUFormulaᵢ L p) (hq : IsUFormulaᵢ L q) :
+    freeVariablesᵢ L (p ^🡒 q) = freeVariablesᵢ L p ∪ freeVariablesᵢ L q := by
+  simp [freeVariablesᵢ, hp, hq, construction]
+
+@[simp, grind =]
+lemma freeVariablesᵢ_all (hp : IsUFormulaᵢ L p) :
+    freeVariablesᵢ L (^∀ p) = freeVariablesᵢ L p := by
+  simp [freeVariablesᵢ, hp, construction]
+
+@[simp, grind =]
+lemma freeVariablesᵢ_exs (hp : IsUFormulaᵢ L p) :
+    freeVariablesᵢ L (^∃ p) = freeVariablesᵢ L p := by
+  simp [freeVariablesᵢ, hp, construction]
+
+lemma shiftᵢ_eq_self_iff (hp : IsUFormulaᵢ L p) :
+    shiftᵢ L p = p ↔ freeVariablesᵢ L p = ∅ := by
+  induction hp using IsUFormulaᵢ.ISigma1.sigma1_succ_induction with
+  | definable => definability
+  | rel k R v hR hv =>
+    rw [shiftᵢ_rel hR hv, freeVariablesᵢ_rel hR hv, qqRel_inj, termShiftVec_eq_self_iff hv]
+    simp
+  | falsum => simp
+  | and p q hp hq ihp ihq =>
+    rw [shiftᵢ_and hp hq, freeVariablesᵢ_and hp hq, qqAnd_inj, ihp, ihq]
+    simp [mem_ext_iff, forall_and]
+  | or p q hp hq ihp ihq =>
+    rw [shiftᵢ_or hp hq, freeVariablesᵢ_or hp hq, qqOr_inj, ihp, ihq]
+    simp [mem_ext_iff, forall_and]
+  | imp p q hp hq ihp ihq =>
+    rw [shiftᵢ_imp hp hq, freeVariablesᵢ_imp hp hq, qqImp_inj, ihp, ihq]
+    simp [mem_ext_iff, forall_and]
+  | all p hp ih => rw [shiftᵢ_all hp, freeVariablesᵢ_all hp, qqAll_inj, ih]
+  | exs p hp ih => rw [shiftᵢ_exs hp, freeVariablesᵢ_exs hp, qqExs_inj, ih]
+
+end freeVariablesᵢ
+
+variable (L)
 
 structure IsSentenceᵢ (p : V) : Prop where
   isFormulaᵢ : IsFormulaᵢ L p
-  shift_eq : shiftᵢ L p = p
+  freeVariablesᵢ_eq : freeVariablesᵢ L p = ∅
 
 noncomputable def isSentenceᵢ : 𝚫ᴬ₁.Semisentence 1 := .mkDelta
-  (.mkSigma “p. !(isSemiformulaᵢ L).sigma 0 p ∧ !(shiftᵢGraph L) p p”)
-  (.mkPi “p. !(isSemiformulaᵢ L).pi 0 p ∧ ∀ q, !(shiftᵢGraph L) q p → q = p”)
+  (.mkSigma “p. !(isSemiformulaᵢ L).sigma 0 p ∧ !(freeVariablesᵢGraph L) 0 p”)
+  (.mkPi “p. !(isSemiformulaᵢ L).pi 0 p ∧ ∀ y, !(freeVariablesᵢGraph L) y p → y = 0”)
 
 variable {L}
 
 @[grind =]
-lemma isSentenceᵢ_iff {p : V} : IsSentenceᵢ L p ↔ IsFormulaᵢ L p ∧ shiftᵢ L p = p :=
-  ⟨fun h ↦ ⟨h.isFormulaᵢ, h.shift_eq⟩, by
+lemma isSentenceᵢ_iff {p : V} : IsSentenceᵢ L p ↔ IsFormulaᵢ L p ∧ freeVariablesᵢ L p = ∅ :=
+  ⟨fun h ↦ ⟨h.isFormulaᵢ, h.freeVariablesᵢ_eq⟩, by
     rintro ⟨hp, h⟩
     exact ⟨hp, h⟩⟩
 
@@ -41,18 +159,24 @@ instance defined : 𝚫ᴬ₁-Predicate (IsSentenceᵢ (V := V) L) via isSentenc
   constructor
   · intro v
     simp [isSentenceᵢ, Bounding.HierarchySymbol.Semiformula.val_sigma,
-      IsSemiformulaᵢ.defined.iff, shiftᵢ.defined.iff, eq_comm]
+      IsSemiformulaᵢ.defined.iff, freeVariablesᵢ.defined.iff, eq_comm]
   · intro v
     simp [isSentenceᵢ, Bounding.HierarchySymbol.Semiformula.val_sigma,
-      IsSemiformulaᵢ.defined.iff, shiftᵢ.defined.iff, isSentenceᵢ_iff, eq_comm]
+      IsSemiformulaᵢ.defined.iff, freeVariablesᵢ.defined.iff, isSentenceᵢ_iff, emptyset_def,
+      eq_comm]
 
 instance definable : 𝚫ᴬ₁-Predicate (IsSentenceᵢ (V := V) L) := defined.to_definable
+
+@[grind →]
+lemma shift_eq {p : V} (h : IsSentenceᵢ L p) : shiftᵢ L p = p :=
+  (shiftᵢ_eq_self_iff h.isFormulaᵢ.isUFormulaᵢ).mpr h.freeVariablesᵢ_eq
 
 @[simp, grind .]
 lemma quote (σ : Sentenceᵢ L) : IsSentenceᵢ L (⌜σ⌝ : V) where
   isFormulaᵢ := Sentenceᵢ.quote_isSemiformulaᵢ₀ σ
-  shift_eq := by
-    rw [Sentenceᵢ.quote_def, ← Semiformulaᵢ.quote_shift,
+  freeVariablesᵢ_eq := by
+    rw [← shiftᵢ_eq_self_iff (Sentenceᵢ.quote_isSemiformulaᵢ₀ σ).isUFormulaᵢ,
+      Sentenceᵢ.quote_def, ← Semiformulaᵢ.quote_shift,
       Semiformulaᵢ.shift_eq_self_iff.mpr (Semiformulaᵢ.freeVariables_emb σ)]
 
 lemma sound {p : ℕ} (h : IsSentenceᵢ L p) : ∃ σ : Sentenceᵢ L, ⌜σ⌝ = p := by

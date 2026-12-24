@@ -764,9 +764,10 @@ omit H
 
 open Theoryᵢ
 
-variable {T : ArithmeticTheoryᵢ} [T.Presentation 𝚺 1] [𝗛𝗔 ⪯ T] {σ : ArithmeticSentence}
+variable {T : ArithmeticTheoryᵢ} [𝗛𝗔 ⪯ T] {σ : ArithmeticSentence}
 
-lemma provable_imp_fefermanProvabilityPredᵢ (hσ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 1 σ) :
+lemma provable_imp_fefermanProvabilityPredᵢ [T.Presentation 𝚺 1]
+    (hσ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 1 σ) :
     𝗜𝚺₁ ⊢ σ 🡒 fefermanProvabilityPredᵢ (Presentation.formula T).val σⁱ :=
   complete 𝗜𝚺₁ _ fun (V : Type) _ _ ↦ by
     have hV : ∀ π ∈ T, V ⊧/![(⌜π⌝ : V)] (Presentation.formula T).val := by
@@ -782,18 +783,18 @@ lemma provable_imp_fefermanProvabilityPredᵢ (hσ : ℬ[<, ℒₒᵣ].Hierarchy
 
 /-- Formalized `𝚺ᴬ₁`-completeness in `𝗛𝗔`. The class is that of `Hierarchy`, which contains the
 formulas with bounded quantifiers. -/
-theorem provable_imp_fefermanProvability (hσ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 1 σ) :
-    𝗛𝗔 ⊢ σⁱ 🡒 T.fefermanProvability σⁱ := by
+theorem provable_imp_fefermanProvability (τ : T.Presentation 𝚺 1)
+    (hσ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 1 σ) : 𝗛𝗔 ⊢ σⁱ 🡒 fefermanProvability τ σⁱ := by
   have h : 𝗣𝗔 ⊢ σ 🡒 fefermanProvabilityPredᵢ (Presentation.formula T).val σⁱ :=
     WeakerThan.pbl (𝓢 := 𝗜𝚺₁) <| provable_imp_fefermanProvabilityPredᵢ hσ
   rw [fefermanProvability_apply]
   exact provable_imp_of_peano (k := 0) (hierarchy_fefermanProvabilityPredᵢ T σⁱ) h
 
-instance : T.fefermanProvability.HBL3 where
+instance (τ : T.Presentation 𝚺 1) : (fefermanProvability τ).HBL3 where
   D3 {σ} := by
-    have h := provable_imp_fefermanProvability (T := T) (hierarchy_fefermanProvabilityPredᵢ T σ)
-    rwa [← fefermanProvability_apply] at h
+    have h := provable_imp_fefermanProvability τ (hierarchy_fefermanProvabilityPredᵢ T σ)
+    rwa [← fefermanProvability_apply τ] at h
 
-instance : T.fefermanProvability.HBL where
+instance (τ : T.Presentation 𝚺 1) : (fefermanProvability τ).HBL where
 
 end FFL.FirstOrder.Arithmetic.Bootstrapping

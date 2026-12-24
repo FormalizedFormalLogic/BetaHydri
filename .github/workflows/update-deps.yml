@@ -2,7 +2,7 @@ name: Update dependencies
 
 on:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '0 */6 * * *'
   workflow_dispatch:
 
 concurrency:
@@ -17,6 +17,6 @@ jobs:
   update:
     name: Update dependencies
     if: github.repository == 'FormalizedFormalLogic/BetaHydri'
-    uses: ./.github/workflows/update-deps-reusable.yml
+    uses: FormalizedFormalLogic/automation/.github/workflows/update-deps.yml@main
     secrets:
       BOT_APP_PRIVATE_KEY: ${{ secrets.BOT_APP_PRIVATE_KEY }}

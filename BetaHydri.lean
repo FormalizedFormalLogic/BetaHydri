@@ -3,7 +3,11 @@ module -- shake: keep-all -- deprecated_module: ignore
 public import BetaHydri.FirstOrder.Arithmetic.Basic
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Basic
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Coding
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.FreeVariables
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Functions
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Proof.Basic
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Proof.Coding
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Theory
 public import BetaHydri.FirstOrder.Arithmetic.HA.Basic
 public import BetaHydri.FirstOrder.Arithmetic.HA.BoundedQuantifier
 public import BetaHydri.FirstOrder.Arithmetic.HA.Conservativity
@@ -26,6 +30,9 @@ public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.NegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Numeral
 public import BetaHydri.FirstOrder.Arithmetic.iQ.Basic
 public import BetaHydri.FirstOrder.Arithmetic.iQ.NegativeTranslation
+public import BetaHydri.FirstOrder.Incompleteness.Intuitionistic.Definability
+public import BetaHydri.FirstOrder.Incompleteness.Intuitionistic.FefermanProvability
+public import BetaHydri.FirstOrder.Incompleteness.Intuitionistic.SigmaOneCompleteness
 public import BetaHydri.FirstOrder.Incompleteness.ProvabilityAbstraction.Intuitionistic.Basic
 public import BetaHydri.FirstOrder.Incompleteness.ProvabilityAbstraction.Intuitionistic.Preservativity
 public import BetaHydri.FirstOrder.Kripke.Basic

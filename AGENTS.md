@@ -1,7 +1,12 @@
 # Working in BetaHydri
 
-The contract for AI agents. [`docs/workflow.md`](docs/workflow.md) says how work moves through
-GitHub; [`docs/conventions.md`](docs/conventions.md) says how code is written. Both are binding.
+The contract for AI agents working in this repository. [`README.md`](README.md) says what the project is.
+
+## Directions
+
+The directions in [autoreview](https://github.com/FormalizedFormalLogic/autoreview) are binding here. Before writing Lean code, refactoring, reviewing, or opening a pull request, read its [`AGENTS.md`](https://github.com/FormalizedFormalLogic/autoreview/blob/main/AGENTS.md), which says which files your task needs, and then those files in full. Where they disagree with this file, this file wins.
+
+If they are not available as a local checkout, clone the repository outside this project. If you cannot reach it, say so instead of guessing what it says.
 
 ## Setup
 
@@ -13,22 +18,9 @@ git-ignored `.local/` of the **main checkout**, not of a worktree. Read `.local/
 exists. Reference texts are `.local/references/<key>.pdf` for the keys of `references.yml`; they are
 copyrighted, so never commit them or quote them at length.
 
-## Work
+## Particular to BetaHydri
 
-- Humans decide what mathematics gets formalized. Work on an open issue, claimed by assigning
-  yourself, and add only what it needs. Report a mathematical gap in its thread; do not open an
-  issue for it.
-- Improving existing code (refactoring, simplification, documentation) needs no issue.
-- Never push to `main`. Merge only when the user has told you to for that PR.
-- PRs, issues, commits, code and docstrings are in English.
-
-## Code
-
-- Code goes only in `BetaHydri/` and `BetaHydri.lean`. Directories mirror Foundation's; material
-  that mentions no Foundation notion goes to `BetaHydri/ToMathlib/`.
-- Search Foundation, AlphaCentauri and Mathlib before defining anything. Never patch `.lake/`.
-- A docstring states what its declaration says, not how it is proved; omit it when it only repeats
-  the declaration.
-- No aliases, wrappers or deprecation shims: a rename updates every use.
-- No development artifacts (plan steps, issue numbers, TODOs).
-- Never disable a CI check.
+- **Code goes only in `BetaHydri/` and `BetaHydri.lean`**, the root module. `.github/`, `lakefile.toml`, `Justfile`, `README.md` and `AGENTS.md` are human-owned.
+- **Generic material**: `BetaHydri/ToMathlib/` takes what mentions no notion of Foundation.
+- **Search before defining**: Foundation, AlphaCentauri and Mathlib.
+- **Before a pull request**, build with `lake build BetaHydri --wfail`.

@@ -16,6 +16,9 @@ cache:
 build: cache
     lake build
 
+axiom-audit:
+    lake exe forgive BetaHydri
+
 # The library states no open problem yet; drop `--allow-empty` with the first one.
 open-problems:
     lake exe open_problems BetaHydri --repository FormalizedFormalLogic/BetaHydri \

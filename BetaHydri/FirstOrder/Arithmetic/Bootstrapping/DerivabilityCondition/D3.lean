@@ -1,9 +1,10 @@
 module
 
-public import BetaHydri.FirstOrder.Incompleteness.Intuitionistic.FefermanProvability
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.D1
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.D2
 
 /-!
-# Formalized `𝚺ᴬ₁`-completeness of Feferman provability
+# Formalized `𝚺ᴬ₁`-completeness and the derivability condition D3 of Feferman provability
 
 A model of `𝗜𝚺₁` in which every theorem of `𝗛𝗔` is provable from the sentences satisfying a
 `𝚺ᴬ₁`-formula proves each of its true `𝚺ᴬ₁`-sentences.

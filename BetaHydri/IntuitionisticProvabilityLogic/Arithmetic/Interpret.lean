@@ -1,6 +1,7 @@
 module
 
 public import BetaHydri.FirstOrder.Arithmetic.Basic
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Coding
 public import BetaHydri.FirstOrder.Incompleteness.ProvabilityAbstraction.Intuitionistic.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.Logic
 
@@ -52,15 +53,13 @@ end Formula
 
 /-- The provability logic of `T` for `𝔅` relative to `U`: the formulas whose interpretation under
 every realization is provable in `U`. -/
-def _root_.FFL.FirstOrder.ArithmeticTheoryᵢ.provabilityLogicRelativeTo
-    {_ : Language.ReferenceableByᵢ ℒₒᵣ ℒₒᵣ} (T : ArithmeticTheoryᵢ) {T₀ : ArithmeticTheoryᵢ}
-    (𝔅 : Provabilityᵢ T₀ T) (U : ArithmeticTheoryᵢ) : Logic α :=
+def _root_.FFL.FirstOrder.ArithmeticTheoryᵢ.provabilityLogicRelativeTo (T : ArithmeticTheoryᵢ)
+    {T₀ : ArithmeticTheoryᵢ} (𝔅 : Provabilityᵢ T₀ T) (U : ArithmeticTheoryᵢ) : Logic α :=
   {A | ∀ f : Realization α ℒₒᵣ, U ⊢ A.interpret f 𝔅}
 
 /-- The provability logic of `T` for `𝔅`. -/
-abbrev _root_.FFL.FirstOrder.ArithmeticTheoryᵢ.provabilityLogic
-    {_ : Language.ReferenceableByᵢ ℒₒᵣ ℒₒᵣ} (T : ArithmeticTheoryᵢ) {T₀ : ArithmeticTheoryᵢ}
-    (𝔅 : Provabilityᵢ T₀ T) : Logic α :=
+abbrev _root_.FFL.FirstOrder.ArithmeticTheoryᵢ.provabilityLogic (T : ArithmeticTheoryᵢ)
+    {T₀ : ArithmeticTheoryᵢ} (𝔅 : Provabilityᵢ T₀ T) : Logic α :=
   T.provabilityLogicRelativeTo 𝔅 T
 
 end FFL.IntuitionisticProvabilityLogic

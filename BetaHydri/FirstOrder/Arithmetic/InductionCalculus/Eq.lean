@@ -363,8 +363,6 @@ lemma provable_replace [RewriteClosedᵢ 𝓢.inductionClass] {τ₁ τ₂ : Rew
   · intro x
     simpa [provable_iff_derivable, Rew.comp_app] using hf x
 
-/-- If a formula `φ` provably holds of `t` and of nothing else, then `θ` holds of everything
-satisfying `φ` if and only if it holds of `t`. -/
 lemma provable_all_imply_iff [RewriteClosedᵢ 𝓢.inductionClass] {φ θ : Semisentenceᵢ ℒₒᵣ 1}
     {t : ClosedSemiterm ℒₒᵣ 0} (h₁ : 𝓢 ⊢ φ/[t])
     (h₂ : 𝓢 ⊢ ∀¹ (φ 🡒 ᵢ“x. x = !!(Rew.bShift t)”)) : 𝓢 ⊢ ∀¹ (φ 🡒 θ) 🡘 θ/[t] := by

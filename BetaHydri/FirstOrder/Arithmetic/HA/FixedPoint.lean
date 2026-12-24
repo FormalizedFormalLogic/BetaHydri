@@ -15,12 +15,9 @@ namespace FFL.FirstOrder.Arithmetic.HeytingArithmetic
 
 open ProvabilityAbstraction Bootstrapping Bootstrapping.Arithmetic
 
-/-- The formula stating of `x` that `θ` holds of the code of the sentence obtained by substituting
-the numeral of `x` into the formula with code `x`. -/
 noncomputable def diag (θ : Semisentenceᵢ ℒₒᵣ 1) : Semisentenceᵢ ℒₒᵣ 1 :=
   ∀¹ ((ssnumᵢ.val ⇜ ![#0, #1, #1])ⁱ 🡒 θ ⇜ ![#0])
 
-/-- A sentence equivalent in `𝗛𝗔` to `θ` applied to its own code. -/
 noncomputable def fixedpoint (θ : Semisentenceᵢ ℒₒᵣ 1) : Sentenceᵢ ℒₒᵣ :=
   (diag θ)/[⌜diag θ⌝]
 
@@ -42,7 +39,7 @@ private lemma diag_subst (φ : ArithmeticSemisentence 3) (θ : Semisentenceᵢ �
     · exact x.elim
   simp [Rewriting.subst, Semiformula.toIntuitionistic_rew, ← TransitiveRewriting.comp_app, h₁, h₂]
 
-/-- The diagonal lemma: every formula with one variable has a fixed point in `𝗛𝗔`.
+/-- The diagonal lemma.
 
 - [Vis82] -/
 theorem diagonal (θ : Semisentenceᵢ ℒₒᵣ 1) : 𝗛𝗔 ⊢ fixedpoint θ 🡘 θ/[⌜fixedpoint θ⌝] := by

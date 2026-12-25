@@ -33,6 +33,7 @@ public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.Schema
 public import BetaHydri.FirstOrder.Arithmetic.Schemata
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Basic
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Decidable
+public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Kripke
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.NegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Numeral
 public import BetaHydri.FirstOrder.Arithmetic.iQ.Basic

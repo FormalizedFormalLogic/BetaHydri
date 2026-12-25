@@ -100,28 +100,18 @@ theorem forces_toIntuitionistic_exsItr_iff_eval {K : Kripke.Structure ℒₒᵣ}
     (hδ : ℬ[<, ℒₒᵣ].Hierarchy Γ 0 δ) {bv : Fin n → K.Domain w} :
     w ⊩[fun i ↦ bv i|Empty.elim] (∃¹^[k] δ)ⁱ ↔
       (∃¹^[k] δ).Eval (s := K.domainStructure w) bv Empty.elim := by
-  have h₁ : ∀ (k : ℕ) (φ : ArithmeticSemisentence (n + k)),
-      (∀ bv : Fin (n + k) → K.Domain w, w ⊩[fun i ↦ bv i|Empty.elim] φⁱ ↔
-        φ.Eval (s := K.domainStructure w) bv Empty.elim) →
-      (w ⊩[fun i ↦ bv i|Empty.elim] (∃¹^[k] φ)ⁱ ↔
-        (∃¹^[k] φ).Eval (s := K.domainStructure w) bv Empty.elim) := by
-    intro k
-    induction k with
-    | zero => exact fun φ h ↦ h bv
-    | succ k ih =>
-      intro φ h
-      apply ih (∃¹ φ)
-      intro b
-      have h₂ : ∀ x : K.Domain w, w ⊩[(x : K.Carrier) :> fun i ↦ (b i : K.Carrier)|Empty.elim] φⁱ ↔
-          φ.Eval (s := K.domainStructure w) (x :> b) Empty.elim := by
-        intro x
-        rw [← h (x :> b)]
-        apply iff_of_eq
-        congr 1
-        exact funext <| Fin.cases rfl fun _ ↦ rfl
-      rw [Semiformula.eval_ex]
-      exact ⟨fun ⟨x, hx, h₃⟩ ↦ ⟨⟨x, hx⟩, (h₂ ⟨x, hx⟩).mp h₃⟩,
-        fun ⟨x, h₃⟩ ↦ ⟨x, x.property, (h₂ x).mpr h₃⟩⟩
-  exact h₁ k δ fun _ ↦ forces_toIntuitionistic_iff_eval hK hδ
+  have h₁ : ∀ b : Fin (n + k) → K.Domain w, w ⊩[fun i ↦ b i|Empty.elim] δⁱ ↔
+      δ.Eval (s := K.domainStructure w) b Empty.elim :=
+    fun _ ↦ forces_toIntuitionistic_iff_eval hK hδ
+  clear hδ
+  induction k with
+  | zero => exact h₁ bv
+  | succ k ih =>
+    apply ih (δ := ∃¹ δ)
+    intro b
+    have h₂ : ∀ x : K.Domain w, (fun i : Fin (n + (k + 1)) ↦ ((x :> b) i : K.Carrier)) =
+        (x : K.Carrier) :> fun i ↦ (b i : K.Carrier) :=
+      fun _ ↦ funext <| Fin.cases rfl fun _ ↦ rfl
+    simp [← h₁, h₂]
 
 end FFL.FirstOrder.Arithmetic.HeytingArithmetic

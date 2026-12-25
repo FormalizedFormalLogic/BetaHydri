@@ -43,7 +43,7 @@ lemma str_rel_iff_of_le (h : v ≤ w) {k : ℕ} (R : Language.Rel ℒₒᵣ k) {
 /-- In a Kripke model of `𝗶𝗣𝗔⁻`, a world forces the negation of an atomic formula if and only if the
 formula is false in the classical structure on the domain of the world. -/
 @[grind =>]
-theorem forces_not_rel_iff_not_eval {ξ : Type*} {n k : ℕ} {R : Language.Rel ℒₒᵣ k}
+lemma forces_not_rel_iff_not_eval {ξ : Type*} {n k : ℕ} {R : Language.Rel ℒₒᵣ k}
     {t : Fin k → Semiterm ℒₒᵣ ξ n} {bv : Fin n → K.Domain w} {fv : ξ → K.Domain w} :
     w ⊩[fun i ↦ bv i|fun x ↦ fv x] (∼(.rel R t)) ↔
       ¬(Semiformula.rel R t).Eval bv fv := by
@@ -59,6 +59,17 @@ theorem forces_not_rel_iff_not_eval {ξ : Type*} {n k : ℕ} {R : Language.Rel �
     simp
   rw [h₂, Forces.not]
   exact ⟨fun h ↦ h w le_rfl, fun h v hv ↦ (h₁ v hv).not.mpr h⟩
+
+/-- In a Kripke model of `𝗶𝗣𝗔⁻`, a world forces an open formula if and only if the formula is true
+in the classical structure on the domain of the world. -/
+theorem forces_toIntuitionistic_iff_eval_of_open {ξ : Type*} {n : ℕ} {φ : Semiformula ℒₒᵣ ξ n}
+    (hφ : φ.Open) {bv : Fin n → K.Domain w} {fv : ξ → K.Domain w} :
+    w ⊩[fun i ↦ bv i|fun x ↦ fv x] φⁱ ↔ φ.Eval bv fv := by
+  induction φ using Semiformula.rec' with
+  | hverum | hfalsum | hrel => simp
+  | hnrel => simpa using forces_not_rel_iff_not_eval hK
+  | hand | hor => simp_all
+  | hall | hexs => simp at hφ
 
 /-- In a Kripke model of `𝗶𝗣𝗔⁻`, the classical structure on the domain of a world is a substructure
 of the one of every later world. -/

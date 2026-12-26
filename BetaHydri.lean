@@ -21,6 +21,7 @@ public import BetaHydri.FirstOrder.Arithmetic.HA.Decidable
 public import BetaHydri.FirstOrder.Arithmetic.HA.FixedPoint
 public import BetaHydri.FirstOrder.Arithmetic.HA.Friedman
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke
+public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.Leaves
 public import BetaHydri.FirstOrder.Arithmetic.HA.Slash
 public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.Basic
 public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.Entailment

@@ -18,6 +18,8 @@ namespace ProvabilityAbstraction.Provability
 
 variable {L : Language} [L.ReferenceableBy L] {T₀ T : Theory L} {𝔅 : Provability T₀ T} {n m : ℕ}
 
+/-- The sentence `𝔅^[n + 1] ⊥ ⋏ ∼𝔅^[n] ⊥`. For the standard provability predicate of an arithmetic
+theory `T` extending `𝗜𝚺₁`, it is true in `ℕ` if and only if `T.height = n`. -/
 def exactHeight (𝔅 : Provability T₀ T) (n : ℕ) : Sentence L := 𝔅^[n + 1] ⊥ ⋏ ∼𝔅^[n] ⊥
 
 lemma exactHeight_incompatible [𝔅.HBL3] (h : n ≠ m) :

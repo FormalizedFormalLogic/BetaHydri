@@ -79,3 +79,6 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Completeness
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Kripke
+public import BetaHydri.Propositional.Kripke.Basic
+public import BetaHydri.Propositional.Kripke.Completeness
+public import BetaHydri.Propositional.Kripke.Leaves

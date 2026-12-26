@@ -47,26 +47,44 @@ end ProvabilityAbstraction.Provability
 
 namespace Arithmetic
 
-variable (T : ArithmeticTheory) [T.Presentation 𝚺 1] [𝗜𝚺₁ ⪯ T] [T.SoundOnHierarchy 𝚺 1]
+variable (T : ArithmeticTheory) [T.Presentation 𝚺 1] [𝗜𝚺₁ ⪯ T]
+
+/-- There is a model of `T` in which the sentence of exact height `m` is true for `m = n` only, if
+and only if `n < T.height`. -/
+theorem exists_model_exactHeight_iff_lt_height (n : ℕ) :
+    (∃ (M : Type*) (_ : ORingStructure M), M↓[ℒₒᵣ] ⊧* T ∧
+      ∀ m, M↓[ℒₒᵣ] ⊧ T.standardProvability.exactHeight m ↔ m = n) ↔ n < T.height := by
+  have h₀ : n < T.height ↔ T ⊬ ∼T.standardProvability.exactHeight n := by
+    rw [← not_le, Provability.height_le_iff_boxBot,
+      ← Provability.provable_neg_exactHeight_iff (𝔅 := T.standardProvability)]
+  rw [h₀]
+  constructor
+  · rintro ⟨M, _, hM, h⟩ h₁
+    have h₂ := models_of_provable hM h₁
+    have h₃ := (h n).mpr rfl
+    simp_all
+  · intro h₁
+    by_contra! h
+    apply h₁
+    have : 𝗘𝗤 ℒₒᵣ ⪯ T := WeakerThan.trans (𝓣 := 𝗜𝚺₁) inferInstance inferInstance
+    apply complete
+    intro M _ hM
+    obtain ⟨m, h₂⟩ := h M inferInstance hM
+    by_cases hm : m = n
+    · simp_all
+    · have h₃ : M↓[ℒₒᵣ] ⊧ ∼(T.standardProvability.exactHeight m ⋏
+          T.standardProvability.exactHeight n) :=
+        models_of_provable hM <| WeakerThan.pbl <|
+          T.standardProvability.exactHeight_incompatible hm
+      simp_all
 
 /-- For every `n` there is a model of `T` in which the sentence of exact height `m` is true for
 `m = n` only. -/
-theorem exists_model_exactHeight_iff (n : ℕ) :
+lemma exists_model_exactHeight_iff [T.SoundOnHierarchy 𝚺 1] (n : ℕ) :
     ∃ (M : Type*) (_ : ORingStructure M), M↓[ℒₒᵣ] ⊧* T ∧
       ∀ m, M↓[ℒₒᵣ] ⊧ T.standardProvability.exactHeight m ↔ m = n := by
-  by_contra! h
-  apply T.standardProvability.exactHeight_unrefutable (n := n)
-  have : 𝗘𝗤 ℒₒᵣ ⪯ T := WeakerThan.trans (𝓣 := 𝗜𝚺₁) inferInstance inferInstance
-  apply complete
-  intro M _ hM
-  obtain ⟨m, h₁⟩ := h M inferInstance hM
-  by_cases hm : m = n
-  · simp_all
-  · have h₂ : M↓[ℒₒᵣ] ⊧ ∼(T.standardProvability.exactHeight m ⋏
-        T.standardProvability.exactHeight n) :=
-      models_of_provable hM <| WeakerThan.pbl <|
-        T.standardProvability.exactHeight_incompatible hm
-    simp_all
+  apply (exists_model_exactHeight_iff_lt_height T n).mpr
+  simp [height_eq_top_of_sigma1_sound T]
 
 end Arithmetic
 

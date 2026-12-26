@@ -93,7 +93,7 @@ lemma addLeaves_val_world : (M.addLeaves m hm).Val (world x) a ↔ M.Val x a := 
 lemma addLeaves_val_leaf : (M.addLeaves m hm).Val (leaf x) a ↔ M.Val (m x) a := Iff.rfl
 
 @[simp, grind =]
-lemma forces_addLeaves_leaf (hmin : ∀ x, IsMin (m x)) :
+lemma forces_addLeaves_leaf (hmin : IsMin (m x)) :
     leaf x ⊩[M.addLeaves m hm] A ↔ m x ⊩[M] A := by
   induction A with
   | hatom a => rfl
@@ -101,7 +101,7 @@ lemma forces_addLeaves_leaf (hmin : ∀ x, IsMin (m x)) :
   | hand A B ihA ihB => exact and_congr ihA ihB
   | hor A B ihA ihB => exact or_congr ihA ihB
   | himp A B ihA ihB =>
-    rw [forces_imp_of_isMin (isMin_leaf x), forces_imp_of_isMin (hmin x), ihA, ihB]
+    rw [forces_imp_of_isMin (isMin_leaf x), forces_imp_of_isMin hmin, ihA, ihB]
 
 @[simp, grind =]
 lemma forces_addLeaves_world (hmin : ∀ x, IsMin (m x)) :
@@ -119,8 +119,8 @@ lemma forces_addLeaves_world (hmin : ∀ x, IsMin (m x)) :
       cases z with
       | world y => exact ihB.mpr <| h y hzx (ihA.mp hA)
       | leaf y =>
-        apply (forces_addLeaves_leaf hmin).mpr
-        exact h (m y) ((hm y).trans hzx) ((forces_addLeaves_leaf hmin).mp hA)
+        apply (forces_addLeaves_leaf (hmin y)).mpr
+        exact h (m y) ((hm y).trans hzx) ((forces_addLeaves_leaf (hmin y)).mp hA)
 
 end Model
 

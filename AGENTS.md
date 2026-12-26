@@ -21,6 +21,6 @@ copyrighted, so never commit them or quote them at length.
 ## Particular to BetaHydri
 
 - **Code goes only in `BetaHydri/` and `BetaHydri.lean`**, the root module. `.github/`, `lakefile.toml`, `Justfile`, `README.md` and `AGENTS.md` are human-owned.
-- **Generic material**: `BetaHydri/ToMathlib/` takes what mentions no notion of Foundation.
+- **Generic material**: `BetaHydri/ToMathlib/` takes what is reusable outside the construction at hand and mentions no notion of Foundation.
 - **Search before defining**: Foundation, AlphaCentauri and Mathlib.
 - **Before a pull request**, build with `lake build BetaHydri --wfail`.

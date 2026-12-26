@@ -22,6 +22,7 @@ public import BetaHydri.FirstOrder.Arithmetic.HA.FixedPoint
 public import BetaHydri.FirstOrder.Arithmetic.HA.Friedman
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.Leaves
+public import BetaHydri.FirstOrder.Arithmetic.HA.Propositional
 public import BetaHydri.FirstOrder.Arithmetic.HA.Slash
 public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.Basic
 public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.Entailment
@@ -47,6 +48,7 @@ public import BetaHydri.FirstOrder.Kripke.Basic
 public import BetaHydri.FirstOrder.Kripke.Completeness
 public import BetaHydri.FirstOrder.Kripke.Completeness.CanonicalModel
 public import BetaHydri.FirstOrder.Kripke.Completeness.Saturation
+public import BetaHydri.FirstOrder.Kripke.Propositional
 public import BetaHydri.FirstOrder.Kripke.Pruning
 public import BetaHydri.FirstOrder.Kripke.Soundness
 public import BetaHydri.FirstOrder.Kripke.Truth
@@ -54,6 +56,7 @@ public import BetaHydri.FirstOrder.LJ.Derivable
 public import BetaHydri.FirstOrder.LJ.Entailment
 public import BetaHydri.FirstOrder.LJ.Friedman
 public import BetaHydri.FirstOrder.LJ.GödelGentzen
+public import BetaHydri.FirstOrder.LJ.Propositional
 public import BetaHydri.FirstOrder.LJ.ToClassical
 public import BetaHydri.FirstOrder.Syntax.Classical.ToIntuitionistic
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.BinderNotation

@@ -54,10 +54,10 @@ lemma exists_extension {Γ : Finset (Formula α)} (hΓ : Γ ⊆ A.subformulas)
     ∃ x : PrimeSet A, Γ ⊆ x.formulas ∧ ↑x.formulas *⊬[(Hilbert.Int : Hilbert α)] C := by
   classical
   let s := A.subformulas.powerset.filter
-    fun Δ : Finset (Formula α) ↦ Γ ⊆ Δ ∧ ↑Δ *⊬[(Hilbert.Int : Hilbert α)] C
-  have hs : s.Nonempty := ⟨Γ, Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr hΓ, subset_rfl, h⟩⟩
-  obtain ⟨Δ, hΔ⟩ := s.exists_maximal hs
-  obtain ⟨hΔsub, hΓΔ, hΔC⟩ := Finset.mem_filter.mp hΔ.prop
+    fun Δ : Finset (Formula α) ↦ ↑Δ *⊬[(Hilbert.Int : Hilbert α)] C
+  obtain ⟨Δ, hΓΔ, hΔ⟩ := s.exists_le_maximal <|
+    Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr hΓ, h⟩
+  obtain ⟨hΔsub, hΔC⟩ := Finset.mem_filter.mp hΔ.prop
   rw [Finset.mem_powerset] at hΔsub
   have insert_provable : ∀ D ∈ A.subformulas, D ∉ Δ →
       insert D (Δ : Set (Formula α)) *⊢[(Hilbert.Int : Hilbert α)] C := by
@@ -67,7 +67,6 @@ lemma exists_extension {Γ : Finset (Formula α)} (hΓ : Γ ⊆ A.subformulas)
       apply Finset.mem_filter.mpr
       and_intros
       · exact Finset.mem_powerset.mpr (Finset.insert_subset hD hΔsub)
-      · exact hΓΔ.trans (Finset.subset_insert _ _)
       · rwa [Finset.coe_insert]
     exact hDΔ <| hΔ.le_of_ge this (Finset.subset_insert _ _) (Finset.mem_insert_self _ _)
   have mem_of_provable :

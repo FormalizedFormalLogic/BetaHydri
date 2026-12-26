@@ -82,4 +82,3 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Kripke
 public import BetaHydri.Propositional.Kripke.Basic
 public import BetaHydri.Propositional.Kripke.Completeness
 public import BetaHydri.Propositional.Kripke.Leaves
-public import BetaHydri.ToMathlib.Order.WithLeaves

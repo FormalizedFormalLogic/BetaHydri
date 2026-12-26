@@ -165,16 +165,16 @@ lemma allItr_iff [RewriteClosedᵢ 𝓢.inductionClass] {k : ℕ} {φ : Semiprop
       rw [e]
       exact h.rewrite f
     · intro h
-      have h := h (&·) ![]
+      replace h := h (&·) ![]
       rw [e] at h
       simpa using h
   | succ k ih =>
     rw [allItr_succ, ih]
     constructor
     · intro h f w
-      have h := h f fun i ↦ w i.succ
+      replace h := h f fun i ↦ w i.succ
       rw [Rewriting.app_all] at h
-      have h := h.trans_lj <| LJ.Derivation.specialize (LJ.Derivation.eta _) (w 0)
+      replace h := h.trans_lj <| LJ.Derivation.specialize (LJ.Derivation.eta _) (w 0)
       rw [Rewriting.subst, ← TransitiveRewriting.comp_app] at h
       have e : (Rew.subst ![w 0]).comp (Rew.bind (fun i ↦ w i.succ) f).q = Rew.bind w f := by
         ext x
@@ -192,7 +192,7 @@ lemma allItr_iff [RewriteClosedᵢ 𝓢.inductionClass] {k : ℕ} {φ : Semiprop
         · simp [Rew.comp_app]
       have e₂ : Rew.shift.comp (Rew.rewrite f) = Rew.rewrite fun x ↦ Rew.shift (f x) := by
         ext x <;> simp [Rew.comp_app]
-      have h : Γ.map (Rew.shift.comp (Rew.rewrite f) ▹ ·) ⊢ᴵ[𝓢]
+      replace h : Γ.map (Rew.shift.comp (Rew.rewrite f) ▹ ·) ⊢ᴵ[𝓢]
           some ((Rew.free.comp (Rew.bind w f).q : Rew ℒₒᵣ ℕ (0 + k + 1) ℕ 0) ▹ φ) := by
         rw [e₁, e₂]
         exact h _ _

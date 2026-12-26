@@ -2,15 +2,15 @@ module
 
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.Leaves
 public import BetaHydri.FirstOrder.Incompleteness.ProvabilityAbstraction.ExactHeight
-public import BetaHydri.FirstOrder.Kripke.Propositional
 public import BetaHydri.FirstOrder.Kripke.Soundness
 public import BetaHydri.Propositional.Kripke.Completeness
+public import BetaHydri.Propositional.Kripke.Interpret
 
 /-!
 # The propositional logic of `𝗛𝗔`
 
 A propositional formula is provable in intuitionistic propositional logic if and only if `𝗛𝗔`
-proves all of its interpretations by arithmetic sentences (de Jongh's theorem). So the
+proves its interpretation under every realization (de Jongh's theorem). So the
 propositional logic of `𝗛𝗔` is intuitionistic propositional logic.
 
 - [AB05]
@@ -22,7 +22,7 @@ propositional logic of `𝗛𝗔` is intuitionistic propositional logic.
 namespace FFL.FirstOrder.Arithmetic.HeytingArithmetic
 
 open FFL.Entailment ProvabilityAbstraction
-open Propositional (Hilbert)
+open Propositional (Hilbert Realization)
 open Propositional.Kripke (WithLeaves)
 open Propositional.Kripke.WithLeaves Propositional.Kripke.Model
 open Kripke.Structure Kripke.Structure.ofLeaves
@@ -82,14 +82,14 @@ lemma forces_lowerSetSentence_iff
 
 end
 
-/-- Substitutions of arithmetic sentences jointly embed intuitionistic propositional logic
+/-- Realizations by arithmetic sentences jointly embed intuitionistic propositional logic
 faithfully into `𝗛𝗔`: a formula is provable in the logic if and only if `𝗛𝗔` proves its
-interpretation under every substitution.
+interpretation under every realization.
 
 - [AB05]
 - [Tro73] -/
 theorem forall_provable_interpret_iff {α : Type*} {A : Propositional.Formula α} :
-    (∀ f : α → Sentenceᵢ ℒₒᵣ, 𝗛𝗔 ⊢ A.interpret f) ↔ (Hilbert.Int : Hilbert α) ⊢ A := by
+    (∀ f : Realization α ℒₒᵣ, 𝗛𝗔 ⊢ A.interpret f) ↔ (Hilbert.Int : Hilbert α) ⊢ A := by
   constructor
   · intro h
     by_contra hA
@@ -111,10 +111,10 @@ theorem forall_provable_interpret_iff {α : Type*} {A : Propositional.Formula α
       obtain ⟨y, hyx, hy⟩ := exists_minimal_le_of_wellFoundedLT (fun _ ↦ True) x trivial
       exact ⟨y, hyx, minimal_true.mp hy⟩
     choose m hm hmin using this
-    let B : α → Sentenceᵢ ℒₒᵣ := fun a ↦
+    let f : Realization α ℒₒᵣ := ⟨fun a ↦
       lowerSetSentence (fun x ↦ (𝗣𝗔.standardProvability.exactHeight (i x))ⁱ)
-        {z | (N.addLeaves m hm).Val z a}
-    have hB : ∀ a z, Forces (K := ofLeaves κ M) z ![] Empty.elim (B a) ↔
+        {z | (N.addLeaves m hm).Val z a}⟩
+    have hf : ∀ a z, Forces (K := ofLeaves κ M) z ![] Empty.elim (f.val a) ↔
         (N.addLeaves m hm).Val z a := by
       intro a z
       apply forces_lowerSetSentence_iff hAx
@@ -123,8 +123,8 @@ theorem forall_provable_interpret_iff {α : Type*} {A : Propositional.Formula α
       · intro x hx ha
         have e : m x = x := le_antisymm (hm x) (hx (hm x))
         simpa [e] using ha
-    have hK := (forces_interpret_iff (N := N.addLeaves m hm) hB).mp <|
-      sound_theory (h B) (models_ofLeaves (P := κ) (M := M)) (WithLeaves.world x₀)
+    have hK := (forces_interpret_iff (N := N.addLeaves m hm) hf).mp <|
+      sound_theory (h f) (models_ofLeaves (P := κ) (M := M)) (WithLeaves.world x₀)
     exact hx₀ <| (forces_addLeaves_world hmin).mp hK
   · intro h f
     exact Propositional.Hilbert.Int.provable_interpret h

@@ -7,8 +7,8 @@ public import Foundation.Propositional.Hilbert.Basic
 /-!
 # Interpretations of propositional formulas in first-order sentences
 
-An interpretation substitutes a sentence for each propositional variable. Intuitionistic
-propositional logic is sound for these interpretations in every intuitionistic theory.
+A realization assigns a sentence to each propositional variable. Intuitionistic propositional logic
+is sound for the interpretations under realizations in every intuitionistic theory.
 -/
 
 @[expose] public section
@@ -19,17 +19,20 @@ open FirstOrder FFL.Entailment
 
 variable {α : Type*} {L : Language}
 
-/-- The sentence obtained from a propositional formula by substituting `f a` for each variable
-`a`. -/
+/-- An assignment of a sentence to each propositional variable. -/
+structure Realization (α : Type*) (L : Language) where
+  val : α → Sentenceᵢ L
+
+/-- The interpretation of a formula under a realization. -/
 @[simp, grind]
-def Formula.interpret (f : α → Sentenceᵢ L) : Formula α → Sentenceᵢ L
-  | #a    => f a
+def Formula.interpret (f : Realization α L) : Formula α → Sentenceᵢ L
+  | #a    => f.val a
   | ⊥     => ⊥
   | A ⋏ B => A.interpret f ⋏ B.interpret f
   | A ⋎ B => A.interpret f ⋎ B.interpret f
   | A 🡒 B => A.interpret f 🡒 B.interpret f
 
-lemma Hilbert.Int.provable_interpret {T : Theoryᵢ L} {f : α → Sentenceᵢ L} {A : Formula α}
+lemma Hilbert.Int.provable_interpret {T : Theoryᵢ L} {f : Realization α L} {A : Formula α}
     (h : (Hilbert.Int : Hilbert α) ⊢ A) : T ⊢ A.interpret f := by
   classical
   obtain ⟨p⟩ := h

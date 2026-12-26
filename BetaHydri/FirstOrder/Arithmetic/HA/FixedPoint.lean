@@ -15,13 +15,9 @@ family of formulas simultaneously, and every formula with further variables as p
 namespace FFL.FirstOrder.Arithmetic.HeytingArithmetic
 
 open ProvabilityAbstraction Bootstrapping Bootstrapping.Arithmetic
+open InductionCalculus (allClosure_eq_allItr)
 
 variable {k : ℕ}
-
-private lemma allClosure_eq_allItr (φ : Semisentenceᵢ ℒₒᵣ (0 + k)) : ∀¹* φ = ∀¹^[k] φ := by
-  induction k with
-  | zero => rfl
-  | succ k ih => exact ih (∀¹ φ)
 
 private lemma derivable_allItr_imply_iff_of_sigma1 {γ : ArithmeticSemisentence (0 + k)}
     {t : Fin (0 + k) → ClosedSemiterm ℒₒᵣ 0} (hγ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 1 γ)

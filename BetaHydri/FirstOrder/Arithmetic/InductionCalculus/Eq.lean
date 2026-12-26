@@ -18,6 +18,10 @@ open Semiformulaᵢ Rewriting LawfulSyntacticRewriting
 
 variable {𝓢 : InductionCalculus} {Γ Δ : LJ.Sequent ℒₒᵣ} {Ξ : LJ.Head ℒₒᵣ} {φ ψ : Propositionᵢ ℒₒᵣ}
 
+lemma allClosure_eq_allItr {ξ : Type*} : ∀ {k} (φ : Semiformulaᵢ ℒₒᵣ ξ (0 + k)), ∀¹* φ = ∀¹^[k] φ
+  | 0, _ => rfl
+  | _ + 1, φ => allClosure_eq_allItr (∀¹ φ)
+
 /-! ## Structural rules for derivability -/
 
 namespace Derivable
@@ -197,11 +201,6 @@ lemma allItr_iff [RewriteClosedᵢ 𝓢.inductionClass] {k : ℕ} {φ : Semiprop
         rw [e₁, e₂]
         exact h _ _
       simpa [Rewriting.shifts, TransitiveRewriting.comp_app] using h
-
-lemma allItr_elim [RewriteClosedᵢ 𝓢.inductionClass] {k : ℕ} {φ : Semipropositionᵢ ℒₒᵣ (0 + k)}
-    (h : Γ ⊢ᴵ[𝓢] some (∀¹^[k] φ)) (w : Fin (0 + k) → SyntacticTerm ℒₒᵣ) :
-    Γ ⊢ᴵ[𝓢] some (φ ⇜ w) := by
-  simpa [Rewriting.subst, Rew.subst] using allItr_iff.mp h (&·) w
 
 /-- A universal closure of a formula without free variables is derivable from the empty sequent if
 its instance at pairwise distinct free variables is. -/
@@ -423,7 +422,8 @@ lemma derivable_allItr_imply_iff [RewriteClosedᵢ 𝓢.inductionClass] {k : ℕ
     (h₂ : ∀ i, Γ ⊢ᴵ[𝓢] some (∀¹^[k] (φ 🡒 ᵢ“#i = !!(Rew.subst ![] (t i))”))) :
     Γ ⊢ᴵ[𝓢] some (∀¹^[k] (φ 🡒 θ) 🡘 θ ⇜ t) := by
   apply Derivable.and_intro <;> apply Derivable.imply_intro
-  · have h := (Derivable.assumption (𝓢 := 𝓢) Γ (∀¹^[k] (φ 🡒 θ))).allItr_elim t
+  · rw [← allClosure_eq_allItr]
+    have h := (Derivable.assumption (𝓢 := 𝓢) Γ (∀¹* (φ 🡒 θ))).subst_of_allClosure t
     simp only [Rewriting.subst, LogicalConnective.HomClass.map_imply] at h
     exact h.mp <| h₁.weaken _
   · apply Derivable.allItr_iff.mpr

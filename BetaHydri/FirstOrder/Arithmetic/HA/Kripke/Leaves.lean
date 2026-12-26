@@ -89,9 +89,7 @@ lemma forces_leaf_iff {φ : Semiformulaᵢ ℒₒᵣ ξ n} {bv : Fin n → (ofLe
   have : ∀ y, Nonempty (M y) := fun _ ↦ ⟨0⟩
   have hle : ∀ v : ofLeaves P M, v ≤ WithLeaves.leaf x ↔ v = WithLeaves.leaf x := by
     rintro (y | y) <;> simp
-  have hcons : ∀ {m} (a : (ofLeaves P M).Carrier) (bv : Fin m → (ofLeaves P M).Carrier),
-      (fun i ↦ (a :> bv) i x) = a x :> fun i ↦ bv i x :=
-    fun _ _ ↦ funext <| Fin.cases rfl fun _ ↦ rfl
+  have hcons := fun {m} ↦ Matrix.comp_vecCons' (n := m) fun c : (ofLeaves P M).Carrier ↦ c x
   induction φ using Semiformulaᵢ.rec' with
   | hRel R t =>
     rw [Forces.rel, Semiformulaᵢ.toClassical_rel, Semiformula.eval_rel]
@@ -138,7 +136,7 @@ omit [Preorder P] [Nonempty P] [∀ x, (M x)↓[ℒₒᵣ] ⊧* 𝗥₀] in
 private lemma cons_numeral {m} (a : ℕ) (b : Fin m → ℕ) :
     ((fun _ ↦ numeral a) :> fun i _ ↦ numeral (b i) : Fin (m + 1) → ∀ x, M x) =
       fun i _ ↦ numeral ((a :> b) i) :=
-  funext <| Fin.cases rfl fun _ ↦ rfl
+  (Matrix.comp_vecCons' (fun (k : ℕ) (x : P) ↦ (numeral k : M x)) a b).symm
 
 lemma forces_world_iff_of_isCoherent {φ : Semiformulaᵢ ℒₒᵣ ξ n} (hφ : φ.IsCoherent)
     {b : Fin n → ℕ} {f : ξ → ℕ} :
@@ -175,26 +173,6 @@ lemma forces_world_iff_of_isCoherent {φ : Semiformulaᵢ ℒₒᵣ ξ n} (hφ :
       rw [cons_numeral]
       exact ih.mpr h
 
-lemma eval_of_forces_world {φ : Semiformulaᵢ ℒₒᵣ ξ n} (hφ : φ.IsCoherentImplication)
-    {b : Fin n → ℕ} {f : ξ → ℕ}
-    (h : Forces (K := ofLeaves P M) (WithLeaves.world x) (fun i _ ↦ numeral (b i))
-      (fun j _ ↦ numeral (f j)) φ) : φᶜ.Eval (M := ℕ) b f := by
-  induction hφ with
-  | of_isCoherent hφ => exact (forces_world_iff_of_isCoherent hφ).mp h
-  | and _ _ ihφ ihψ =>
-    rw [Semiformulaᵢ.toClassical_and, LogicalConnective.HomClass.map_and]
-    exact ⟨ihφ h.1, ihψ h.2⟩
-  | imply hφ _ ih =>
-    apply Semiformula.eval_toClassical_imp.mpr
-    intro h'
-    exact ih <| h _ (le_refl _) <| (forces_world_iff_of_isCoherent hφ).mpr h'
-  | all _ ih =>
-    rw [Semiformulaᵢ.toClassical_all, Semiformula.eval_all]
-    intro a
-    apply ih
-    rw [← cons_numeral]
-    exact h _ (le_refl _) _ ⟨a, rfl⟩
-
 lemma forces_world_iff_of_isCoherentImplication {φ : Semiformulaᵢ ℒₒᵣ ξ n}
     (hφ : φ.IsCoherentImplication) {b : Fin n → ℕ} {f : ξ → ℕ} :
     Forces (K := ofLeaves P M) (WithLeaves.world x) (fun i _ ↦ numeral (b i))
@@ -204,9 +182,25 @@ lemma forces_world_iff_of_isCoherentImplication {φ : Semiformulaᵢ ℒₒᵣ �
           (fun j _ ↦ numeral (f j)) φ := by
   constructor
   · intro h
-    exact ⟨eval_of_forces_world hφ h, fun y hy ↦
-      Forces.monotone (K := ofLeaves P M) (w := WithLeaves.world x)
-        (fun i ↦ ⟨_, rfl⟩) (fun j ↦ ⟨_, rfl⟩) h hy⟩
+    constructor
+    · induction hφ with
+      | of_isCoherent hφ => exact (forces_world_iff_of_isCoherent hφ).mp h
+      | and _ _ ihφ ihψ =>
+        rw [Semiformulaᵢ.toClassical_and, LogicalConnective.HomClass.map_and]
+        exact ⟨ihφ h.1, ihψ h.2⟩
+      | imply hφ _ ih =>
+        apply Semiformula.eval_toClassical_imp.mpr
+        intro h'
+        exact ih <| h _ (le_refl _) <| (forces_world_iff_of_isCoherent hφ).mpr h'
+      | all _ ih =>
+        rw [Semiformulaᵢ.toClassical_all, Semiformula.eval_all]
+        intro a
+        apply ih
+        rw [← cons_numeral]
+        exact h _ (le_refl _) _ ⟨a, rfl⟩
+    · intro y hy
+      exact Forces.monotone (K := ofLeaves P M) (w := WithLeaves.world x)
+        (fun i ↦ ⟨_, rfl⟩) (fun j ↦ ⟨_, rfl⟩) h hy
   rintro ⟨hℕ, hleaf⟩
   induction hφ generalizing x with
   | of_isCoherent h => exact (forces_world_iff_of_isCoherent h).mpr hℕ

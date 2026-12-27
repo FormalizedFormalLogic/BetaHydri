@@ -52,17 +52,23 @@ inductive Derivation : Sequent α → Formula α → Type _
 | negativeOr {Γ : Sequent α} {A B C : Formula α} :
   A ⋎ B ∈ Γ → Derivation (Γ + ⦃A⦄) C → Derivation (Γ + ⦃B⦄) C → Derivation Γ C
 
-infix:45 " ⊢ᴸᴶ⁰ " => Derivation
+infix:45 " ⊢ᴸᴶ⁰! " => Derivation
+
+abbrev Derivable (Γ : Sequent α) (A : Formula α) : Prop := Nonempty (Γ ⊢ᴸᴶ⁰! A)
+
+infix:45 " ⊢ᴸᴶ⁰ " => Derivable
+
+notation:45 Γ:46 " ⊬ᴸᴶ⁰ " A:46 => ¬Derivable Γ A
 
 attribute [local grind =] Multiset.subset_iff Multiset.mem_add Multiset.mem_atom_iff
 
-variable {Γ : Sequent α} {A B C : Formula α}
+variable {Γ Δ : Sequent α} {A B C : Formula α}
 
 namespace Derivation
 
 /-- Weakening and contraction of the antecedent at once. -/
-def weakening {Γ Δ : Sequent α} {C : Formula α} (d : Γ ⊢ᴸᴶ⁰ C) (h : Γ ⊆ Δ := by grind) :
-    Δ ⊢ᴸᴶ⁰ C :=
+def weakening {Γ Δ : Sequent α} {C : Formula α} (d : Γ ⊢ᴸᴶ⁰! C) (h : Γ ⊆ Δ := by grind) :
+    Δ ⊢ᴸᴶ⁰! C :=
   match d with
   | identity ha => identity (h ha)
   | falsum hb => falsum (h hb)
@@ -75,7 +81,7 @@ def weakening {Γ Δ : Sequent α} {C : Formula α} (d : Γ ⊢ᴸᴶ⁰ C) (h :
   | negativeOr ho d₁ d₂ => negativeOr (h ho) d₁.weakening d₂.weakening
 
 /-- The identity rule for an arbitrary formula. -/
-def eta {Γ : Sequent α} : (A : Formula α) → (h : A ∈ Γ := by grind) → Γ ⊢ᴸᴶ⁰ A
+def eta {Γ : Sequent α} : (A : Formula α) → (h : A ∈ Γ := by grind) → Γ ⊢ᴸᴶ⁰! A
   | #_, h => identity h
   | ⊥, h => falsum h
   | A ⋏ B, h => positiveAnd (negativeAnd h (eta A)) (negativeAnd h (eta B))
@@ -84,13 +90,13 @@ def eta {Γ : Sequent α} : (A : Formula α) → (h : A ∈ Γ := by grind) → 
 
 /-! ### Elimination rules -/
 
-def falsumElim {Γ : Sequent α} : Γ ⊢ᴸᴶ⁰ ⊥ → Γ ⊢ᴸᴶ⁰ C
+def falsumElim {Γ : Sequent α} : Γ ⊢ᴸᴶ⁰! ⊥ → Γ ⊢ᴸᴶ⁰! C
   | falsum h => falsum h
   | negativeImply h d₁ d₂ => negativeImply h d₁ d₂.falsumElim
   | negativeAnd h d => negativeAnd h d.falsumElim
   | negativeOr h d₁ d₂ => negativeOr h d₁.falsumElim d₂.falsumElim
 
-def implyInversion {Γ : Sequent α} : Γ ⊢ᴸᴶ⁰ A 🡒 B → Γ + ⦃A⦄ ⊢ᴸᴶ⁰ B
+def implyInversion {Γ : Sequent α} : Γ ⊢ᴸᴶ⁰! A 🡒 B → Γ + ⦃A⦄ ⊢ᴸᴶ⁰! B
   | falsum h => falsum (by grind)
   | positiveImply d => d
   | negativeImply h d₁ d₂ =>
@@ -101,14 +107,14 @@ def implyInversion {Γ : Sequent α} : Γ ⊢ᴸᴶ⁰ A 🡒 B → Γ + ⦃A⦄
     negativeOr (Multiset.mem_add.mpr <| .inl h) d₁.implyInversion.weakening
       d₂.implyInversion.weakening
 
-def andLeft {Γ : Sequent α} : Γ ⊢ᴸᴶ⁰ A ⋏ B → Γ ⊢ᴸᴶ⁰ A
+def andLeft {Γ : Sequent α} : Γ ⊢ᴸᴶ⁰! A ⋏ B → Γ ⊢ᴸᴶ⁰! A
   | falsum h => falsum h
   | positiveAnd d _ => d
   | negativeImply h d₁ d₂ => negativeImply h d₁ d₂.andLeft
   | negativeAnd h d => negativeAnd h d.andLeft
   | negativeOr h d₁ d₂ => negativeOr h d₁.andLeft d₂.andLeft
 
-def andRight {Γ : Sequent α} : Γ ⊢ᴸᴶ⁰ A ⋏ B → Γ ⊢ᴸᴶ⁰ B
+def andRight {Γ : Sequent α} : Γ ⊢ᴸᴶ⁰! A ⋏ B → Γ ⊢ᴸᴶ⁰! B
   | falsum h => falsum h
   | positiveAnd _ d => d
   | negativeImply h d₁ d₂ => negativeImply h d₁ d₂.andRight
@@ -116,9 +122,9 @@ def andRight {Γ : Sequent α} : Γ ⊢ᴸᴶ⁰ A ⋏ B → Γ ⊢ᴸᴶ⁰ B
   | negativeOr h d₁ d₂ => negativeOr h d₁.andRight d₂.andRight
 
 /-- Elimination of a disjunction, given what to do with a derivation of either disjunct. -/
-def orElim {Γ : Sequent α} (d : Γ ⊢ᴸᴶ⁰ A ⋎ B)
-    (f : ∀ {Δ : Sequent α}, Γ ⊆ Δ → Δ ⊢ᴸᴶ⁰ A → Δ ⊢ᴸᴶ⁰ C)
-    (g : ∀ {Δ : Sequent α}, Γ ⊆ Δ → Δ ⊢ᴸᴶ⁰ B → Δ ⊢ᴸᴶ⁰ C) : Γ ⊢ᴸᴶ⁰ C :=
+def orElim {Γ : Sequent α} (d : Γ ⊢ᴸᴶ⁰! A ⋎ B)
+    (f : ∀ {Δ : Sequent α}, Γ ⊆ Δ → Δ ⊢ᴸᴶ⁰! A → Δ ⊢ᴸᴶ⁰! C)
+    (g : ∀ {Δ : Sequent α}, Γ ⊆ Δ → Δ ⊢ᴸᴶ⁰! B → Δ ⊢ᴸᴶ⁰! C) : Γ ⊢ᴸᴶ⁰! C :=
   match d with
   | falsum h => falsum h
   | positiveOrLeft d => f (by grind) d
@@ -133,8 +139,8 @@ def orElim {Γ : Sequent α} (d : Γ ⊢ᴸᴶ⁰ A ⋎ B)
 /-! ### Admissibility of cut -/
 
 /-- A formula derivable from `Γ` can be cut from any antecedent contained in `Γ + ⦃A⦄`. -/
-def cut [DecidableEq α] {Γ Δ : Sequent α} {A C : Formula α} (d : Γ ⊢ᴸᴶ⁰ A) (e : Δ ⊢ᴸᴶ⁰ C)
-    (h : Δ ⊆ Γ + ⦃A⦄ := by grind) : Γ ⊢ᴸᴶ⁰ C :=
+def cut [DecidableEq α] {Γ Δ : Sequent α} {A C : Formula α} (d : Γ ⊢ᴸᴶ⁰! A) (e : Δ ⊢ᴸᴶ⁰! C)
+    (h : Δ ⊆ Γ + ⦃A⦄ := by grind) : Γ ⊢ᴸᴶ⁰! C :=
   match e with
   | identity (a := a) ha =>
     if h₁ : #a ∈ Γ then identity h₁ else
@@ -149,45 +155,56 @@ def cut [DecidableEq α] {Γ Δ : Sequent α} {A C : Formula α} (d : Γ ⊢ᴸ�
   | positiveOrLeft e => positiveOrLeft (d.cut e)
   | positiveOrRight e => positiveOrRight (d.cut e)
   | negativeImply (A := A₁) (B := A₂) hi e₁ e₂ =>
-    have e₁' : Γ ⊢ᴸᴶ⁰ A₁ := d.cut e₁
-    have e₂' : Γ + ⦃A₂⦄ ⊢ᴸᴶ⁰ C := d.weakening.cut e₂
+    have e₁' : Γ ⊢ᴸᴶ⁰! A₁ := d.cut e₁
+    have e₂' : Γ + ⦃A₂⦄ ⊢ᴸᴶ⁰! C := d.weakening.cut e₂
     if h₁ : A₁ 🡒 A₂ ∈ Γ then negativeImply h₁ e₁' e₂' else
       have : A = A₁ 🡒 A₂ := by grind
-      have d' : Γ ⊢ᴸᴶ⁰ A₁ 🡒 A₂ := this ▸ d
+      have d' : Γ ⊢ᴸᴶ⁰! A₁ 🡒 A₂ := this ▸ d
       (e₁'.cut d'.implyInversion).cut e₂'
   | negativeAnd (A := A₁) (B := A₂) ha e =>
-    have e' : Γ + ⦃A₁, A₂⦄ ⊢ᴸᴶ⁰ C := d.weakening.cut e
+    have e' : Γ + ⦃A₁, A₂⦄ ⊢ᴸᴶ⁰! C := d.weakening.cut e
     if h₁ : A₁ ⋏ A₂ ∈ Γ then negativeAnd h₁ e' else
       have : A = A₁ ⋏ A₂ := by grind
-      have d' : Γ ⊢ᴸᴶ⁰ A₁ ⋏ A₂ := this ▸ d
-      have e'' : Γ + ⦃A₁⦄ ⊢ᴸᴶ⁰ C := d'.andRight.weakening.cut e'
+      have d' : Γ ⊢ᴸᴶ⁰! A₁ ⋏ A₂ := this ▸ d
+      have e'' : Γ + ⦃A₁⦄ ⊢ᴸᴶ⁰! C := d'.andRight.weakening.cut e'
       d'.andLeft.cut e''
   | negativeOr (A := A₁) (B := A₂) ho e₁ e₂ =>
-    have e₁' : Γ + ⦃A₁⦄ ⊢ᴸᴶ⁰ C := d.weakening.cut e₁
-    have e₂' : Γ + ⦃A₂⦄ ⊢ᴸᴶ⁰ C := d.weakening.cut e₂
+    have e₁' : Γ + ⦃A₁⦄ ⊢ᴸᴶ⁰! C := d.weakening.cut e₁
+    have e₂' : Γ + ⦃A₂⦄ ⊢ᴸᴶ⁰! C := d.weakening.cut e₂
     if h₁ : A₁ ⋎ A₂ ∈ Γ then negativeOr h₁ e₁' e₂' else
       have : A = A₁ ⋎ A₂ := by grind
-      have d' : Γ ⊢ᴸᴶ⁰ A₁ ⋎ A₂ := this ▸ d
+      have d' : Γ ⊢ᴸᴶ⁰! A₁ ⋎ A₂ := this ▸ d
       d'.orElim (fun h d ↦ d.cut e₁') (fun h d ↦ d.cut e₂')
   termination_by (A.complexity, sizeOf e)
 
-def modusPonens [DecidableEq α] (d₁ : Γ ⊢ᴸᴶ⁰ A 🡒 B) (d₂ : Γ ⊢ᴸᴶ⁰ A) : Γ ⊢ᴸᴶ⁰ B :=
+def modusPonens [DecidableEq α] (d₁ : Γ ⊢ᴸᴶ⁰! A 🡒 B) (d₂ : Γ ⊢ᴸᴶ⁰! A) : Γ ⊢ᴸᴶ⁰! B :=
   d₂.cut d₁.implyInversion
 
 end Derivation
 
+namespace Derivable
+
+lemma weakening (h : Γ ⊢ᴸᴶ⁰ A) (hs : Γ ⊆ Δ) : Δ ⊢ᴸᴶ⁰ A := h.map (·.weakening hs)
+
+lemma eta (h : A ∈ Γ) : Γ ⊢ᴸᴶ⁰ A := ⟨.eta A h⟩
+
+lemma cut (h₁ : Γ ⊢ᴸᴶ⁰ A) (h₂ : Γ + ⦃A⦄ ⊢ᴸᴶ⁰ C) : Γ ⊢ᴸᴶ⁰ C := by
+  classical
+  exact h₁.map2 (·.cut ·) h₂
+
+lemma modusPonens (h₁ : Γ ⊢ᴸᴶ⁰ A 🡒 B) (h₂ : Γ ⊢ᴸᴶ⁰ A) : Γ ⊢ᴸᴶ⁰ B :=
+  h₂.cut <| h₁.map (·.implyInversion)
+
+end Derivable
+
 open Entailment
 
-abbrev Proof (A : Formula α) := 0 ⊢ᴸᴶ⁰ A
-
 instance : Entailment (LJ α) (Formula α) where
-  Entails _ A := Nonempty (LJ.Proof A)
+  Entails _ A := 0 ⊢ᴸᴶ⁰ A
 
 open Derivation in
 instance : Entailment.Int (𝐋𝐉⁰ : LJ α) where
-  mdp := by
-    classical
-    exact Nonempty.map2 modusPonens
+  mdp := Derivable.modusPonens
   neg_equiv := ⟨positiveAnd (positiveImply <| eta _) (positiveImply <| eta _)⟩
   verum := ⟨positiveImply (A := ⊥) (eta ⊥)⟩
   implyK := ⟨positiveImply <| positiveImply <| eta _⟩
@@ -209,9 +226,7 @@ instance : Entailment.Int (𝐋𝐉⁰ : LJ α) where
 
 /-- A sequent is derivable if and only if its succedent is provable in the Hilbert system from its
 antecedent. -/
-theorem nonempty_derivation_iff :
-    Nonempty (Γ ⊢ᴸᴶ⁰ A) ↔ {B | B ∈ Γ} *⊢[(Hilbert.Int : Hilbert α)] A := by
-  classical
+theorem derivable_iff : Γ ⊢ᴸᴶ⁰ A ↔ {B | B ∈ Γ} *⊢[(Hilbert.Int : Hilbert α)] A := by
   constructor
   · rintro ⟨d⟩
     induction d with
@@ -233,7 +248,7 @@ theorem nonempty_derivation_iff :
     induction Δ generalizing A with
     | nil =>
       obtain ⟨p⟩ := FiniteContext.emptyPrf h
-      suffices (𝐋𝐉⁰ : LJ α) ⊢ A from this.map (·.weakening (by simp))
+      suffices (𝐋𝐉⁰ : LJ α) ⊢ A from Derivable.weakening this (by simp)
       clear h
       induction p with
       | axm h =>
@@ -242,14 +257,13 @@ theorem nonempty_derivation_iff :
       | mdp _ _ ih₁ ih₂ => exact ih₁ ⨀ ih₂
       | _ => simp
     | cons B Δ ih =>
-      obtain ⟨d⟩ := ih (by grind) (FiniteContext.deduct h)
-      exact ⟨d.modusPonens <| .eta B <| hΔ B <| by simp⟩
+      exact (ih (by grind) (FiniteContext.deduct h)).modusPonens <| .eta <| hΔ B <| by simp
 
 /-- The sequent calculus proves exactly the theorems of intuitionistic propositional logic. -/
 theorem provable_iff_provable_int : (𝐋𝐉⁰ : LJ α) ⊢ A ↔ (Hilbert.Int : Hilbert α) ⊢ A := by
   have h : {B : Formula α | B ∈ (0 : Sequent α)} = ∅ := by simp
   rw [Context.provable_iff_provable (𝓢 := (Hilbert.Int : Hilbert α)), ← h]
-  exact nonempty_derivation_iff
+  exact derivable_iff
 
 instance : (𝐋𝐉⁰ : LJ α) ≊ (Hilbert.Int : Hilbert α) :=
   Equiv.iff.mpr fun _ ↦ provable_iff_provable_int

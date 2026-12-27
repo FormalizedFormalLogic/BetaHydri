@@ -96,22 +96,22 @@ lemma addLeaves_val_leaf : (M.addLeaves m hm).Val (leaf x) a ↔ M.Val (m x) a :
 lemma forces_addLeaves_leaf (hmin : IsMin (m x)) :
     leaf x ⊩[M.addLeaves m hm] A ↔ m x ⊩[M] A := by
   induction A with
-  | hatom a => rfl
-  | hfalsum => rfl
-  | hand A B ihA ihB => exact and_congr ihA ihB
-  | hor A B ihA ihB => exact or_congr ihA ihB
-  | himp A B ihA ihB =>
+  | atom a => rfl
+  | falsum => rfl
+  | and A B ihA ihB => exact and_congr ihA ihB
+  | or A B ihA ihB => exact or_congr ihA ihB
+  | imp A B ihA ihB =>
     rw [forces_imp_of_isMin (isMin_leaf x), forces_imp_of_isMin hmin, ihA, ihB]
 
 @[simp, grind =]
 lemma forces_addLeaves_world (hmin : ∀ x, IsMin (m x)) :
     world x ⊩[M.addLeaves m hm] A ↔ x ⊩[M] A := by
   induction A generalizing x with
-  | hatom a => rfl
-  | hfalsum => rfl
-  | hand A B ihA ihB => exact and_congr ihA ihB
-  | hor A B ihA ihB => exact or_congr ihA ihB
-  | himp A B ihA ihB =>
+  | atom a => rfl
+  | falsum => rfl
+  | and A B ihA ihB => exact and_congr ihA ihB
+  | or A B ihA ihB => exact or_congr ihA ihB
+  | imp A B ihA ihB =>
     constructor
     · intro h y hyx hA
       exact ihB.mp <| h (world y) hyx (ihA.mpr hA)

@@ -226,7 +226,7 @@ lemma quote_inj_iff {σ π : Semisentenceᵢ L n} : (⌜σ⌝ : V) = ⌜π⌝ �
 @[simp, grind =]
 lemma val_quote {m ξ} {bv : Fin m → V} {fv : ξ → V} (σ : Semisentenceᵢ L n) :
     (⌜σ⌝ : ArithmeticSemiterm ξ m).val bv fv = ⌜σ⌝ := by
-  simp [gödelNumber'_def, quote_eq_encode, numeral_eq_natCast]
+  simp [gödelNumber'_def, quote_eq_encode]
 
 @[simp, grind =]
 lemma coe_quote {ξ m} (σ : Semisentenceᵢ L n) :

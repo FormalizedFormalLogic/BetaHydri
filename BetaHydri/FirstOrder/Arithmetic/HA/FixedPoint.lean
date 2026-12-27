@@ -54,12 +54,12 @@ theorem diagonal (θ : Semisentenceᵢ ℒₒᵣ 1) : 𝗛𝗔 ⊢ fixedpoint θ
   apply provable_iff.mpr
   apply InductionCalculus.provable_all_imply_iff hEQ <;> apply provable_iff.mp
   · have h : 𝗛𝗔 ⊢ (γ/[⌜fixedpoint θ⌝])ⁱ :=
-      provable_of_models_sigma1 (by simp [γ]) (by simp [models_iff, hγ])
+      provable_of_models_sigma1 (by simp [γ]) (by simp [hγ])
     simpa [Rewriting.subst, Semiformula.toIntuitionistic_rew] using h
   · have h : 𝗣𝗔 ⊢ ∀¹* (γ 🡒 “x. x = !!(⌜fixedpoint θ⌝)”) :=
       complete 𝗣𝗔 _ fun (V : Type) _ _ ↦ by
         have : V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁ := ModelsTheory.of_provably_subtheory V 𝗜𝚺₁ 𝗣𝗔 inferInstance
-        simp [models_iff, hγ, allClosure_succ]
+        simp [hγ, allClosure_succ]
     simpa [allClosure_succ, Semiformula.Operator.eq_def] using
       provable_imp_of_peano (k := 1) (by simp) h
 

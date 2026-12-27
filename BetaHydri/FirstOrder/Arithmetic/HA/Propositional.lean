@@ -44,7 +44,7 @@ variable {A} [Nonempty P] {R : P → P → Prop} [Std.Refl R] [IsTrans P R] {M :
 lemma forces_upperSetSentence_iff
     (hA : ∀ x y, WithLeaves.leaf y ⊩[ofLeaves R M] A x ↔ x = y) {S : Set (WithLeaves P)}
     (hS : ∀ {x y}, WithLeaves.Rel R x y → x ∈ S → y ∈ S)
-    (hS' : ∀ x, (∀ y, R x y → R y x) → WithLeaves.leaf x ∈ S → WithLeaves.world x ∈ S)
+    (hS' : ∀ x, (∀ y, R x y → x = y) → WithLeaves.leaf x ∈ S → WithLeaves.world x ∈ S)
     {z : (ofLeaves R M).World} :
     z ⊩ (upperSetSentence A R S) ↔ z ∈ S := by
   have hneg : ∀ y, z ⊩ ∼A y ↔ ¬WithLeaves.Rel R z (WithLeaves.leaf y) := by
@@ -78,10 +78,7 @@ lemma forces_upperSetSentence_iff
       | world x => exact hS (rel_world_world.mpr (hle z (Std.Refl.refl z))) hx
       | leaf x =>
         obtain rfl : x = z := hle z (Std.Refl.refl z)
-        apply hS' x _ hx
-        intro y hy
-        obtain rfl : x = y := hle y hy
-        exact hy
+        exact hS' x hle hx
   · intro hz
     exact ⟨z, hz, fun _ h ↦ h⟩
 
@@ -122,8 +119,7 @@ theorem forall_provable_interpret_iff {α : Type*} {A : Propositional.Formula α
       · intro x y Rxy hx
         exact (N.addLeaves m hm).val_persistent Rxy hx
       · intro x hx ha
-        have e : m x = x := Std.Antisymm.antisymm (r := N.Rel) _ _ (hx _ (hm x)) (hm x)
-        simpa [e] using ha
+        simpa [← hx _ (hm x)] using ha
     have hK := (forces_interpret_iff (N := N.addLeaves m hm) (fun _ _ ↦ Iff.rfl) hf).mp <|
       sound_theory (h f) (models_ofLeaves (R := N.Rel) (M := M)) (WithLeaves.world x₀)
     exact hx₀ <| (forces_addLeaves_world hmax).mp hK

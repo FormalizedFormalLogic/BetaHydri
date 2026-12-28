@@ -178,8 +178,8 @@ variable {α : Type*} [Encodable α]
 noncomputable def uniformRealizationWitness (a : α) : ArithmeticSemisentence 1 :=
   “v. ∃ u, !pairDef u ↑(Encodable.encode a) v ∧ !(atomDef 𝗣𝗔) u”
 
-/-- A realization which refutes in `𝗛𝗔` every formula unprovable in intuitionistic propositional
-logic. -/
+/-- A realization under which `𝗛𝗔` proves the interpretation of no formula unprovable in
+intuitionistic propositional logic. -/
 noncomputable def uniformRealization : Realization α ℒₒᵣ :=
   ⟨fun a ↦ ∃¹ ∼∼(uniformRealizationWitness a)ⁱ⟩
 

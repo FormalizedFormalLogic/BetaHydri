@@ -24,7 +24,7 @@ single realization does this for all formulas at once.
 namespace FFL.FirstOrder.Arithmetic.HeytingArithmetic
 
 open FFL.Entailment ProvabilityAbstraction Bootstrapping.UniformSolovaySentences
-open Propositional (Hilbert Realization)
+open Propositional (Realization)
 open Propositional.Kripke (WithLeaves)
 open Propositional.Kripke.WithLeaves Propositional.Kripke.Model Propositional.Kripke.Model.World
 open Kripke.Structure Kripke.Structure.ofLeaves
@@ -130,12 +130,12 @@ interpretation under every realization.
 - [AB05]
 - [Tro73] -/
 theorem forall_provable_interpret_iff {α : Type*} {A : Propositional.Formula α} :
-    (∀ f : Realization α ℒₒᵣ, 𝗛𝗔 ⊢ A.interpret f) ↔ (Hilbert.Int : Hilbert α) ⊢ A := by
+    (∀ f : Realization α ℒₒᵣ, 𝗛𝗔 ⊢ A.interpret f) ↔ 𝐈𝐧𝐭 ⊢ A := by
   classical
   constructor
   · intro h
     by_contra hA
-    rw [Propositional.Hilbert.Int.provable_iff_forall_finite_kripke] at hA
+    rw [Propositional.Logic.Int.provable_iff_forall_finite_kripke] at hA
     push Not at hA
     obtain ⟨κ, N, _, _, hN⟩ := hA
     obtain ⟨x₀, hx₀⟩ := not_forall.mp hN
@@ -147,7 +147,7 @@ theorem forall_provable_interpret_iff {α : Type*} {A : Propositional.Formula α
         (𝗣𝗔.standardProvability.exactHeight (i x))ⁱ ↔ x = y := by
       intro x y
       rw [forces_leaf_iff, Semiformula.eval_toClassical_toIntuitionistic]
-      simpa [models_iff, Matrix.empty_eq, Empty.eq_elim, hi.eq_iff] using hM y (i x)
+      simpa [Matrix.empty_eq, Empty.eq_elim, hi.eq_iff] using hM y (i x)
     choose m hm hmax using exists_rel_isMaximal (M := N)
     let f : Realization α ℒₒᵣ := ⟨fun a ↦
       upperSetSentence (fun x ↦ (𝗣𝗔.standardProvability.exactHeight (i x))ⁱ) N.Rel
@@ -165,7 +165,7 @@ theorem forall_provable_interpret_iff {α : Type*} {A : Propositional.Formula α
       sound_theory (h f) (models_ofLeaves (R := N.Rel) (M := M)) (WithLeaves.world x₀)
     exact hx₀ <| (forces_addLeaves_world hmax).mp hK
   · intro h f
-    exact Propositional.Hilbert.Int.provable_interpret h
+    exact Propositional.Logic.Int.provable_interpret h
 
 /-- de Jongh's theorem. -/
 alias deJongh := forall_provable_interpret_iff
@@ -183,17 +183,37 @@ logic. -/
 noncomputable def uniformRealization : Realization α ℒₒᵣ :=
   ⟨fun a ↦ ∃¹ ∼∼(uniformRealizationWitness a)ⁱ⟩
 
+lemma exists_model_uniformRealizationWitness_iff (S : Finset (α × ℕ)) :
+    ∃ (M : Type*) (_ : ORingStructure M), M↓[ℒₒᵣ] ⊧* 𝗣𝗔 ∧ ∀ (a : α) (b : M),
+      M ⊧/![b] (uniformRealizationWitness a) ↔ ∃ n, (a, n) ∈ S ∧ b = ORingStructure.numeral n := by
+  obtain ⟨M, _, hPA, hM⟩ :=
+    exists_model_atomDef_iff 𝗣𝗔 (S.image fun p ↦ ⟪Encodable.encode p.1, p.2⟫)
+  use M, inferInstance, hPA
+  intro a b
+  have : M↓[ℒₒᵣ] ⊧* 𝗜𝚺₁ := models_of_subtheory (U := 𝗣𝗔) hPA
+  have e : M ⊧/![b] (uniformRealizationWitness a) ↔
+      M ⊧/![⟪(Encodable.encode a : M), b⟫] (atomDef 𝗣𝗔) := by
+    simp [uniformRealizationWitness, Arithmetic.numeral_eq_natCast]
+  simp only [e, hM, Finset.mem_image, Arithmetic.numeral_eq_natCast]
+  constructor
+  · rintro ⟨_, ⟨⟨a', n⟩, hn, rfl⟩, h⟩
+    rw [nat_cast_pair, pair_ext_iff, Nat.cast_inj, Encodable.encode_inj] at h
+    obtain ⟨rfl, rfl⟩ := h
+    exact ⟨n, hn, rfl⟩
+  · rintro ⟨n, hn, rfl⟩
+    exact ⟨_, ⟨(a, n), hn, rfl⟩, by rw [nat_cast_pair]⟩
+
 /-- A single realization by arithmetic sentences embeds intuitionistic propositional logic
 faithfully into `𝗛𝗔`.
 
 - [AB05] -/
 theorem provable_interpret_uniformRealization_iff {A : Propositional.Formula α} :
-    𝗛𝗔 ⊢ A.interpret uniformRealization ↔ (Hilbert.Int : Hilbert α) ⊢ A := by
+    𝗛𝗔 ⊢ A.interpret uniformRealization ↔ 𝐈𝐧𝐭 ⊢ A := by
   classical
-  apply Iff.intro (mpr := Propositional.Hilbert.Int.provable_interpret)
+  apply Iff.intro (mpr := Propositional.Logic.Int.provable_interpret)
   intro h
   by_contra hA
-  rw [Propositional.Hilbert.Int.provable_iff_forall_finite_kripke] at hA
+  rw [Propositional.Logic.Int.provable_iff_forall_finite_kripke] at hA
   push Not at hA
   obtain ⟨κ, N, _, _, hN⟩ := hA
   obtain ⟨x₀, hx₀⟩ := not_forall.mp hN
@@ -203,34 +223,20 @@ theorem provable_interpret_uniformRealization_iff {A : Propositional.Formula α}
   obtain ⟨c, hc⟩ := exists_injective_nat (WithLeaves N.World)
   have hatoms : {a : α | Propositional.Formula.atom a ∈ A.subformulas}.Finite :=
     A.subformulas.finite_toSet.preimage fun _ _ _ _ h ↦ Propositional.Formula.atom.inj h
-  have hfin : ∀ y, {k | ∃ a, Propositional.Formula.atom a ∈ A.subformulas ∧ ∃ z, V z a ∧
-      WithLeaves.Rel N.Rel z (WithLeaves.leaf y) ∧ ⟪Encodable.encode a, c z⟫ = k}.Finite := by
+  have hfin : ∀ y, {p : α × ℕ | Propositional.Formula.atom p.1 ∈ A.subformulas ∧
+      ∃ z, V z p.1 ∧ WithLeaves.Rel N.Rel z (WithLeaves.leaf y) ∧ c z = p.2}.Finite := by
     intro y
-    apply (hatoms.image2 (fun a z ↦ ⟪Encodable.encode a, c z⟫) Set.finite_univ).subset
-    rintro k ⟨a, ha, z, -, -, rfl⟩
-    exact Set.mem_image2_of_mem ha (Set.mem_univ z)
-  choose M _ hPA hM using fun y ↦ exists_model_atomDef_iff.{0} 𝗣𝗔 (hfin y).toFinset
+    apply (hatoms.prod (Set.finite_range c)).subset
+    rintro ⟨a, _⟩ ⟨ha, z, -, -, rfl⟩
+    exact ⟨ha, z, rfl⟩
+  choose M _ hPA hM using
+    fun y ↦ exists_model_uniformRealizationWitness_iff.{_, 0} (hfin y).toFinset
   have : ∀ y, (M y)↓[ℒₒᵣ] ⊧* 𝗣𝗔 := hPA
-  have : ∀ y, (M y)↓[ℒₒᵣ] ⊧* 𝗜𝚺₁ := fun y ↦ models_of_subtheory (U := 𝗣𝗔) inferInstance
-  have hD : ∀ a, Propositional.Formula.atom a ∈ A.subformulas → ∀ y (b : M y),
-      (M y) ⊧/![b] (uniformRealizationWitness a) ↔ ∃ z ∈ {z | V z a},
-        WithLeaves.Rel N.Rel z (WithLeaves.leaf y) ∧ b = ORingStructure.numeral (c z) := by
-    intro a ha y b
-    have e : (M y) ⊧/![b] (uniformRealizationWitness a) ↔
-        (M y) ⊧/![⟪(Encodable.encode a : M y), b⟫] (atomDef 𝗣𝗔) := by
-      simp [uniformRealizationWitness, Arithmetic.numeral_eq_natCast]
-    simp only [e, hM, Set.Finite.mem_toFinset, Set.mem_ofPred_eq, Arithmetic.numeral_eq_natCast]
-    constructor
-    · rintro ⟨_, ⟨a', -, z, hz, hzy, rfl⟩, h⟩
-      rw [nat_cast_pair, pair_ext_iff, Nat.cast_inj, Encodable.encode_inj] at h
-      obtain ⟨rfl, rfl⟩ := h
-      exact ⟨z, hz, hzy, rfl⟩
-    · rintro ⟨z, hz, hzy, rfl⟩
-      exact ⟨_, ⟨a, ha, z, hz, hzy, rfl⟩, by rw [nat_cast_pair]⟩
   have hf : ∀ a, Propositional.Formula.atom a ∈ A.subformulas →
       ∀ w : (ofLeaves N.Rel M).World, w ⊩ uniformRealization.val a ↔ V w a := by
     intro a ha w
-    apply forces_exs_not_not_iff_mem hc (S := {z | V z a}) (hδ := hD a ha)
+    apply forces_exs_not_not_iff_mem hc (S := {z | V z a})
+      (hδ := fun y b ↦ by simp [hM, ha, and_assoc])
     · intro x y Rxy hx
       exact V.val_persistent Rxy hx
     · intro x hx hxa
@@ -243,7 +249,7 @@ end
 
 theorem exists_forall_provable_interpret_iff (α : Type*) [Countable α] :
     ∃ f : Realization α ℒₒᵣ, ∀ A : Propositional.Formula α,
-      𝗛𝗔 ⊢ A.interpret f ↔ (Hilbert.Int : Hilbert α) ⊢ A := by
+      𝗛𝗔 ⊢ A.interpret f ↔ 𝐈𝐧𝐭 ⊢ A := by
   have := Encodable.ofCountable α
   exact ⟨uniformRealization, fun _ ↦ provable_interpret_uniformRealization_iff⟩
 

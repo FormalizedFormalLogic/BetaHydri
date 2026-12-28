@@ -25,17 +25,17 @@ lemma forces_interpret_iff [DecidableEq α] (hR : ∀ x y, K.Rel x y ↔ N.Rel x
     (h : ∀ a, Formula.atom a ∈ A.subformulas → ∀ x : K.World, x ⊩ f.val a ↔ N x a) {x : K.World} :
     x ⊩ A.interpret f ↔ x ⊩[N] A := by
   induction A generalizing x with
-  | hatom a => exact h a Formula.subformulas.mem_self x
-  | hfalsum => exact iff_of_false FirstOrder.Kripke.Structure.Forces.falsum not_forces_bot
-  | hand A B ihA ihB =>
+  | atom a => exact h a Formula.subformulas.mem_self x
+  | falsum => exact iff_of_false FirstOrder.Kripke.Structure.Forces.falsum not_forces_bot
+  | and A B ihA ihB =>
     replace ihA := @ihA fun a ha ↦ h a <| by simp [Formula.subformulas, ha]
     replace ihB := @ihB fun a ha ↦ h a <| by simp [Formula.subformulas, ha]
     exact and_congr ihA ihB
-  | hor A B ihA ihB =>
+  | or A B ihA ihB =>
     replace ihA := @ihA fun a ha ↦ h a <| by simp [Formula.subformulas, ha]
     replace ihB := @ihB fun a ha ↦ h a <| by simp [Formula.subformulas, ha]
     exact or_congr ihA ihB
-  | himp A B ihA ihB =>
+  | imp A B ihA ihB =>
     replace ihA := @ihA fun a ha ↦ h a <| by simp [Formula.subformulas, ha]
     replace ihB := @ihB fun a ha ↦ h a <| by simp [Formula.subformulas, ha]
     exact forall_congr' fun y ↦ imp_congr (hR x y) <| imp_congr ihA ihB

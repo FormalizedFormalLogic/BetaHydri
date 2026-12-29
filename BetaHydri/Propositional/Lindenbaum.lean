@@ -67,14 +67,11 @@ lemma heytingHom_ext [DecidableEq α] [HeytingAlgebra H]
     | atom a => exact h a
     | falsum => exact (map_bot h₁).trans (map_bot h₂).symm
     | and A B ihA ihB =>
-      change h₁ (⟦A⟧ ⊓ ⟦B⟧) = h₂ (⟦A⟧ ⊓ ⟦B⟧)
-      rw [map_inf, map_inf, ihA, ihB]
+      rw [← LindenbaumAlgebra.inf_def, map_inf, map_inf, ihA, ihB]
     | or A B ihA ihB =>
-      change h₁ (⟦A⟧ ⊔ ⟦B⟧) = h₂ (⟦A⟧ ⊔ ⟦B⟧)
-      rw [map_sup, map_sup, ihA, ihB]
+      rw [← LindenbaumAlgebra.sup_def, map_sup, map_sup, ihA, ihB]
     | imp A B ihA ihB =>
-      change h₁ (⟦A⟧ ⇨ ⟦B⟧) = h₂ (⟦A⟧ ⇨ ⟦B⟧)
-      rw [map_himp, map_himp, ihA, ihB]
+      rw [← LindenbaumAlgebra.himp_def, map_himp, map_himp, ihA, ihB]
 
 lemma mk_atom_injective :
     Function.Injective fun a : α ↦
@@ -106,15 +103,7 @@ lemma lindenbaumHom_mk (A : Formula α) : f.lindenbaumHom T ⟦A⟧ = ⟦A.inter
   induction A with
   | atom => rfl
   | falsum => rfl
-  | and _ _ ih₁ ih₂ =>
-    rw [Formula.hVal_and, ih₁, ih₂]
-    rfl
-  | or _ _ ih₁ ih₂ =>
-    rw [Formula.hVal_or, ih₁, ih₂]
-    rfl
-  | imp _ _ ih₁ ih₂ =>
-    rw [Formula.hVal_imp, ih₁, ih₂]
-    rfl
+  | _ => simp_all
 
 theorem lindenbaumHom_injective_iff :
     Function.Injective (f.lindenbaumHom T) ↔

@@ -1,6 +1,7 @@
 module
 
 public import BetaHydri.FirstOrder.Arithmetic.HA.Propositional
+public import BetaHydri.FirstOrder.Syntax.Intuitionistic.Coding
 public import BetaHydri.Propositional.Lindenbaum
 
 /-!
@@ -35,7 +36,7 @@ theorem exists_injective_heytingHom_iff :
       Function.Injective h) ↔ Countable α := by
   constructor
   · rintro ⟨h, hh⟩
-    exact Propositional.Logic.Int.countable_of_injective_lindenbaumAlgebra hh
+    exact (hh.comp Propositional.Logic.Int.mk_atom_injective).countable
   · intro _
     have := Encodable.ofCountable α
     exact ⟨_, lindenbaumHom_uniformRealization_injective⟩

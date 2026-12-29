@@ -1,6 +1,5 @@
 module
 
-public import BetaHydri.FirstOrder.Syntax.Intuitionistic.Coding
 public import BetaHydri.Propositional.Interpret
 public import Foundation.Propositional.Heyting.Semantics
 public import Mathlib.Order.Heyting.Hom
@@ -79,12 +78,6 @@ lemma mk_atom_injective :
   classical
   intro a b h
   simpa using congrArg (lift (a = ·)) h
-
-lemma countable_of_injective_lindenbaumAlgebra [∀ k, Countable (L.Func k)]
-    [∀ k, Countable (L.Rel k)] {T : Theoryᵢ L}
-    {h : LindenbaumAlgebra (𝐈𝐧𝐭 : Logic α) → LindenbaumAlgebra T}
-    (hh : Function.Injective h) : Countable α :=
-  (hh.comp mk_atom_injective).countable
 
 end Logic.Int
 

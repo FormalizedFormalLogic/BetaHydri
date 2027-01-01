@@ -22,6 +22,8 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FefermanProvability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedBoxTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedDeduction
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedSlash.Basic
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedSlash.CoherentImplication
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedSlash.DepthSlashTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedSlash.HeytingArithmetic
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedSlash.InductionAxiom
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Friedman

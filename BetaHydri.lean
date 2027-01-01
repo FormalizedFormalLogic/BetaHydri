@@ -88,6 +88,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.BoxTranslation
 public import BetaHydri.IntuitionisticProvabilityLogic.Formula
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.LLePlus.Basic
+public import BetaHydri.IntuitionisticProvabilityLogic.LLePlus.Conservativity
 public import BetaHydri.IntuitionisticProvabilityLogic.Logic
 public import BetaHydri.IntuitionisticProvabilityLogic.OfPropositional
 public import BetaHydri.IntuitionisticProvabilityLogic.Parameters

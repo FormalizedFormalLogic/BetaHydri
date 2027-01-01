@@ -105,6 +105,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.NNIL
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Unravelling
 public import BetaHydri.IntuitionisticProvabilityLogic.Logic
 public import BetaHydri.IntuitionisticProvabilityLogic.NNIL
+public import BetaHydri.IntuitionisticProvabilityLogic.NoProjectiveResolution
 public import BetaHydri.IntuitionisticProvabilityLogic.OfPropositional
 public import BetaHydri.IntuitionisticProvabilityLogic.Parameters
 public import BetaHydri.IntuitionisticProvabilityLogic.Preservativity.Axiomatization
@@ -161,6 +162,7 @@ public import BetaHydri.Propositional.NNILApprox
 public import BetaHydri.Propositional.NNILInterpolation
 public import BetaHydri.Propositional.NNILPreservativity
 public import BetaHydri.Propositional.NegativeTranslation
+public import BetaHydri.Propositional.NoProjectiveResolution
 public import BetaHydri.Propositional.Projective
 public import BetaHydri.Propositional.SigmaRelation
 public import BetaHydri.ProvabilityLogic.Arithmetic.UniformSolovaySentences

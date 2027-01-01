@@ -147,6 +147,7 @@ public import BetaHydri.FirstOrder.Syntax.Intuitionistic.ToClassical
 public import BetaHydri.FirstOrder.Tarski.DefinableStructure
 public import BetaHydri.FirstOrder.Tarski.Intuitionistic
 public import BetaHydri.FirstOrder.Tarski.Intuitionistic.Eq
+public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.Inconsistency
 public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.Interpret
 public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.OfPropositional
 public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.Sigma1

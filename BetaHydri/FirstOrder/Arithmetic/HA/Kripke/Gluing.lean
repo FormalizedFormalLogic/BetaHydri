@@ -1,9 +1,6 @@
 module
 
-public import BetaHydri.FirstOrder.Arithmetic.HA.Basic
-public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.Eq
-public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.NegativeTranslation
-public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Numeral
+public import BetaHydri.FirstOrder.Arithmetic.HA.Slash
 public import BetaHydri.FirstOrder.Kripke.Represents
 public import BetaHydri.FirstOrder.Kripke.Soundness
 
@@ -251,24 +248,12 @@ end Kripke.Structure
 
 namespace Arithmetic
 
-open Kripke.Structure Kripke.Structure.glue InductionCalculus
-
-private lemma iPeanoMinus_provable_of_calculus {σ : Sentenceᵢ ℒₒᵣ}
-    (h : 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ False] ⊢ σ) : 𝗶𝗣𝗔⁻ ⊢ σ := by
-  have e : InductionSchemeᵢ ℒₒᵣ (fun _ ↦ False) = ∅ :=
-    Set.eq_empty_of_forall_notMem fun _ ⟨_, h, _⟩ ↦ h
-  have := (InductionCalculus.provable_iff_inductionScheme 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ False]).mp h
-  change 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ (fun _ ↦ False) ⊢ σ at this
-  rwa [e, Set.union_empty] at this
+open Kripke.Structure Kripke.Structure.glue
 
 private lemma iPeanoMinus_provable_subst_imply {ξ : Type*} (φ : Semiformulaᵢ ℒₒᵣ ξ 1)
     (s : ξ → ClosedSemiterm ℒₒᵣ 0) {m t : ClosedSemiterm ℒₒᵣ 0}
     (hmt : m.val (M := ℕ) ![] Empty.elim = t.val (M := ℕ) ![] Empty.elim) :
     𝗶𝗣𝗔⁻ ⊢ (Rew.bind ![m] s ▹ φ) 🡒 (Rew.bind ![t] s ▹ φ) := by
-  apply iPeanoMinus_provable_of_calculus
-  have hEQ : 𝗘𝗤ᵢ ℒₒᵣ ⊆ (𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ False]).theory :=
-    fun σ hσ ↦ IsIntuitionisticPeanoMinusAxiom.equal σ hσ
-  have hPA : 𝗶𝗣𝗔⁻ ⊆ (𝐋𝐉𝐈[𝗶𝗣𝗔⁻, fun _ ↦ False]).theory := subset_rfl
   have e (u : ClosedSemiterm ℒₒᵣ 0) :
       Rew.bind ![m, u] s ▹ ((Rew.bind ![#0] (&·) ▹ φ) 🡒 (Rew.bind ![#1] (&·) ▹ φ)) =
         (Rew.bind ![m] s ▹ φ) 🡒 (Rew.bind ![u] s ▹ φ) := by
@@ -284,16 +269,10 @@ private lemma iPeanoMinus_provable_subst_imply {ξ : Type*} (φ : Semiformulaᵢ
       · simp [Rew.comp_app]
     simp [← TransitiveRewriting.comp_app, e₀, e₁]
   rw [← e]
-  apply provable_replace hEQ (τ₁ := Rew.bind ![m, m] s)
-  · have hm := provable_eq_numeral hPA m
-    rw [hmt] at hm
-    have hmt' := provable_eq_trans hPA hm (provable_eq_symm hPA (provable_eq_numeral hPA t))
-    exact Fin.forall_fin_two.mpr
-      ⟨by simpa using provable_eq_refl hPA m, by simpa using hmt'⟩
-  · intro x
-    simpa using provable_eq_refl hPA (s x)
-  · rw [e]
-    exact Entailment.C_id
+  apply (Theoryᵢ.provable_rew_iff_of_val_eq (T := 𝗶𝗣𝗔⁻) subset_rfl (τ₁ := Rew.bind ![m, m] s)
+    (Fin.forall_fin_two.mpr ⟨by simp, by simpa using hmt⟩) (fun _ ↦ by simp) _).mp
+  rw [e]
+  exact Entailment.C_id
 
 variable {ι : Type*} {K : ι → Kripke.Structure ℒₒᵣ} {r : ∀ i, (K i).World} {hr : ∀ i x, r i ≼ x}
 
@@ -310,8 +289,7 @@ private lemma represents_root (hK : ∀ i, K i ⊧* 𝗶𝗣𝗔⁻) :
     use h
     intro i
     have : 𝗶𝗣𝗔⁻ ⊢ (.rel R c : Sentenceᵢ ℒₒᵣ) := by
-      apply iPeanoMinus_provable_of_calculus
-      apply provable_of_open_of_models subset_rfl (by simp)
+      apply IntuitionisticPeanoMinus.provable_of_open_of_models (by simp)
       simpa [models_iff, Semiformula.eval_rel, Function.comp_def] using h
     exact (K i).sound_theory this (hK i) (r i)
 

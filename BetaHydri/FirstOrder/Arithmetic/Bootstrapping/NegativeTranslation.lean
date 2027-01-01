@@ -4,7 +4,7 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FefermanProvability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.StandardProvability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.GödelGentzen
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Proof.Closure
-public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.GödelGentzen
+public import BetaHydri.FirstOrder.Arithmetic.HA.NegativeTranslation
 public import Foundation.FirstOrder.Incompleteness.StandardProvability
 
 /-!

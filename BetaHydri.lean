@@ -2,6 +2,7 @@ module -- shake: keep-all -- deprecated_module: ignore
 
 public import BetaHydri.FirstOrder.Arithmetic.Basic
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.BoxTranslation
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.CodedBoxTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.CodedProvabilityAt
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Definability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.D1
@@ -11,6 +12,7 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityConditio
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.NumeralInstance
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.VecTerm
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FefermanDerivability
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FefermanEquivalence
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FefermanProvability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedDeduction
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.NegativeTranslation
@@ -43,9 +45,11 @@ public import BetaHydri.FirstOrder.Arithmetic.HA.Lindenbaum
 public import BetaHydri.FirstOrder.Arithmetic.HA.Markov
 public import BetaHydri.FirstOrder.Arithmetic.HA.NegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.HA.Propositional
+public import BetaHydri.FirstOrder.Arithmetic.HA.SelfCompletion
 public import BetaHydri.FirstOrder.Arithmetic.HA.Sigma1
 public import BetaHydri.FirstOrder.Arithmetic.HA.Slash
 public import BetaHydri.FirstOrder.Arithmetic.HA.Substitution
+public import BetaHydri.FirstOrder.Arithmetic.HFS.Basic
 public import BetaHydri.FirstOrder.Arithmetic.Schemata
 public import BetaHydri.FirstOrder.Arithmetic.WitnessComparison
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Basic

@@ -91,21 +91,10 @@ omit [L.DecidableEq] in
 /-- A theory proves every theorem of a theory whose axioms it proves. -/
 lemma Theoryᵢ.Proof.cut {T U : Theoryᵢ L} {σ : Sentenceᵢ L} (h : ∀ π ∈ U, T ⊢ π) :
     U ⊢ σ → T ⊢ σ := by
-  suffices ∀ (Γ Δ : Multiset (Sentenceᵢ L)), (∀ π ∈ Γ, π ∈ U) → (∀ π ∈ Δ, π ∈ T) →
-      Nonempty (Δ.map Rewriting.emb + Γ.map Rewriting.emb ⊢ᴸᴶ¹ (σ : Propositionᵢ L)) →
-      T ⊢ σ by
-    rintro ⟨Γ, hΓ, d⟩
-    exact this Γ 0 hΓ (by simp) ⟨d.cast (by simp) rfl⟩
-  intro Γ
-  induction Γ using Multiset.induction_on with
-  | empty => exact fun Δ _ hΔ ⟨d⟩ ↦ ⟨Δ, hΔ, d.cast (by simp) rfl⟩
-  | cons π Γ ih =>
-    intro Δ hΓ hΔ ⟨d⟩
-    obtain ⟨Θ, hΘ, e⟩ := h π (hΓ π (by simp))
-    exact ih (Θ + Δ) (fun π' hπ' ↦ hΓ π' (by simp [hπ'])) (by simp_all; grind)
-      ⟨(LJ.Derivation.cut (φ := (π : Propositionᵢ L)) (Γ := Θ.map Rewriting.emb)
-        (Δ := Δ.map Rewriting.emb + Γ.map Rewriting.emb) e
-        (d.cast (by simp [← Multiset.add_atom_eq_cons]; abel) rfl)).cast (by simp; abel) rfl⟩
+  rintro ⟨Δ, hΔ, d⟩
+  apply derivable_zero_iff.mp
+  apply Derivable.cut_derivable (Δ := Δ.map Rewriting.emb) _ (.of_lj <| d.cast (by simp) rfl)
+  simpa [derivable_zero_iff] using fun π hπ ↦ h π (hΔ π hπ)
 
 /-- A theory proves the negative translation of the classical reading of each of its axioms with
 coherent antecedents. -/

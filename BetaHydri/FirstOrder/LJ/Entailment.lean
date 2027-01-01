@@ -165,22 +165,9 @@ lemma provable_exs_of_provable_subst {φ : Semisentenceᵢ L 1} (t : ClosedSemit
 @[grind .]
 lemma provable_subst_of_provable_allClosure {k : ℕ} {φ : Semisentenceᵢ L k} (h : T ⊢ ∀¹* φ)
     (w : Fin k → ClosedSemiterm L 0) : T ⊢ φ ⇜ w := by
-  induction k with
-  | zero =>
-    have : φ ⇜ w = φ := by
-      rw [Subsingleton.elim w ![]]
-      simp [Rewriting.subst]
-    rwa [this]
-  | succ k ih =>
-    have h' := ih (φ := ∀¹ φ) h fun i ↦ w i.succ
-    simp only [Rewriting.subst, Rewriting.app_all] at h'
-    have := provable_subst_of_provable_all h' (w 0)
-    rw [Rewriting.subst, ← TransitiveRewriting.comp_app] at this
-    have e : (Rew.subst ![w 0]).comp (Rew.subst fun i ↦ w i.succ).q = Rew.subst w := by
-      ext x
-      · cases x using Fin.cases <;> simp [Rew.comp_app]
-      · exact x.elim
-    rwa [e] at this
+  rw [← derivable_zero_iff, Rewriting.emb_allClosure] at h
+  rw [← derivable_zero_iff, Rewriting.emb_subst_eq_subst_emb]
+  exact h.subst_of_allClosure _
 
 end Theoryᵢ
 

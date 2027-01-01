@@ -77,7 +77,7 @@ private lemma models_iff_toClassical {M : Type*} [Nonempty M] [Tarski.Structure 
 
 /-- The classical reading of a theorem of Heyting arithmetic is true in every model of `𝗣𝗔`. -/
 @[grind →]
-lemma models_toClassical_of_provable {σ : Sentenceᵢ ℒₒᵣ} (h : 𝗛𝗔 ⊢ σ) {M : Type} [Nonempty M]
+lemma models_toClassical_of_provable {σ : Sentenceᵢ ℒₒᵣ} (h : 𝗛𝗔 ⊢ σ) {M : Type*} [Nonempty M]
     [Tarski.Structure ℒₒᵣ M] (hM : M↓[ℒₒᵣ] ⊧* 𝗣𝗔) : M↓[ℒₒᵣ] ⊧ σᶜ :=
   Theoryᵢ.models_toClassical_of_provable h (models_iff_toClassical.mp hM)
 

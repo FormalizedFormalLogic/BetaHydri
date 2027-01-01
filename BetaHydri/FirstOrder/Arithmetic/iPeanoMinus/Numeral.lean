@@ -1,7 +1,7 @@
 module
 
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Basic
-public import BetaHydri.FirstOrder.LJ.Entailment
+public import BetaHydri.FirstOrder.LJ.Eq
 public import BetaHydri.FirstOrder.Tarski.Intuitionistic
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.Open
 public import Foundation.FirstOrder.Arithmetic.Basic.Model
@@ -77,20 +77,9 @@ lemma provable_eq_trans (h₁ : 𝗶𝗣𝗔⁻ ⊢ ᵢ“!!t = !!u”) (h₂ : 
 lemma provable_eq_func {k : ℕ} (f : (ℒₒᵣ).Func k) {v w : Fin k → ClosedSemiterm ℒₒᵣ 0}
     (h : ∀ i, 𝗶𝗣𝗔⁻ ⊢ ᵢ“!!(v i) = !!(w i)”) :
     𝗶𝗣𝗔⁻ ⊢ ᵢ“!!(Semiterm.func f v) = !!(Semiterm.func f w)” := by
-  have := provable_subst_of_provable_allClosure (T := 𝗶𝗣𝗔⁻) (k := k + k)
-    (provable_axiom <| .equal _ <| .funcExt f) (Fin.addCases v w)
-  have e' : ∀ i : Fin k, Fin.addCases (motive := fun _ ↦ ClosedSemiterm ℒₒᵣ 0) v w (i.addCast k)
-      = v i := fun i ↦ by
-    rw [show i.addCast k = Fin.castAdd k i from Fin.ext rfl, Fin.addCases_left]
-  have e : ∀ i : Fin k, Fin.addCases (motive := fun _ ↦ ClosedSemiterm ℒₒᵣ 0) v w (i.addNat k)
-      = w i := fun i ↦ by
-    rw [show i.addNat k = Fin.natAdd k i by ext; simp [add_comm], Fin.addCases_right]
-  have : 𝗶𝗣𝗔⁻ ⊢ (Matrix.conj fun i ↦ ᵢ“!!(v i) = !!(w i)”) 🡒
-      ᵢ“!!(Semiterm.func f v) = !!(Semiterm.func f w)” := by
-    simpa [Rewriting.subst, rew_rel, Matrix.fun_eq_vec_two, Function.comp_def, Rew.func,
-      e', e]
-      using this
-  exact this ⨀ provable_conj h
+  have := Theoryᵢ.Derivable.eq_func (T := 𝗶𝗣𝗔⁻) (Γ := 0) (fun σ h ↦ .equal σ h) f
+    (v := Rew.emb ∘ v) (w := Rew.emb ∘ w) fun i ↦ by simpa [← derivable_zero_iff] using h i
+  simpa [← derivable_zero_iff, Rew.func] using this
 
 @[grind .]
 lemma provable_rel_imply_rel {k : ℕ} (r : (ℒₒᵣ).Rel k) (v w : Fin k → ClosedSemiterm ℒₒᵣ 0) :

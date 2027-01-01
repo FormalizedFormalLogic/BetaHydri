@@ -214,6 +214,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.TNNIL
 public import BetaHydri.IntuitionisticProvabilityLogic.iHσStar.Arithmetic
 public import BetaHydri.IntuitionisticProvabilityLogic.iHσStar.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iHσStar.BoxTranslation
+public import BetaHydri.IntuitionisticProvabilityLogic.iHσStar.Completeness
 public import BetaHydri.IntuitionisticProvabilityLogic.iHσStar.TNNIL
 public import BetaHydri.IntuitionisticProvabilityLogic.iK4.Basic
 public import BetaHydri.Propositional.Admissible

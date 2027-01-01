@@ -52,6 +52,7 @@ public import BetaHydri.FirstOrder.Kripke.Completeness.Saturation
 public import BetaHydri.FirstOrder.Kripke.Pruning
 public import BetaHydri.FirstOrder.Kripke.Soundness
 public import BetaHydri.FirstOrder.Kripke.Truth
+public import BetaHydri.FirstOrder.Kripke.WeaklyClassical
 public import BetaHydri.FirstOrder.LJ.Derivable
 public import BetaHydri.FirstOrder.LJ.Entailment
 public import BetaHydri.FirstOrder.LJ.Friedman

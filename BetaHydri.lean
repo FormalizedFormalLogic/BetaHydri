@@ -73,6 +73,7 @@ public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Numeral
 public import BetaHydri.FirstOrder.Arithmetic.iQ.Basic
 public import BetaHydri.FirstOrder.Arithmetic.iQ.NegativeTranslation
 public import BetaHydri.FirstOrder.Incompleteness.Intuitionistic.FormalizedDisjunction
+public import BetaHydri.FirstOrder.Incompleteness.Intuitionistic.ProvableDisjunction
 public import BetaHydri.FirstOrder.Incompleteness.Intuitionistic.Second
 public import BetaHydri.FirstOrder.Incompleteness.ProvabilityAbstraction.ExactHeight
 public import BetaHydri.FirstOrder.Incompleteness.ProvabilityAbstraction.Intuitionistic.Basic
@@ -134,6 +135,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Interpolation
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Unprovable
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLCa.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLCp.Basic
+public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Arithmetic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Completeness
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Basic

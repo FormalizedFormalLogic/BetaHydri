@@ -134,6 +134,7 @@ public import BetaHydri.Propositional.Kripke.Interpret
 public import BetaHydri.Propositional.Kripke.Leaves
 public import BetaHydri.Propositional.Kripke.Pointed
 public import BetaHydri.Propositional.Kripke.Projective
+public import BetaHydri.Propositional.Kripke.ProjectiveResolution
 public import BetaHydri.Propositional.Kripke.Subextendible
 public import BetaHydri.Propositional.Kripke.Subsimulation
 public import BetaHydri.Propositional.Kripke.Unprovable

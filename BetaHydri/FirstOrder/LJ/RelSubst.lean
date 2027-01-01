@@ -1,6 +1,6 @@
 module
 
-public import BetaHydri.FirstOrder.LJ.Derivable
+public import BetaHydri.FirstOrder.LJ.Theory
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.RelSubst
 
 @[expose] public section

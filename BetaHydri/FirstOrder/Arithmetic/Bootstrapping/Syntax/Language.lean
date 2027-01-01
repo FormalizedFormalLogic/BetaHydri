@@ -12,6 +12,18 @@ namespace FFL.FirstOrder.Arithmetic.Bootstrapping
 
 open Encodable
 
+lemma mem_range_encode_sum {α β : Type*} [Encodable α] [Encodable β] {c : ℕ} :
+    c ∈ Set.range (encode : α ⊕ β → ℕ) ↔
+      ∃ d ≤ c, c = 2 * d ∧ d ∈ Set.range (encode : α → ℕ) ∨
+        c = 2 * d + 1 ∧ d ∈ Set.range (encode : β → ℕ) := by
+  constructor
+  · rintro ⟨a | b, rfl⟩
+    · exact ⟨encode a, Nat.le_mul_of_pos_left _ two_pos, .inl ⟨rfl, a, rfl⟩⟩
+    · exact ⟨encode b, Nat.le_succ_of_le <| Nat.le_mul_of_pos_left _ two_pos, .inr ⟨rfl, b, rfl⟩⟩
+  · rintro ⟨d, -, ⟨rfl, a, rfl⟩ | ⟨rfl, b, rfl⟩⟩
+    · exact ⟨.inl a, rfl⟩
+    · exact ⟨.inr b, rfl⟩
+
 variable (L S : Language) [L.Encodable] [L.LORDefinable] [S.Encodable] [S.LORDefinable]
 
 instance : (L.add S).LORDefinable where
@@ -20,18 +32,7 @@ instance : (L.add S).LORDefinable where
   rel := .mkSigma
     “k c. ∃ d <⁺ c, (c = 2 * d ∧ !L.isRel.val k d) ∨ (c = 2 * d + 1 ∧ !S.isRel.val k d)”
   func_iff {k c} := by
-    have h : c ∈ Set.range (encode : (L.add S).Func k → ℕ) ↔
-        ∃ d ≤ c, c = 2 * d ∧ d ∈ Set.range (encode : L.Func k → ℕ) ∨
-          c = 2 * d + 1 ∧ d ∈ Set.range (encode : S.Func k → ℕ) := by
-      constructor
-      · rintro ⟨f | f, rfl⟩
-        · exact ⟨encode f, Nat.le_mul_of_pos_left _ two_pos, .inl ⟨rfl, f, rfl⟩⟩
-        · exact ⟨encode f, Nat.le_succ_of_le <| Nat.le_mul_of_pos_left _ two_pos,
-            .inr ⟨rfl, f, rfl⟩⟩
-      · rintro ⟨d, -, ⟨rfl, f, rfl⟩ | ⟨rfl, f, rfl⟩⟩
-        · exact ⟨.inl f, rfl⟩
-        · exact ⟨.inr f, rfl⟩
-    apply h.trans
+    apply (mem_range_encode_sum (α := L.Func k) (β := S.Func k)).trans
     apply Iff.trans _ eval_bexsLTSucc'.symm
     have e₁ (d : ℕ) : d ∈ Set.range (encode : L.Func k → ℕ) ↔ L.IsFunc k d := L.iff_isFunc
     have e₂ (d : ℕ) : d ∈ Set.range (encode : S.Func k → ℕ) ↔ S.IsFunc k d := S.iff_isFunc
@@ -42,18 +43,7 @@ instance : (L.add S).LORDefinable where
     simp [e₁, e₂]
     rfl
   rel_iff {k c} := by
-    have h : c ∈ Set.range (encode : (L.add S).Rel k → ℕ) ↔
-        ∃ d ≤ c, c = 2 * d ∧ d ∈ Set.range (encode : L.Rel k → ℕ) ∨
-          c = 2 * d + 1 ∧ d ∈ Set.range (encode : S.Rel k → ℕ) := by
-      constructor
-      · rintro ⟨R | R, rfl⟩
-        · exact ⟨encode R, Nat.le_mul_of_pos_left _ two_pos, .inl ⟨rfl, R, rfl⟩⟩
-        · exact ⟨encode R, Nat.le_succ_of_le <| Nat.le_mul_of_pos_left _ two_pos,
-            .inr ⟨rfl, R, rfl⟩⟩
-      · rintro ⟨d, -, ⟨rfl, R, rfl⟩ | ⟨rfl, R, rfl⟩⟩
-        · exact ⟨.inl R, rfl⟩
-        · exact ⟨.inr R, rfl⟩
-    apply h.trans
+    apply (mem_range_encode_sum (α := L.Rel k) (β := S.Rel k)).trans
     apply Iff.trans _ eval_bexsLTSucc'.symm
     have e₁ (d : ℕ) : d ∈ Set.range (encode : L.Rel k → ℕ) ↔ L.IsRel k d := L.iff_isRel
     have e₂ (d : ℕ) : d ∈ Set.range (encode : S.Rel k → ℕ) ↔ S.IsRel k d := S.iff_isRel

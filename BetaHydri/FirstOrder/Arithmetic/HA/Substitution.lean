@@ -62,12 +62,6 @@ section
 
 variable {L₁ L₂ : Language} [L₁.Eq] [L₂.Eq] (s : L₁.RelSubst L₂)
 
-omit [L₁.Eq] [L₂.Eq] in
-private lemma substRel_rel_of_eq {ξ : Type*} {n m : ℕ} {R : L₁.Rel m} {R' : L₂.Rel m}
-    (h : s.rel R = .rel R' (#·)) (v : Fin m → Semiterm L₁ ξ n) :
-    substRel s (rel R v) = rel R' fun i ↦ (v i).mapFunc s.func := by
-  simp [substRel_rel, h, rew_rel]
-
 variable (heq : s.rel (Language.Eq.eq : L₁.Rel 2) = .rel Language.Eq.eq (#·))
 
 include heq
@@ -75,7 +69,7 @@ include heq
 private lemma substRel_eq {ξ : Type*} {n : ℕ} (t u : Semiterm L₁ ξ n) :
     substRel s (ᵢ“!!t = !!u” : Semiformulaᵢ L₁ ξ n) =
       ᵢ“!!(t.mapFunc s.func) = !!(u.mapFunc s.func)” := by
-  simp [substRel_rel_of_eq s heq, Matrix.fun_eq_vec_two]
+  simp [substRel_rel, heq, rew_rel, Matrix.fun_eq_vec_two]
 
 private lemma substRel_funcExt {m : ℕ} (f : L₁.Func m) :
     substRel s (Theoryᵢ.Eq.funcExt f) = Theoryᵢ.Eq.funcExt (s.func f) := by
@@ -128,9 +122,6 @@ private lemma provable_substPredicate_of (hPA : ∀ σ ∈ 𝗶𝗣𝗔⁻, T �
 
 end
 
-private lemma equality_subset : 𝗘𝗤ᵢ ℒₒᵣ ⊆ 𝗛𝗔 := fun σ h ↦
-  Set.mem_union_left _ (.equal σ h)
-
 /-- Substituting a formula of arithmetic for the predicate symbol maps the theorems of `𝗛𝗔ˣ[k]`
 to theorems of `𝗛𝗔`. -/
 theorem provable_substPredicate (Ξ : Semisentenceᵢ ℒₒᵣ k)
@@ -140,7 +131,8 @@ theorem provable_substPredicate (Ξ : Semisentenceᵢ ℒₒᵣ k)
     (fun _ hσ ↦ by
       rw [lMap_id]
       exact Entailment.by_axm <| Set.mem_union_left _ hσ)
-    equality_subset Set.subset_union_right Ξ h
+    (fun σ h ↦ Set.mem_union_left _ <| IsIntuitionisticPeanoMinusAxiom.equal σ h)
+    Set.subset_union_right Ξ h
 
 /-- Substituting a formula of the extended language for the predicate symbol maps the theorems of
 `𝗛𝗔ˣ[k]` to theorems of `𝗛𝗔ˣ[k]`. -/

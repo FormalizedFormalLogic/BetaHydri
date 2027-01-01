@@ -28,7 +28,6 @@ namespace Logic.Cl
 - [TvD88]
 -/
 theorem iff_int_neg_neg : 𝐂𝐥 ⊢ A ↔ 𝐈𝐧𝐭 ⊢ ∼∼A := by
-  classical
   constructor
   · intro h
     induction (h : Logic.MinimalOf _ A) with
@@ -37,7 +36,7 @@ theorem iff_int_neg_neg : 𝐂𝐥 ⊢ A ↔ 𝐈𝐧𝐭 ⊢ ∼∼A := by
       · exact dni' efq
       · apply N_of_CO
         apply FiniteContext.deduct'
-        have h₁ : [∼(B ⋎ ∼B)] ⊢[𝐈𝐧𝐭] ∼B ⋏ ∼∼B := CNAKNN ⨀ FiniteContext.by_axm₀
+        have h₁ : [∼(B ⋎ ∼B)] ⊢[𝐈𝐧𝐭] ∼B ⋏ ∼∼B := KNN_of_NA FiniteContext.by_axm₀
         exact CO_of_N (K_right h₁) ⨀ K_left h₁
     | mdp _ _ ih₁ ih₂ => exact CNNNN_of_NNC ih₁ ⨀ ih₂
     | _ => exact dni' (by simp)
@@ -48,9 +47,8 @@ theorem iff_int_neg_neg : 𝐂𝐥 ⊢ A ↔ 𝐈𝐧𝐭 ⊢ ∼∼A := by
 alias glivenko := iff_int_neg_neg
 
 /-- A negated formula is classically provable iff it is intuitionistically provable. -/
-theorem neg_iff_int_neg : 𝐂𝐥 ⊢ ∼A ↔ 𝐈𝐧𝐭 ⊢ ∼A := by
-  classical
-  exact iff_int_neg_neg.trans ⟨tne', dni'⟩
+theorem neg_iff_int_neg : 𝐂𝐥 ⊢ ∼A ↔ 𝐈𝐧𝐭 ⊢ ∼A :=
+  iff_int_neg_neg.trans ⟨tne', dni'⟩
 
 end Logic.Cl
 
@@ -107,9 +105,8 @@ provable.
 
 - [TvD88]
 -/
-theorem Logic.Cl.iff_int_gödelGentzen : 𝐂𝐥 ⊢ A ↔ 𝐈𝐧𝐭 ⊢ A.gödelGentzen := by
-  classical
-  exact iff_int_neg_neg.trans (iff_of_E Logic.Int.gödelGentzen_iff_neg_neg).symm
+theorem Logic.Cl.iff_int_gödelGentzen : 𝐂𝐥 ⊢ A ↔ 𝐈𝐧𝐭 ⊢ A.gödelGentzen :=
+  iff_int_neg_neg.trans (iff_of_E Logic.Int.gödelGentzen_iff_neg_neg).symm
 
 end FFL.Propositional
 

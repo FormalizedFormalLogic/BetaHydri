@@ -123,4 +123,3 @@ public import BetaHydri.Propositional.NegativeTranslation
 public import BetaHydri.Propositional.SigmaRelation
 public import BetaHydri.ProvabilityLogic.Arithmetic.UniformSolovaySentences
 public import BetaHydri.Syntax.Predicate.Language
-public import BetaHydri.Vorspiel.Rel.CWF

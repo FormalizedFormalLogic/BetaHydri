@@ -71,6 +71,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.Interpret
 public import BetaHydri.IntuitionisticProvabilityLogic.Formula
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.Logic
+public import BetaHydri.IntuitionisticProvabilityLogic.Parameters
 public import BetaHydri.IntuitionisticProvabilityLogic.Sequent
 public import BetaHydri.IntuitionisticProvabilityLogic.ToClassical
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Arithmetic

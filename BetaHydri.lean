@@ -155,8 +155,10 @@ public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.SolovayFunctio
 public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.SolovayFunction.Completeness
 public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.SolovayFunction.Constant
 public import BetaHydri.IntuitionisticProvabilityLogic.BoxTranslation
+public import BetaHydri.IntuitionisticProvabilityLogic.Enumerability
 public import BetaHydri.IntuitionisticProvabilityLogic.ExtensiblyComplete
 public import BetaHydri.IntuitionisticProvabilityLogic.Formula
+public import BetaHydri.IntuitionisticProvabilityLogic.Formula.PrimrecCoding
 public import BetaHydri.IntuitionisticProvabilityLogic.GödelTranslation
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Good
@@ -195,6 +197,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Interpolation
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Unprovable
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLC.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLC.Completeness
+public import BetaHydri.IntuitionisticProvabilityLogic.iGLC.Decidability
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLCa.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLCa.Good
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLCaHσ.Completeness
@@ -209,6 +212,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.Arithmetic
 public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.Completeness
 public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.Conservativity
+public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.Decidability
 public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.TNNIL
 public import BetaHydri.IntuitionisticProvabilityLogic.iK4.Basic
 public import BetaHydri.Propositional.Admissible
@@ -239,4 +243,5 @@ public import BetaHydri.Propositional.Projective
 public import BetaHydri.Propositional.SigmaRelation
 public import BetaHydri.ProvabilityLogic.Arithmetic.UniformSolovaySentences
 public import BetaHydri.Syntax.Predicate.Language
+public import BetaHydri.ToMathlib.Computability.RE
 public import BetaHydri.ToMathlib.Order.SuccPred.Tree

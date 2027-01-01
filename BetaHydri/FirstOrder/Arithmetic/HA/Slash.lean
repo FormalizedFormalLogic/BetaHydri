@@ -672,15 +672,7 @@ theorem provable_exs_imp_of_isHarrop {φ : Semisentenceᵢ ℒₒᵣ 1} (h : �
     𝗛𝗔 ⊢ ∃¹ ((σ/[] : Semisentenceᵢ ℒₒᵣ 1) 🡒 φ) := by
   obtain ⟨n, hn⟩ := exists_provable_imp_subst_numeral_of_isHarrop hσ h
   apply Theoryᵢ.provable_exs_of_provable_subst ↑n
-  have e : (σ/[] : Semisentenceᵢ ℒₒᵣ 1)/[(↑n : ClosedSemiterm ℒₒᵣ 0)] = σ := by
-    have : (Rew.subst ![(↑n : ClosedSemiterm ℒₒᵣ 0)]).comp (Rew.subst ![]) =
-        (Rew.id : Rew ℒₒᵣ Empty 0 Empty 0) := by
-      ext x
-      · exact x.elim0
-      · exact x.elim
-    rw [Rewriting.subst, Rewriting.subst, ← TransitiveRewriting.comp_app, this,
-      ReflectiveRewriting.id_app]
-  simpa [e] using hn
+  simpa [Rewriting.subst, ← TransitiveRewriting.comp_app, Rew.subst_comp_subst] using hn
 
 end
 

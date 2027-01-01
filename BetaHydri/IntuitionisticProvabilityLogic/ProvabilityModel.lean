@@ -1,16 +1,14 @@
 module
 
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Basic
-public import Foundation.Propositional.Entailment.Cl
 
 /-!
-# Provability models
+# Provability models for intuitionistic modal logic
 
 Kripke models in which every world carries a set of formulas, and `□A` is forced at a world if `A`
 belongs to the sets of all accessible worlds.
 
 - [Moj22]
-- [MBS25]
 -/
 
 @[expose] public section
@@ -22,7 +20,6 @@ open Entailment Kripke.Model
 /-- A provability model: a Kripke model with a set `theory x` of formulas for every world `x`.
 
 - [Moj22]
-- [MBS25]
 -/
 structure ProvabilityModel (κ α : Type*) extends Kripke.Model κ α where
   theory : κ → Logic α
@@ -175,33 +172,10 @@ under modus ponens. -/
 def IsIntuitionistic (P : ProvabilityModel κ α) : Prop :=
   ∀ x : P.World, IsAccessible x → Entailment.Int (P.theory x)
 
-/-- The intuitionistic order is equality, and the set of every accessible world contains the
-theorems of classical logic and is closed under modus ponens. -/
-def IsClassical (P : ProvabilityModel κ α) : Prop :=
-  (∀ x y : P.World, x ≼ y → x = y) ∧
-    ∀ x : P.World, IsAccessible x → Entailment.Cl (P.theory x)
-
 def ClosedUnderNec (P : ProvabilityModel κ α) : Prop :=
   ∀ x : P.World, IsAccessible x → ∀ A, P.theory x ⊢ A → P.theory x ⊢ □A
 
-def ClosedUnderLoeb (P : ProvabilityModel κ α) : Prop :=
-  ∀ x : P.World, IsAccessible x → ∀ A, P.theory x ⊢ □A 🡒 A → P.theory x ⊢ A
-
-lemma IsClassical.isIntuitionistic (h : P.IsClassical) : P.IsIntuitionistic := by
-  intro x hx
-  have := h.2 x hx
-  infer_instance
-
-lemma IsClassical.forces_imp (h : P.IsClassical) : x ⊩[P] A 🡒 B ↔ x ⊮[P] A ∨ x ⊩[P] B := by
-  apply Iff.trans _ imp_iff_not_or
-  constructor
-  · intro hAB
-    exact hAB x (P.iRel_refl x)
-  · intro hAB y Rxy
-    obtain rfl := h.1 x y Rxy
-    exact hAB
-
-/-! ### Soundness and consequence -/
+/-! ### Soundness -/
 
 /-- Every theorem of `L` is forced at every world and belongs to the set of every accessible
 world. -/
@@ -210,22 +184,6 @@ def StronglySound (P : ProvabilityModel κ α) (L : Logic α) : Prop :=
 
 lemma StronglySound.sound {L : Logic α} (h : P.StronglySound L) : Sound L P :=
   ⟨fun hA ↦ (h _ hA).1⟩
-
-variable {𝔐 𝔑 : Set (ProvabilityModel κ α)}
-
-/-- The local consequence: every world of a model in `𝔐` that forces all of `Γ` forces `A`. -/
-def Consequence (𝔐 : Set (ProvabilityModel κ α)) (Γ : Set (Formula α)) (A : Formula α) : Prop :=
-  ∀ P ∈ 𝔐, ∀ x : P.World, (∀ B ∈ Γ, x ⊩[P] B) → x ⊩[P] A
-
-lemma consequence_of_mem (h : A ∈ Γ) : Consequence 𝔐 Γ A := fun _ _ _ hΓ ↦ hΓ A h
-
-lemma Consequence.weakening (h : Consequence 𝔐 Γ A) (h𝔐 : 𝔑 ⊆ 𝔐) (hΓ : Γ ⊆ Δ) :
-    Consequence 𝔑 Δ A :=
-  fun P hP x hΔ ↦ h P (h𝔐 hP) x fun B hB ↦ hΔ B (hΓ hB)
-
-@[simp, grind =]
-lemma consequence_empty : Consequence 𝔐 ∅ A ↔ 𝔐 ⊧ A :=
-  ⟨fun h P hP x ↦ h P hP x (by simp), fun h P hP x _ ↦ h hP x⟩
 
 end ProvabilityModel
 

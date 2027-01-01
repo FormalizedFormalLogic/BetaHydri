@@ -87,15 +87,6 @@ Kha22:
     title: Advances in Mathematics
     volume: 397
 
-MBS25:
-  type: article
-  title: Provability models
-  author: ["Mojtahedi, Mojtaba", "Sierra Miranda, Borja"]
-  date: 2025
-  url: https://arxiv.org/abs/2510.06696
-  serial-number:
-    arxiv: "2510.06696"
-
 Mar93:
   type: article
   title: On the structure of Kripke models of Heyting arithmetic

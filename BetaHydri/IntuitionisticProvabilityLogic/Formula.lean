@@ -96,31 +96,6 @@ def cases' {C : Formula α → Sort*}
   | .imp A B => imp A B
   | .box A   => box A
 
-/-! ### Purely modal formulas -/
-
-/-- No atom of `A` occurs outside a `□`. -/
-@[grind]
-def IsPurelyModal : Formula α → Prop
-  | #_       => False
-  | ⊥        => True
-  | .and A B => A.IsPurelyModal ∧ B.IsPurelyModal
-  | .or A B  => A.IsPurelyModal ∧ B.IsPurelyModal
-  | .imp A B => A.IsPurelyModal ∧ B.IsPurelyModal
-  | .box _   => True
-
-@[simp, grind .] lemma not_isPurelyModal_atom {a : α} : ¬(#a).IsPurelyModal := id
-@[simp, grind .] lemma isPurelyModal_bot : (⊥ : Formula α).IsPurelyModal := trivial
-@[simp, grind .] lemma isPurelyModal_top : (⊤ : Formula α).IsPurelyModal := ⟨trivial, trivial⟩
-@[simp, grind =]
-lemma isPurelyModal_and : (A ⋏ B).IsPurelyModal ↔ A.IsPurelyModal ∧ B.IsPurelyModal := Iff.rfl
-@[simp, grind =]
-lemma isPurelyModal_or : (A ⋎ B).IsPurelyModal ↔ A.IsPurelyModal ∧ B.IsPurelyModal := Iff.rfl
-@[simp, grind =]
-lemma isPurelyModal_imp : (A 🡒 B).IsPurelyModal ↔ A.IsPurelyModal ∧ B.IsPurelyModal := Iff.rfl
-@[simp, grind =]
-lemma isPurelyModal_neg : (∼A).IsPurelyModal ↔ A.IsPurelyModal := and_iff_left trivial
-@[simp, grind .] lemma isPurelyModal_box : (□A).IsPurelyModal := trivial
-
 variable [DecidableEq α]
 
 @[grind]

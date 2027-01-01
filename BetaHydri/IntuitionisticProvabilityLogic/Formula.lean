@@ -2,12 +2,13 @@ module
 
 public import Foundation.Logic.LogicSymbol
 public import Mathlib.Data.Finset.Preimage
+public import Mathlib.Data.Finset.Sum
 
 /-!
 # Intuitionistic modal formulas
 
-Formulas with the connectives `⊥`, `⋏`, `⋎`, `🡒` and `□`, their subformulas, the substitution of
-formulas for atoms, and the action of `□` on finite sets of formulas.
+Formulas with the connectives `⊥`, `⋏`, `⋎`, `🡒` and `□`, their subformulas and atoms, the
+substitution of formulas for atoms, and the action of `□` on finite sets of formulas.
 -/
 
 @[expose] public section
@@ -162,6 +163,26 @@ lemma subfmls_trans : A ∈ B.subfmls → A.subfmls ⊆ B.subfmls := by
     · rfl
     · exact (ih h).trans <| Finset.subset_insert _ _
 
+/-! ### Atoms -/
+
+/-- The atoms occurring in `A`. -/
+@[grind]
+def atoms : Formula α → Finset α
+  | #a       => {a}
+  | ⊥        => ∅
+  | .and A B => A.atoms ∪ B.atoms
+  | .or A B  => A.atoms ∪ B.atoms
+  | .imp A B => A.atoms ∪ B.atoms
+  | .box A   => A.atoms
+
+@[simp, grind =] lemma atoms_atom {a : α} : (#a : Formula α).atoms = {a} := rfl
+@[simp, grind =] lemma atoms_bot : (⊥ : Formula α).atoms = ∅ := rfl
+@[simp, grind =] lemma atoms_top : (⊤ : Formula α).atoms = ∅ := rfl
+@[simp, grind =] lemma atoms_and : (A ⋏ B).atoms = A.atoms ∪ B.atoms := rfl
+@[simp, grind =] lemma atoms_or : (A ⋎ B).atoms = A.atoms ∪ B.atoms := rfl
+@[simp, grind =] lemma atoms_imp : (A 🡒 B).atoms = A.atoms ∪ B.atoms := rfl
+@[simp, grind =] lemma atoms_box : (□A).atoms = A.atoms := rfl
+
 /-! ### Substitution -/
 
 variable {β : Type*}
@@ -190,7 +211,74 @@ variable {s : Substitution α β}
 @[simp, grind =] lemma subst_or : (A ⋎ B)⟦s⟧ = A⟦s⟧ ⋎ B⟦s⟧ := rfl
 @[simp, grind =] lemma subst_imp : (A 🡒 B)⟦s⟧ = A⟦s⟧ 🡒 B⟦s⟧ := rfl
 @[simp, grind =] lemma subst_neg : (∼A)⟦s⟧ = ∼A⟦s⟧ := rfl
+@[simp, grind =] lemma subst_iff : (A 🡘 B)⟦s⟧ = A⟦s⟧ 🡘 B⟦s⟧ := rfl
 @[simp, grind =] lemma subst_box : (□A)⟦s⟧ = □A⟦s⟧ := rfl
+
+@[grind =]
+lemma subst_subst {γ : Type*} {t : Substitution β γ} : A⟦s⟧⟦t⟧ = A⟦fun a ↦ (s a)⟦t⟧⟧ := by
+  induction A <;> simp_all
+
+@[simp, grind =]
+lemma atoms_subst [DecidableEq α] [DecidableEq β] :
+    (A⟦s⟧).atoms = A.atoms.biUnion fun a ↦ (s a).atoms := by
+  induction A <;> simp_all [Finset.union_biUnion]
+
+section
+
+variable [DecidableEq α] {ι : Type*} {A : Formula (α ⊕ ι)}
+
+@[simp, grind =]
+lemma atoms_subst_sumElim_bot [DecidableEq ι] :
+    (A⟦Sum.elim atom fun _ ↦ ⊥⟧).atoms = A.atoms.toLeft := by
+  ext a
+  simp only [atoms_subst, Finset.mem_biUnion, Finset.mem_toLeft]
+  constructor
+  · rintro ⟨b | i, hb, hab⟩ <;> simp_all
+  · exact fun h ↦ ⟨.inl a, h, by simp⟩
+
+lemma atoms_subst_sumElim_subset {t : Substitution ι α} {s : Finset α}
+    (h₁ : (A⟦Sum.elim atom fun _ ↦ ⊥⟧).atoms ⊆ s) (h₂ : ∀ i, (t i).atoms ⊆ s) :
+    (A⟦Sum.elim atom t⟧).atoms ⊆ s := by
+  induction A with
+  | atom b => cases b <;> simp_all
+  | falsum => simp
+  | and A B ihA ihB | or A B ihA ihB | imp A B ihA ihB => simp_all [Finset.union_subset_iff]
+  | box A ih => exact ih h₁
+
+end
+
+/-! ### Modalized atoms -/
+
+/-- Every occurrence of the atom `p` in `A` is inside a box. -/
+@[grind]
+def ModalizedIn (p : α) : Formula α → Prop
+  | #a       => a ≠ p
+  | ⊥        => True
+  | .and A B => A.ModalizedIn p ∧ B.ModalizedIn p
+  | .or A B  => A.ModalizedIn p ∧ B.ModalizedIn p
+  | .imp A B => A.ModalizedIn p ∧ B.ModalizedIn p
+  | .box _   => True
+
+variable {a p : α}
+
+@[simp, grind =] lemma modalizedIn_atom : (#a).ModalizedIn p ↔ a ≠ p := Iff.rfl
+@[simp, grind .] lemma modalizedIn_bot : (⊥ : Formula α).ModalizedIn p := trivial
+@[simp, grind =]
+lemma modalizedIn_and : (A ⋏ B).ModalizedIn p ↔ A.ModalizedIn p ∧ B.ModalizedIn p := Iff.rfl
+@[simp, grind =]
+lemma modalizedIn_or : (A ⋎ B).ModalizedIn p ↔ A.ModalizedIn p ∧ B.ModalizedIn p := Iff.rfl
+@[simp, grind =]
+lemma modalizedIn_imp : (A 🡒 B).ModalizedIn p ↔ A.ModalizedIn p ∧ B.ModalizedIn p := Iff.rfl
+@[simp, grind .] lemma modalizedIn_box : (□A).ModalizedIn p := trivial
+
+lemma ModalizedIn.subst {q : β} (h : ∀ a, (s a).ModalizedIn q ∨ A.ModalizedIn a) :
+    (A⟦s⟧).ModalizedIn q := by
+  induction A with
+  | atom a => exact (h a).resolve_right (· rfl)
+  | falsum => exact modalizedIn_bot
+  | and A B ihA ihB | or A B ihA ihB | imp A B ihA ihB =>
+    exact ⟨ihA fun a ↦ (h a).imp_right And.left, ihB fun a ↦ (h a).imp_right And.right⟩
+  | box A => exact modalizedIn_box
 
 end Formula
 

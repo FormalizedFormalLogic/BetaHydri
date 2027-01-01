@@ -1,13 +1,12 @@
 module
 
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.KleeneApplication
-public import BetaHydri.FirstOrder.Arithmetic.HA.Slash
 
 /-!
 # Realizability by numbers in `𝗛𝗔`
 
 The translation common to Kleene realizability and `𝐪`-realizability, which differ only at
-implications, and its soundness for `𝗛𝗔` together with realized sentences.
+implications, and its soundness for derivations.
 
 - [TvD88]
 -/
@@ -333,6 +332,13 @@ lemma forces_realizer_shift :
   rw [Rewriting.shift, realizer_rew, Rew.q_shift]
   exact Forces.shift
 
+@[simp]
+lemma forces_realizer_emb {bv : Fin 1 → K.Carrier} {σ : Sentenceᵢ ℒₒᵣ} :
+    x ⊩[bv|fv] realizer q (Rewriting.emb σ : Propositionᵢ ℒₒᵣ) ↔
+      x ⊩[bv|Empty.elim] realizer q σ := by
+  rw [Rewriting.emb, realizer_rew, Rew.q_emb]
+  exact Forces.emb
+
 lemma forces_realizer_subst {bv : Fin n → K.Carrier} (hu : u ∈ K.Domain x)
     (hbv : ∀ i, bv i ∈ K.Domain x) (hfv : ∀ i, fv i ∈ K.Domain x) {φ : Semipropositionᵢ ℒₒᵣ 1}
     {t : SyntacticSemiterm ℒₒᵣ n} :
@@ -642,6 +648,18 @@ private lemma negativeExists {φ : Semipropositionᵢ ℒₒᵣ 1}
   exact elim_of_shift <| h hK h₁ <| realizes_update h₂
     ⟨b, hp.comp hK (hp'.snd hK), forces_realizer_free.mpr h'⟩
 
+@[grind .]
+lemma univCl {φ : Propositionᵢ ℒₒᵣ} (h : IsRealizedSequent q 0 (some φ)) :
+    IsRealizedSequent q 0 (some φ.univCl) := by
+  rw [Semiformulaᵢ.emb_univCl]
+  generalize φ.fvSup + 1 = m
+  induction m with
+  | zero => simpa using h
+  | succ m ih =>
+    rw [allClosure_fixitr]
+    apply positiveForall
+    simpa [Rewriting.shifts] using ih
+
 end IsRealizedSequent
 
 /-- Soundness of realizability for derivations of sequents. -/
@@ -694,401 +712,6 @@ end
 
 end
 
-/-! ## Realizers of the axioms of `𝗛𝗔` -/
-
-/-- A realized instance of `φ` is true. -/
-def IsReflecting (q : Bool) (φ : Semisentenceᵢ ℒₒᵣ n) : Prop :=
-  ∀ {K : Kripke.Structure.{0, 0} ℒₒᵣ} {x : K.World} {u} {bv : Fin n → K.Carrier},
-    u ∈ K.Domain x → x ⊩[u :> bv|Empty.elim] realizer q φ → x ⊩[bv|Empty.elim] φ
-
-namespace IsReflecting
-
-lemma rel {k : ℕ} (r : Language.Rel ℒₒᵣ k) (t : Fin k → ClosedSemiterm ℒₒᵣ n) :
-    IsReflecting q (.rel r t) := fun _ h ↦ forces_realizer_rel.mp h
-
-lemma and {φ ψ : Semisentenceᵢ ℒₒᵣ n} (hφ : IsReflecting q φ) (hψ : IsReflecting q ψ) :
-    IsReflecting q (φ ⋏ ψ) := by
-  intro K x u bv hu h
-  obtain ⟨a, b, hp, h₁, h₂⟩ := (forces_realizer_and hu).mp h
-  exact ⟨hφ hp.mem_left h₁, hψ hp.mem_right h₂⟩
-
-lemma conj : ∀ {k : ℕ} {φ : Fin k → Semisentenceᵢ ℒₒᵣ n}, (∀ i, IsReflecting q (φ i)) →
-    IsReflecting q (Matrix.conj φ)
-  | 0, _, _ => fun _ _ ↦ Forces.verum
-  | _ + 1, _, h => and (h 0) (conj fun i ↦ h i.succ)
-
-end IsReflecting
-
-/-- Realizers of the true instances of `φ` are computed from the values of its variables. -/
-def IsSelfRealizing (q : Bool) (φ : Semisentenceᵢ ℒₒᵣ n) : Prop :=
-  ∀ v : Fin n → ℕ, ∃ e, ∀ {K : Kripke.Structure.{0, 0} ℒₒᵣ}, K ⊧* 𝗛𝗔 →
-    ∀ {x : K.World} {z} {bv : Fin n → K.Carrier}, z ∈ K.Domain x →
-      (∀ i, K.Computes x (v i) z (bv i)) → x ⊩[bv|Empty.elim] φ →
-        ∃ u, K.Computes x e z u ∧ x ⊩[u :> bv|Empty.elim] realizer q φ
-
-namespace IsSelfRealizing
-
-variable {φ ψ : Semisentenceᵢ ℒₒᵣ n}
-
-lemma rel {k : ℕ} (r : Language.Rel ℒₒᵣ k) (t : Fin k → ClosedSemiterm ℒₒᵣ n) :
-    IsSelfRealizing q (.rel r t) := by
-  intro v
-  use KleeneIndex.inl
-  intro K hK x z bv hz hv h
-  obtain ⟨u, _, hu, -⟩ := exists_computes_inl hK hz
-  exact ⟨u, hu, forces_realizer_rel.mpr h⟩
-
-lemma falsum : IsSelfRealizing q (⊥ : Semisentenceᵢ ℒₒᵣ n) :=
-  fun _ ↦ ⟨0, fun _ _ _ _ _ _ h ↦ h.elim⟩
-
-lemma imply (hφ : IsReflecting q φ) (hψ : ∀ v : Fin n → ℕ, ∃ e,
-      ∀ {K : Kripke.Structure.{0, 0} ℒₒᵣ}, K ⊧* 𝗛𝗔 → ∀ {x : K.World} {z} {bv : Fin n → K.Carrier},
-        z ∈ K.Domain x → (∀ i, K.Computes x (v i) z (bv i)) → x ⊩[bv|Empty.elim] φ →
-          x ⊩[bv|Empty.elim] ψ → ∃ u, K.Computes x e z u ∧ x ⊩[u :> bv|Empty.elim] realizer q ψ) :
-    IsSelfRealizing q (φ 🡒 ψ) := by
-  intro v
-  obtain ⟨e, h⟩ := hψ fun i ↦ KleeneIndex.comp KleeneIndex.fst (v i)
-  use KleeneIndex.curry e
-  intro K hK x z bv hz hv hi
-  obtain ⟨s, hs, h'⟩ := exists_computes_curry (e := e) hK hz
-  use s, hs
-  apply (forces_realizer_imp hs.mem_right).mpr ⟨_, fun _ ↦ hi⟩
-  intro y hy a ha h''
-  obtain ⟨p, hp⟩ := exists_isPair hK (K.domain_monotone hy hz) ha
-  have h'' := hφ ha h''
-  obtain ⟨u, hu, h⟩ := h hK hp.mem (fun i ↦ .comp hK (hp.fst hK) ((hv i).mono hy)) h''
-    (hi y hy h'')
-  exact ⟨u, h' hy hp hu, h⟩
-
-lemma imply_of_isReflecting (hφ : IsReflecting q φ) (hψ : IsSelfRealizing q ψ) :
-    IsSelfRealizing q (φ 🡒 ψ) :=
-  imply hφ fun v ↦ (hψ v).imp fun _ h _ hK _ _ _ hz hv _ ↦ h hK hz hv
-
-lemma rel_imply {k : ℕ} {r : Language.Rel ℒₒᵣ k} {t : Fin k → ClosedSemiterm ℒₒᵣ n}
-    (hψ : IsSelfRealizing q ψ) : IsSelfRealizing q (.rel r t 🡒 ψ) :=
-  imply_of_isReflecting (IsReflecting.rel r t) hψ
-
-lemma all {φ : Semisentenceᵢ ℒₒᵣ (n + 1)} (hφ : IsSelfRealizing q φ) :
-    IsSelfRealizing q (∀¹ φ) := by
-  intro v
-  obtain ⟨e, h⟩ := hφ (KleeneIndex.snd :> fun i ↦ KleeneIndex.comp KleeneIndex.fst (v i))
-  use KleeneIndex.curry e
-  intro K hK x z bv hz hv hi
-  obtain ⟨s, hs, h'⟩ := exists_computes_curry (e := e) hK hz
-  use s, hs
-  apply (forces_realizer_all hs.mem_right).mpr
-  intro y hy a ha
-  obtain ⟨p, hp⟩ := exists_isPair hK (K.domain_monotone hy hz) ha
-  obtain ⟨u, hu, h⟩ := h hK hp.mem
-    (Fin.cases (hp.snd hK) fun i ↦ .comp hK (hp.fst hK) ((hv i).mono hy)) (hi y hy a ha)
-  exact ⟨u, h' hy hp hu, h⟩
-
-lemma allClosure : ∀ {n : ℕ} {φ : Semisentenceᵢ ℒₒᵣ n}, IsSelfRealizing q φ →
-    IsSelfRealizing q (∀¹* φ)
-  | 0, _, h => h
-  | _ + 1, φ, h => allClosure (φ := ∀¹ φ) h.all
-
-private lemma or {φ ψ : Semisentenceᵢ ℒₒᵣ n} (χ₁ χ₂ : 𝚺ᴬ₁.Semisentence 2)
-    (s t : ClosedSemiterm ℒₒᵣ n)
-    (h₁ : ∀ {K : Kripke.Structure.{0, 0} ℒₒᵣ} {x : K.World} {bv : Fin n → K.Carrier},
-      (∀ i, ![K.val x bv Empty.elim s, K.val x bv Empty.elim t] i ∈ K.Domain x) →
-        (K.Holds x χ₁.val ![K.val x bv Empty.elim s, K.val x bv Empty.elim t] ↔
-          x ⊩[bv|Empty.elim] φ))
-    (h₂ : ∀ {K : Kripke.Structure.{0, 0} ℒₒᵣ} {x : K.World} {bv : Fin n → K.Carrier},
-      (∀ i, ![K.val x bv Empty.elim s, K.val x bv Empty.elim t] i ∈ K.Domain x) →
-        (K.Holds x χ₂.val ![K.val x bv Empty.elim s, K.val x bv Empty.elim t] ↔
-          x ⊩[bv|Empty.elim] ψ))
-    (hφ : IsSelfRealizing q φ) (hψ : IsSelfRealizing q ψ) : IsSelfRealizing q (φ ⋎ ψ) := by
-  intro v
-  obtain ⟨e₁, hφ⟩ := hφ v
-  obtain ⟨e₂, hψ⟩ := hψ v
-  obtain ⟨e, he⟩ := exists_decision χ₁ χ₂ (KleeneIndex.term v (fun _ ↦ 0) s)
-    (KleeneIndex.term v (fun _ ↦ 0) t)
-  use KleeneIndex.cases e (KleeneIndex.comp e₁ KleeneIndex.inl)
-    (KleeneIndex.comp e₂ KleeneIndex.inr)
-  intro K hK x z bv hz hv h
-  have hs := computes_term hK (fv := Empty.elim) (j := fun _ ↦ 0) hz hv (fun i ↦ i.elim) s
-  have ht := computes_term hK (fv := Empty.elim) (j := fun _ ↦ 0) hz hv (fun i ↦ i.elim) t
-  have hm : ∀ i, ![K.val x bv Empty.elim s, K.val x bv Empty.elim t] i ∈ K.Domain x :=
-    Fin.forall_fin_two.mpr ⟨hs.mem_right, ht.mem_right⟩
-  obtain ⟨c, hc, ⟨hc', h⟩ | ⟨hc', h⟩⟩ := he hK hs ht <| h.imp (h₁ hm).mpr (h₂ hm).mpr
-  · obtain ⟨a, ha, h⟩ := hφ hK hz hv ((h₁ hm).mp h)
-    obtain ⟨u, d, hu, hp, hd⟩ := exists_computes_inl hK ha.mem_right
-    exact ⟨u, hc.cases hK (.inl ⟨hc', ha.comp hK hu⟩),
-      (forces_realizer_or hu.mem_right).mpr ⟨d, a, hp, .inl ⟨hd, h⟩⟩⟩
-  · obtain ⟨a, ha, h⟩ := hψ hK hz hv ((h₂ hm).mp h)
-    obtain ⟨u, d, hu, hp, hd⟩ := exists_computes_inr hK ha.mem_right
-    exact ⟨u, hc.cases hK (.inr ⟨hc', ha.comp hK hu⟩),
-      (forces_realizer_or hu.mem_right).mpr ⟨d, a, hp, .inr ⟨hd, h⟩⟩⟩
-
-private lemma holds_eq_iff {bv : Fin n → K.Carrier} {s t : ClosedSemiterm ℒₒᵣ n}
-    (hm : ∀ i, ![K.val x bv Empty.elim s, K.val x bv Empty.elim t] i ∈ K.Domain x) :
-    K.Holds x “a b. a = b” ![K.val x bv Empty.elim s, K.val x bv Empty.elim t] ↔
-      x ⊩[bv|Empty.elim] (ᵢ“!!s = !!t”) := by
-  have e : (“a b. a = b” : ArithmeticSemisentence 2)ⁱ = ᵢ“a b. a = b” := by
-    simp [Semiformula.Operator.eq_def]
-  rw [Holds, and_iff_right hm, e]
-  exact iff_of_eq <| congrArg ((K.str x).rel _) <| funext <| Fin.forall_fin_two.mpr ⟨rfl, rfl⟩
-
-private lemma holds_lt_iff {bv : Fin n → K.Carrier} {s t : ClosedSemiterm ℒₒᵣ n}
-    (hm : ∀ i, ![K.val x bv Empty.elim s, K.val x bv Empty.elim t] i ∈ K.Domain x) :
-    K.Holds x “a b. a < b” ![K.val x bv Empty.elim s, K.val x bv Empty.elim t] ↔
-      x ⊩[bv|Empty.elim] (ᵢ“!!s < !!t”) := by
-  have e : (“a b. a < b” : ArithmeticSemisentence 2)ⁱ = ᵢ“a b. a < b” := by
-    simp [Semiformula.Operator.lt_def]
-  rw [Holds, and_iff_right hm, e]
-  exact iff_of_eq <| congrArg ((K.str x).rel _) <| funext <| Fin.forall_fin_two.mpr ⟨rfl, rfl⟩
-
-lemma le (s t : ClosedSemiterm ℒₒᵣ n) : IsSelfRealizing q (ᵢ“!!s ≤ !!t”) :=
-  or (.mkSigma “a b. a = b”) (.mkSigma “a b. a < b”) s t holds_eq_iff holds_lt_iff
-    (rel _ _) (rel _ _)
-
-lemma trichotomy (s t : ClosedSemiterm ℒₒᵣ n) :
-    IsSelfRealizing q (ᵢ“!!s < !!t ∨ !!s = !!t ∨ !!t < !!s”) := by
-  have h {K : Kripke.Structure ℒₒᵣ} {x : K.World} {bv : Fin n → K.Carrier}
-      (hm : ∀ i, ![K.val x bv Empty.elim s, K.val x bv Empty.elim t] i ∈ K.Domain x) :
-      K.Holds x “a b. b < a” ![K.val x bv Empty.elim s, K.val x bv Empty.elim t] ↔
-        x ⊩[bv|Empty.elim] (ᵢ“!!t < !!s”) := by
-    have e : (“a b. b < a” : ArithmeticSemisentence 2)ⁱ = ᵢ“a b. b < a” := by
-      simp [Semiformula.Operator.lt_def]
-    rw [Holds, and_iff_right hm, e]
-    exact iff_of_eq <| congrArg ((K.str x).rel _) <| funext <| Fin.forall_fin_two.mpr ⟨rfl, rfl⟩
-  apply or (.mkSigma “a b. a < b”) (.mkSigma “a b. a = b ∨ b < a”) s t holds_lt_iff _
-    (rel _ _) <| or (.mkSigma “a b. a = b”) (.mkSigma “a b. b < a”) s t holds_eq_iff h
-      (rel _ _) (rel _ _)
-  intro K x bv hm
-  rw [Forces.or, ← holds_eq_iff hm, ← h hm, Holds, Holds, Holds, ← and_or_left]
-  exact Iff.rfl
-
-lemma exs_add_eq :
-    IsSelfRealizing q (ᵢ“y x. x < y → ∃ z, z < y + 1 ∧ x + z = y” : Semisentenceᵢ ℒₒᵣ 2) := by
-  apply imply (IsReflecting.rel _ _)
-  intro v
-  obtain ⟨e, he⟩ := exists_sub (v 1) (v 0)
-  use e
-  intro K hK x z bv hz hv h _
-  have hm : ∀ i, ![bv 1, bv 0] i ∈ K.Domain x :=
-    Fin.forall_fin_two.mpr ⟨(hv 1).mem_right, (hv 0).mem_right⟩
-  obtain ⟨u, c, v, d, w, hu, hp, hp', h₁, h₂⟩ :=
-    he hK (hv 1) (hv 0) ((holds_lt_iff (s := #1) (t := #0) hm).mpr h)
-  have e₁ : (“a b c. c < b + 1” : ArithmeticSemisentence 3)ⁱ = ᵢ“a b c. c < b + 1” := by
-    simp [Semiformula.Operator.lt_def]
-  have e₂ : (“a b c. a + c = b” : ArithmeticSemisentence 3)ⁱ = ᵢ“a b c. a + c = b” := by
-    simp [Semiformula.Operator.eq_def]
-  rw [Holds, e₁] at h₁
-  rw [Holds, e₂] at h₂
-  have h₃ : (fun i ↦ K.val x ![bv 1, bv 0, c] Empty.elim (![#2, ‘#1 + 1’] i)) =
-      fun i ↦ K.val x (c :> bv) Empty.elim (![#0, ‘#1 + 1’] i) :=
-    funext <| Fin.forall_fin_two.mpr ⟨rfl, congrArg ((K.str x).func _) <| funext <|
-      Fin.forall_fin_two.mpr ⟨rfl, congrArg ((K.str x).func _) (funext fun i ↦ i.elim0)⟩⟩
-  have h₄ : (fun i ↦ K.val x ![bv 1, bv 0, c] Empty.elim (![‘#0 + #2’, #1] i)) =
-      fun i ↦ K.val x (c :> bv) Empty.elim (![‘#2 + #0’, #1] i) :=
-    funext <| Fin.forall_fin_two.mpr ⟨congrArg ((K.str x).func _) <| funext <|
-      Fin.forall_fin_two.mpr ⟨rfl, rfl⟩, rfl⟩
-  use u, hu
-  apply (forces_realizer_exs hu.mem_right).mpr
-  use c, v, hp
-  apply (forces_realizer_and hp.mem_right).mpr
-  use d, w, hp'
-  constructor
-  · exact forces_realizer_rel.mpr <| Forces.rel.mpr <| h₃ ▸ Forces.rel.mp h₁.2
-  · exact forces_realizer_rel.mpr <| Forces.rel.mpr <| h₄ ▸ Forces.rel.mp h₂.2
-
-lemma of_mem_iPeanoMinus {σ : Sentenceᵢ ℒₒᵣ} (hσ : σ ∈ 𝗶𝗣𝗔⁻) : IsSelfRealizing q σ := by
-  cases hσ with
-  | equal σ hσ =>
-    cases hσ with
-    | refl => exact .all (.rel _ _)
-    | symm => exact .all (.all (.rel_imply (.rel _ _)))
-    | trans => exact .all (.all (.all (.rel_imply (.rel_imply (.rel _ _)))))
-    | funcExt f =>
-      exact .allClosure <|
-        .imply_of_isReflecting (IsReflecting.conj fun _ ↦ IsReflecting.rel _ _) (.rel _ _)
-    | relExt r =>
-      exact .allClosure <| .imply_of_isReflecting
-        (IsReflecting.conj fun _ ↦ IsReflecting.rel _ _) (.rel_imply (.rel _ _))
-  | addEqOfLt => exact .all (.all .exs_add_eq)
-  | zeroLe => exact .all (.le _ _)
-  | oneLeOfZeroLt => exact .all (.rel_imply (.le _ _))
-  | ltTri => exact .all (.all (.trichotomy _ _))
-  | zeroLtOne => exact .rel _ _
-  | addZero | mulZero | mulOne => exact .all (.rel _ _)
-  | addComm | mulComm => exact .all (.all (.rel _ _))
-  | addAssoc | mulAssoc | distr => exact .all (.all (.all (.rel _ _)))
-  | ltIrrefl => exact .all (.rel_imply .falsum)
-  | addLtAdd => exact .all (.all (.all (.rel_imply (.rel _ _))))
-  | mulLtMul | ltTrans =>
-    exact .all <| .all <| .all <| .imply_of_isReflecting
-      (IsReflecting.and (IsReflecting.rel _ _) (IsReflecting.rel _ _)) (.rel _ _)
-
-end IsSelfRealizing
-
-/-! ### Induction -/
-
-/-- Primitive recursion from the realizer `&0` of the premises of an induction axiom gives a
-realizer of `φ` at `#0`. -/
-private noncomputable def recursionFormula (q : Bool) (φ : Semipropositionᵢ ℒₒᵣ 1) :
-    Semipropositionᵢ ℒₒᵣ 1 :=
-  ∃¹ ∃¹ (Rew.embSubsts ![#1, &0, #2] ▹ pairDef.valⁱ ⋏
-    Rew.embSubsts ![#1, #0] ▹ (kleeneAppAt KleeneIndex.primrec).valⁱ ⋏
-      shift (realizer q φ) ⇜ ![#0, #2])
-
-private lemma forces_recursionFormula {fv : ℕ → K.Carrier} {φ : Semipropositionᵢ ℒₒᵣ 1}
-    (ha : a ∈ K.Domain x) (hc : c ∈ K.Domain x) :
-    x ⊩[![c]|a :>ₙ fv] recursionFormula q φ ↔ ∃ b u, K.IsPair x b a c ∧
-      K.Computes x KleeneIndex.primrec b u ∧ x ⊩[![u, c]|fv] realizer q φ := by
-  have h₁ {b u} (hb : b ∈ K.Domain x) (hu : u ∈ K.Domain x) :
-      x ⊩[u :> b :> ![c]|a :>ₙ fv] (Rew.embSubsts ![#1, &0, #2] ▹ pairDef.valⁱ) ↔
-        K.IsPair x b a c :=
-    forces_holds (by simp [Fin.forall_fin_succ]) (by simp [Fin.forall_fin_succ])
-      (by simpa [Fin.forall_fin_succ] using ⟨hb, ha, hc⟩)
-  have h₂ {b u} (hb : b ∈ K.Domain x) (hu : u ∈ K.Domain x) :
-      x ⊩[u :> b :> ![c]|a :>ₙ fv]
-        (Rew.embSubsts ![#1, #0] ▹ (kleeneAppAt KleeneIndex.primrec).valⁱ) ↔
-          K.Computes x KleeneIndex.primrec b u :=
-    forces_holds (by simp [Fin.forall_fin_succ]) (by simp [Fin.forall_fin_succ])
-      (by simpa [Fin.forall_fin_succ] using ⟨hb, hu⟩)
-  have h₃ {b u} : x ⊩[u :> b :> ![c]|a :>ₙ fv] (shift (realizer q φ) ⇜ ![#0, #2]) ↔
-      x ⊩[![u, c]|fv] realizer q φ :=
-    (Forces.subst (by simp [Fin.forall_fin_succ]) (by simp [Fin.forall_fin_succ])).trans
-      Forces.shift
-  simp only [recursionFormula, Forces.ex, Forces.and, h₃]
-  constructor
-  · rintro ⟨b, hb, u, hu, h, h', h''⟩
-    exact ⟨b, u, (h₁ hb hu).mp h, (h₂ hb hu).mp h', h''⟩
-  · rintro ⟨b, u, h, h', h''⟩
-    have hb := h.mem
-    have hu := h'.mem_right
-    exact ⟨b, hb, u, hu, (h₁ hb hu).mpr h, (h₂ hb hu).mpr h', h''⟩
-
-lemma isRealizedSequent_succIndᵢ (φ : Semipropositionᵢ ℒₒᵣ 1) :
-    IsRealizedSequent q 0 (some (succIndᵢ φ)) := by
-  intro v _
-  use KleeneIndex.curry <| KleeneIndex.curry <| KleeneIndex.comp (KleeneIndex.pair
-    (KleeneIndex.comp KleeneIndex.fst KleeneIndex.snd) KleeneIndex.snd) KleeneIndex.primrec
-  intro K hK x z fv hv _
-  have hfv i := (hv i).mem_right
-  have h := Forces.of_univCl (hK.models_set (.inr ⟨φ, trivial, rfl⟩)) x hfv
-  change Realizes q x _ z fv (succIndᵢ φ)
-  rw [succIndᵢ_eq] at h ⊢
-  apply Realizes.imp hK (hv 0).mem_left _ fun _ ↦ h
-  clear h
-  intro y hy p p₁ hp₁ hp
-  replace hfv i := K.domain_monotone hy (hfv i)
-  obtain ⟨a, s, hp', ha, hs⟩ := (forces_realizer_and hp₁.mem_right).mp hp
-  have hΨ {w : K.World} (hw : y ≼ w) {c} (hc : c ∈ K.Domain w) :=
-    forces_recursionFormula (q := q) (φ := φ) (fv := fv) (K.domain_monotone hw hp₁.mem_right) hc
-  have h : ∀ w, y ≼ w → ∀ c ∈ K.Domain w, w ⊩[![c]|p :>ₙ fv] recursionFormula q φ := by
-    have hfv' : ∀ i, (p :>ₙ fv : ℕ → K.Carrier) i ∈ K.Domain y
-      | 0 => hp₁.mem_right
-      | i + 1 => hfv i
-    apply HeytingArithmetic.forces_of_induction hK hfv'
-    · have h₀ := isZero_val hK hp₁.mem (bv := ![]) (fv := p :>ₙ fv)
-      have hm := (h₀.1 0 : _ ∈ K.Domain y)
-      apply (hΨ (K.rel_refl y) hm).mpr
-      obtain ⟨q', hq⟩ := exists_isPair hK hp₁.mem_right hm
-      use q', a, hq, computes_primrec_zero hK hp' hq h₀
-      rw [val_zero_eq (fv₂ := fv)]
-      exact (forces_realizer_subst hp'.mem_left (fun i ↦ i.elim0) hfv).mp ha
-    · intro w hw c hc h
-      replace hfv i := K.domain_monotone hw (hfv i)
-      obtain ⟨q', u, hq, hu, h⟩ := (hΨ hw hc).mp h
-      have h₀ := isSucc_val hK hc (fv := p :>ₙ fv)
-      have hm := (h₀.1 0 : _ ∈ K.Domain w)
-      apply (hΨ hw hm).mpr
-      obtain ⟨q'', hq'⟩ := exists_isPair hK (K.domain_monotone hw hp₁.mem_right) hm
-      obtain ⟨v, hv, h'⟩ := (forces_realizer_all hp'.mem_right).mp hs w hw c hc
-      obtain ⟨u', hu', h'⟩ := ((forces_realizer_imp hv.mem_right).mp h').1 w (K.rel_refl w) u
-        hu.mem_right h
-      use q'', u', hq', computes_primrec_succ hK (hp'.mono hw) hq hq' h₀ hu hv hu'
-      rw [val_succ_eq (fv₂ := fv)]
-      exact (forces_realizer_subst hu'.mem_right (by simpa using hc) hfv).mp h'
-  apply Realizes.all hK hp₁.mem
-  intro w hw c p₂ hp₂
-  obtain ⟨q', u, hq', hu, h⟩ := (hΨ hw hp₂.mem_right).mp (h w hw c hp₂.mem_right)
-  have h₁ := (hp₂.fst hK).comp hK ((hp₁.mono hw).snd hK)
-  exact ⟨u, (h₁.pair hK (hp₂.snd hK) hq').comp hK hu, forces_realizer_free.mpr h⟩
-
-/-! ### Theories -/
-
-@[simp]
-lemma forces_realizer_emb {fv : ℕ → K.Carrier} {bv : Fin 1 → K.Carrier} {σ : Sentenceᵢ ℒₒᵣ} :
-    x ⊩[bv|fv] realizer q (Rewriting.emb σ : Propositionᵢ ℒₒᵣ) ↔
-      x ⊩[bv|Empty.elim] realizer q σ := by
-  rw [Rewriting.emb, realizer_rew, Rew.q_emb]
-  exact Forces.emb
-
-lemma isRealizedSequent_of_mem_heytingArithmetic {σ : Sentenceᵢ ℒₒᵣ} (hσ : σ ∈ 𝗛𝗔) :
-    IsRealizedSequent q 0 (some σ) := by
-  rcases hσ with h | ⟨φ, -, rfl⟩
-  · intro v _
-    obtain ⟨e, he⟩ := IsSelfRealizing.of_mem_iPeanoMinus (q := q) h ![]
-    use e
-    intro K hK x z fv hv _
-    obtain ⟨u, hu, h⟩ := he (bv := ![]) hK (hv 0).mem_left (fun i ↦ i.elim0)
-      (hK.models_set (.inl h) x)
-    exact ⟨u, hu, forces_realizer_emb.mpr h⟩
-  · rw [Semiformulaᵢ.emb_univCl]
-    generalize (succIndᵢ φ).fvSup + 1 = m
-    induction m with
-    | zero => simpa using isRealizedSequent_succIndᵢ φ
-    | succ m ih =>
-      rw [allClosure_fixitr]
-      apply IsRealizedSequent.positiveForall
-      simpa [Rewriting.shifts] using ih
-
-lemma isRealizedSequent_of_provable {σ : Sentenceᵢ ℒₒᵣ} {n : ℕ}
-    (h : 𝗛𝗔 ⊢ (realizer q σ)/[↑n]) : IsRealizedSequent q 0 (some σ) := by
-  intro v _
-  use KleeneIndex.term ![] v ↑n
-  intro K hK x z fv hv _
-  use K.val x ![] fv ↑n, computes_term hK (hv 0).mem_left (fun i ↦ i.elim0) hv ↑n
-  rw [forces_realizer_emb, val_numeral]
-  exact (Forces.subst₁ (stable_of_mem (fun i ↦ i.elim0) (fun i ↦ i.elim) _)).mp
-    (K.sound_theory h hK x)
-
 end Kripke.Structure
-
-/-! ## Soundness -/
-
-namespace Arithmetic.HeytingArithmetic
-
-open Kripke.Structure
-
-/-- Soundness of realizability for `𝗛𝗔` together with realized sentences.
-
-- [TvD88] -/
-theorem exists_provable_realizer {q : Bool} {Γ : ArithmeticTheoryᵢ}
-    (hΓ : ∀ τ ∈ Γ, ∃ n : ℕ, 𝗛𝗔 ⊢ (realizer q τ)/[↑n]) {σ : Sentenceᵢ ℒₒᵣ} (h : 𝗛𝗔 ∪ Γ ⊢ σ) :
-    ∃ n : ℕ, 𝗛𝗔 ⊢ (realizer q σ)/[↑n] := by
-  have h₁ : ∀ τ ∈ 𝗛𝗔 ∪ Γ, IsRealizedSequent q 0 (some τ) := by
-    rintro τ (hτ | hτ)
-    · exact isRealizedSequent_of_mem_heytingArithmetic hτ
-    · obtain ⟨n, hn⟩ := hΓ τ hτ
-      exact isRealizedSequent_of_provable hn
-  obtain ⟨⟨Δ, hΔ, d⟩⟩ := h
-  let v : ℕ → ℕ := fun _ ↦ KleeneIndex.term ![] Empty.elim ‘0’
-  have h₂ : ∀ φ : Propositionᵢ ℒₒᵣ, ∃ e, φ ∈ Δ.map Rewriting.emb →
-      ∀ {K : Kripke.Structure.{0, 0} ℒₒᵣ}, K ⊧* 𝗛𝗔 →
-        ∀ {x : K.World} {z} {fv : ℕ → K.Carrier}, (∀ i, K.Computes x (v i) z (fv i)) →
-          Realizes q x e z fv φ := by
-    intro φ
-    by_cases hφ : φ ∈ Δ.map Rewriting.emb
-    · obtain ⟨τ, hτ, rfl⟩ := Multiset.mem_map.mp hφ
-      obtain ⟨e, he⟩ := h₁ τ (hΔ τ hτ) v fun _ ↦ 0
-      exact ⟨e, fun _ _ hK _ _ _ hv ↦ he hK hv (by simp)⟩
-    · exact ⟨0, fun h ↦ (hφ h).elim⟩
-  choose ρ hρ using h₂
-  obtain ⟨e, he⟩ := isRealizedSequent_of_derivation q d v ρ
-  apply exists_provable_subst_numeral_of_provable_exs
-  apply Theoryᵢ.complete.{0}
-  intro K hK x
-  obtain ⟨z, hz⟩ := K.domain_nonempty x
-  obtain ⟨u, hu, h⟩ := he hK (x := x) (z := z) (fv := fun _ ↦ K.val x ![] Empty.elim ‘0’)
-    (fun _ ↦ computes_term hK hz (fun i ↦ i.elim0) (fun i ↦ i.elim) _)
-    fun φ hφ ↦ hρ φ hφ hK (fun _ ↦ computes_term hK hz (fun i ↦ i.elim0) (fun i ↦ i.elim) _)
-  exact ⟨u, hu.mem_right, forces_realizer_emb.mp h⟩
-
-end Arithmetic.HeytingArithmetic
 
 end FFL.FirstOrder

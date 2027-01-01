@@ -375,20 +375,96 @@ lemma univCl_iff : 0 ⊢ᴵ[T] some (φ.univCl : Propositionᵢ L) ↔ 0 ⊢ᴵ[
     rw [Semiformulaᵢ.emb_univCl]
     exact Derivable.derivable_allClosure_fixitr h _
 
+/-! ### Rules under universal closures -/
+
+section
+
+variable {n : ℕ} {φ ψ χ : Semisentenceᵢ L n}
+
+lemma provable_allClosure_iff :
+    T ⊢ ∀¹* φ ↔
+      0 ⊢ᴵ[T] some ((Rewriting.emb φ : Semipropositionᵢ L n) ⇜ fun i : Fin n ↦ &(i : ℕ)) := by
+  rw [← derivable_zero_iff, Rewriting.emb_allClosure]
+  exact ⟨fun h ↦ h.subst_of_allClosure _, .allClosure_of_subst_fvar⟩
+
 /-- A theory which proves the universal closure of `φ` proves the closure of `φ` under every
 assignment of variables and terms to its free variables. -/
-lemma provable_allClosure_of_univCl (h : T ⊢ φ.univCl) {k : ℕ} (ω : Rew L ℕ 0 Empty k) :
-    T ⊢ ∀¹* (ω ▹ φ) := by
+lemma provable_allClosure_of_univCl {φ : Propositionᵢ L} (h : T ⊢ φ.univCl)
+    (ω : Rew L ℕ 0 Empty n) : T ⊢ ∀¹* (ω ▹ φ) := by
   rw [← derivable_zero_iff, univCl_iff] at h
-  rw [← derivable_zero_iff, Rewriting.emb_allClosure]
-  apply Derivable.allClosure_of_subst_fvar
-  let ω' : Rew L ℕ 0 ℕ 0 := (Rew.subst fun i : Fin k ↦ &(i : ℕ)).comp (Rew.emb.comp ω)
+  rw [provable_allClosure_iff]
+  let ω' : Rew L ℕ 0 ℕ 0 := (Rew.subst fun i : Fin n ↦ &(i : ℕ)).comp (Rew.emb.comp ω)
   have e : Rew.rewrite (fun x ↦ ω' &x) = ω' := by
     ext x
     · exact x.elim0
     · simp
   have h' : 0 ⊢ᴵ[T] some (Rew.rewrite (fun x ↦ ω' &x) ▹ φ) := h.rewrite _
   simpa only [e, ω', Rewriting.subst, Rewriting.emb, TransitiveRewriting.comp_app] using h'
+
+lemma provable_allClosure_and_iff : T ⊢ ∀¹* (φ ⋏ ψ) ↔ T ⊢ ∀¹* φ ∧ T ⊢ ∀¹* ψ := by
+  simp only [provable_allClosure_iff, Rewriting.subst, LogicalConnective.HomClass.map_and]
+  exact ⟨fun h ↦ ⟨h.and_left, h.and_right⟩, fun ⟨h₁, h₂⟩ ↦ h₁.and_intro h₂⟩
+
+lemma provable_allClosure_imp_imp_iff : T ⊢ ∀¹* (φ ⋏ ψ 🡒 χ) ↔ T ⊢ ∀¹* (φ 🡒 ψ 🡒 χ) := by
+  simp only [provable_allClosure_iff, Rewriting.subst, LogicalConnective.HomClass.map_imply,
+    LogicalConnective.HomClass.map_and]
+  constructor
+  · intro h
+    apply Derivable.imply_intro
+    apply Derivable.imply_intro
+    exact (h.of_empty _).mp <| .and_intro (.of_mem (by simp)) (.of_mem (by simp))
+  · intro h
+    apply Derivable.imply_intro
+    apply ((h.of_empty _).mp _).mp _
+    · exact (Derivable.assumption _ _).and_left
+    · exact (Derivable.assumption _ _).and_right
+
+lemma provable_allClosure_imp_all_iff {ψ : Semisentenceᵢ L (n + 1)} :
+    T ⊢ ∀¹* ((φ ⇜ fun i ↦ #i.succ) 🡒 ψ) ↔ T ⊢ ∀¹* (φ 🡒 ∀¹ ψ) := by
+  constructor
+  · intro h
+    rw [← derivable_zero_iff, Rewriting.emb_allClosure] at h
+    replace h := h.subst_of_allClosure (&0 :> fun i ↦ &(i + 1))
+    rw [provable_allClosure_iff]
+    simp only [Rewriting.subst, LogicalConnective.HomClass.map_imply, Rewriting.app_all] at h ⊢
+    apply Derivable.imply_intro
+    apply Derivable.all_intro
+    convert (h.of_empty _).mp (.of_mem ?_) using 2
+    · simp only [← TransitiveRewriting.comp_app]
+      congr 2
+      ext x
+      · cases x using Fin.cases <;> simp [Rew.comp_app]
+      · exact x.elim
+    · apply Multiset.mem_map.mpr
+      use (Rew.subst fun i : Fin n ↦ &(i : ℕ)) ▹ (Rewriting.emb φ : Semipropositionᵢ L n)
+      constructor
+      · simp
+      simp only [Rewriting.shift, ← TransitiveRewriting.comp_app]
+      congr 2
+      ext x
+      · simp [Rew.comp_app]
+      · exact x.elim
+  · intro h
+    rw [← derivable_zero_iff, Rewriting.emb_allClosure] at h
+    replace h := h.subst_of_allClosure fun i ↦ &(i + 1)
+    rw [provable_allClosure_iff]
+    simp only [Rewriting.subst, LogicalConnective.HomClass.map_imply, Rewriting.app_all] at h ⊢
+    apply Derivable.imply_intro
+    have h₁ := ((h.of_empty _).mp (.assumption 0 _)).all_elim &0
+    convert h₁ using 2
+    · congr 1
+      simp only [← TransitiveRewriting.comp_app]
+      congr 2
+      ext x
+      · simp [Rew.comp_app]
+      · exact x.elim
+    · simp only [Rewriting.subst, ← TransitiveRewriting.comp_app]
+      congr 2
+      ext x
+      · cases x using Fin.cases <;> simp [Rew.comp_app]
+      · exact x.elim
+
+end
 
 end Theoryᵢ
 

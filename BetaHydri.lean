@@ -128,6 +128,7 @@ public import BetaHydri.Propositional.Kripke.Unprovable
 public import BetaHydri.Propositional.LJ.Basic
 public import BetaHydri.Propositional.LJ.Interpolation
 public import BetaHydri.Propositional.Lindenbaum
+public import BetaHydri.Propositional.NNILApprox
 public import BetaHydri.Propositional.NegativeTranslation
 public import BetaHydri.Propositional.SigmaRelation
 public import BetaHydri.ProvabilityLogic.Arithmetic.UniformSolovaySentences

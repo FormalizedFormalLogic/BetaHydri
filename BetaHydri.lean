@@ -42,7 +42,6 @@ public import BetaHydri.FirstOrder.Incompleteness.Intuitionistic.Second
 public import BetaHydri.FirstOrder.Incompleteness.ProvabilityAbstraction.ExactHeight
 public import BetaHydri.FirstOrder.Incompleteness.ProvabilityAbstraction.Intuitionistic.Basic
 public import BetaHydri.FirstOrder.Incompleteness.ProvabilityAbstraction.Intuitionistic.Preservativity
-public import BetaHydri.FirstOrder.Incompleteness.Selector
 public import BetaHydri.FirstOrder.Kripke.Basic
 public import BetaHydri.FirstOrder.Kripke.Completeness
 public import BetaHydri.FirstOrder.Kripke.Completeness.CanonicalModel

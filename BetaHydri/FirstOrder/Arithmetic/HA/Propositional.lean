@@ -1,9 +1,9 @@
 module
 
+public import AlphaCentauri.FirstOrder.Incompleteness.IndependentFormula
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.Leaves
 public import BetaHydri.FirstOrder.Incompleteness.ProvabilityAbstraction.ExactHeight
-public import BetaHydri.FirstOrder.Incompleteness.Selector
 public import BetaHydri.FirstOrder.Kripke.Soundness
 public import BetaHydri.Propositional.Kripke.Completeness
 public import BetaHydri.Propositional.Kripke.Interpret
@@ -55,16 +55,11 @@ lemma forces_upperSetSentence_iff
     z ⊩ (upperSetSentence A R S) ↔ z ∈ S := by
   have hneg : ∀ y, z ⊩ ∼A y ↔ ¬WithLeaves.Rel R z (WithLeaves.leaf y) := by
     intro y
-    rw [Forces.not]
-    constructor
-    · intro h
-      by_contra hy
-      exact h _ hy ((hA y y).mpr rfl)
-    · intro hy z' hz hA'
-      obtain ⟨x, hx⟩ := exists_rel_leaf (R := R) z'
-      obtain rfl := (hA y x).mp <|
-        Forces.monotone (K := ofLeaves R M) (fun i ↦ i.elim0) (fun i ↦ i.elim) hA' hx
-      exact hy (IsTrans.trans _ _ _ hz hx)
+    have h₁ : ∀ x, (M x)↓[ℒₒᵣ] ⊧ (A y)ᶜ ↔ y = x := by
+      intro x
+      simpa [models_iff, Matrix.empty_eq, Empty.eq_elim] using hA y x
+    rw [forces_not_iff_forall_leaf]
+    simp [h₁, imp_not_comm]
   simp only [upperSetSentence, Forces.disj', Forces.conj', Set.Finite.mem_toFinset,
     Set.mem_ofPred_eq, hneg, not_imp_not]
   exact exists_mem_forall_rel_leaf_iff hS hS'
@@ -305,10 +300,22 @@ private lemma exists_unprovable_interpret_disj
   choose m hm hmax using exists_rel_isMaximal (M := N)
   let V := N.addLeaves m hm
   obtain ⟨c, hc⟩ := exists_injective_nat N.World
-  choose M _ hPA hM using fun x ↦ Bootstrapping.exists_model_selector_iff.{0} 𝗣𝗔 (c x)
+  obtain ⟨ξ, hξ, h⟩ := exists_independent_formula (T := 𝗣𝗔) 𝚺
+  have h₁ (x) : ∃ (M : Type) (_ : ORingStructure M), M↓[ℒₒᵣ] ⊧* 𝗣𝗔 ∧
+      ∀ k : ℕ, M↓[ℒₒᵣ] ⊧ ξ/[k] ↔ k = c x := by
+    by_contra! h₂
+    let U : ArithmeticTheory := 𝗣𝗔 ∪ .range fun k : ℕ ↦ bif k = c x then ξ/[k] else ∼ξ/[k]
+    have h₃ : 𝗣𝗔 ⊆ U := Set.subset_union_left
+    have : 𝗘𝗤 ℒₒᵣ ⪯ U := .trans (𝓣 := 𝗣𝗔) inferInstance <| Axiomatized.le_of_subset h₃
+    apply (consistent_iff_unprovable_bot (𝓢 := U)).mp (h (· = c x)) <| complete.{0} _ _ _
+    intro M _ hM
+    obtain ⟨k, hk⟩ := h₂ M inferInstance <| hM.of_subset h₃
+    have := hM.models_set <| .inr ⟨k, rfl⟩
+    by_cases e : k = c x <;> simp_all
+  choose M _ hPA hM using h₁
   have : ∀ x, (M x)↓[ℒₒᵣ] ⊧* 𝗣𝗔 := hPA
-  choose σ hQ hσ using H N.World N.Rel M (fun x ↦ (𝗣𝗔 : ArithmeticTheory).selector/[↑(c x)])
-    (fun _ ↦ by simp) (fun x y ↦ by simp [hM, hc.eq_iff])
+  choose σ hQ hσ using H N.World N.Rel M (fun x ↦ ξ/[↑(c x)])
+    (fun _ ↦ by simp [hξ.hierarchy]) (fun x y ↦ by simp [hM, hc.eq_iff])
   let s (a : α) : List ArithmeticSentence :=
     σ Set.univ :: {z | V z a}.toFinite.toFinset.toList.map
       fun z ↦ σ {y | ¬WithLeaves.Rel N.Rel z (WithLeaves.leaf y)}

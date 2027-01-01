@@ -112,6 +112,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.Sequent
 public import BetaHydri.IntuitionisticProvabilityLogic.ToClassical
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Arithmetic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Basic
+public import BetaHydri.IntuitionisticProvabilityLogic.iGL.CaseDistinction
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Fixedpoint
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.GL
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Gentzen.Basic
@@ -127,6 +128,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Completeness
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Kripke
 public import BetaHydri.Propositional.Admissible
+public import BetaHydri.Propositional.Entailment.Int
 public import BetaHydri.Propositional.Entailment.Minimal
 public import BetaHydri.Propositional.Entailment.Preservativity
 public import BetaHydri.Propositional.Finiteness

@@ -1,0 +1,33 @@
+module
+
+public import BetaHydri.FirstOrder.Arithmetic.HA.Sigma1Preservativity.Weakening
+public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Arithmetic
+public import BetaHydri.IntuitionisticProvabilityLogic.iGLCa.Basic
+
+/-!
+# Arithmetical soundness of `𝐢𝐆𝐋𝐂𝐚`
+
+Every theorem of `𝐢𝐆𝐋𝐂𝐚` is provable in `𝗛𝗔` under every realization that sends the atoms to
+`𝚺ᴬ₁` sentences.
+-/
+
+@[expose] public section
+
+namespace FFL.IntuitionisticProvabilityLogic.Logic.iGLCa
+
+open Entailment FirstOrder FirstOrder.Arithmetic.HeytingArithmetic
+
+variable {α : Type*} {T : ArithmeticTheoryᵢ} [T.Presentation 𝚺 1] [𝗛𝗔 ⪯ T]
+  {f : Realization α ℒₒᵣ} {A : Formula α}
+
+/-- - [Moj22] -/
+theorem arithmetical_soundness (hf : ∀ a, IsSigma1 (f.val a)) (h : 𝐢𝐆𝐋𝐂𝐚 ⊢ A) :
+    𝗛𝗔 ⊢ A.interpret f T.standardProvability := by
+  apply normalOf.arithmetical_soundness _ h
+  rintro _ (hB | ⟨a, rfl⟩)
+  · exact iGL.arithmetical_soundness <| normalOf.axm hB
+  · exact (hf a).provable_imp_standardProvability
+
+end FFL.IntuitionisticProvabilityLogic.Logic.iGLCa
+
+end

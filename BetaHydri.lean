@@ -145,6 +145,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.Logic
 public import BetaHydri.IntuitionisticProvabilityLogic.NNIL
 public import BetaHydri.IntuitionisticProvabilityLogic.OfPropositional
 public import BetaHydri.IntuitionisticProvabilityLogic.Parameters
+public import BetaHydri.IntuitionisticProvabilityLogic.Preservativity.Arithmetic
 public import BetaHydri.IntuitionisticProvabilityLogic.Preservativity.Axiomatization
 public import BetaHydri.IntuitionisticProvabilityLogic.Preservativity.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.Preservativity.Calculus
@@ -163,8 +164,10 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Gentzen.Kripke
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Good
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Interpolation
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Unprovable
+public import BetaHydri.IntuitionisticProvabilityLogic.iGLCa.Arithmetic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLCa.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLCa.Good
+public import BetaHydri.IntuitionisticProvabilityLogic.iGLCp.Arithmetic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLCp.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLCp.Good
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Basic

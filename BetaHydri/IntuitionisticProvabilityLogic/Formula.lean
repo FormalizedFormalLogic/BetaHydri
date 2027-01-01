@@ -181,6 +181,8 @@ def atoms : Formula α → Finset α
 @[simp, grind =] lemma atoms_and : (A ⋏ B).atoms = A.atoms ∪ B.atoms := rfl
 @[simp, grind =] lemma atoms_or : (A ⋎ B).atoms = A.atoms ∪ B.atoms := rfl
 @[simp, grind =] lemma atoms_imp : (A 🡒 B).atoms = A.atoms ∪ B.atoms := rfl
+@[simp, grind =]
+lemma atoms_iff : (A 🡘 B).atoms = A.atoms ∪ B.atoms := by grind [LogicalConnective.iff]
 @[simp, grind =] lemma atoms_box : (□A).atoms = A.atoms := rfl
 
 /-! ### Substitution -/
@@ -218,6 +220,10 @@ variable {s : Substitution α β}
 lemma subst_subst {γ : Type*} {t : Substitution β γ} : A⟦s⟧⟦t⟧ = A⟦fun a ↦ (s a)⟦t⟧⟧ := by
   induction A <;> simp_all
 
+lemma subst_congr [DecidableEq α] {t : Substitution α β} (h : ∀ a ∈ A.atoms, s a = t a) :
+    A⟦s⟧ = A⟦t⟧ := by
+  induction A <;> simp_all
+
 @[simp, grind =]
 lemma atoms_subst [DecidableEq α] [DecidableEq β] :
     (A⟦s⟧).atoms = A.atoms.biUnion fun a ↦ (s a).atoms := by
@@ -235,15 +241,6 @@ lemma atoms_subst_sumElim_bot [DecidableEq ι] :
   constructor
   · rintro ⟨b | i, hb, hab⟩ <;> simp_all
   · exact fun h ↦ ⟨.inl a, h, by simp⟩
-
-lemma atoms_subst_sumElim_subset {t : Substitution ι α} {s : Finset α}
-    (h₁ : (A⟦Sum.elim atom fun _ ↦ ⊥⟧).atoms ⊆ s) (h₂ : ∀ i, (t i).atoms ⊆ s) :
-    (A⟦Sum.elim atom t⟧).atoms ⊆ s := by
-  induction A with
-  | atom b => cases b <;> simp_all
-  | falsum => simp
-  | and A B ihA ihB | or A B ihA ihB | imp A B ihA ihB => simp_all [Finset.union_subset_iff]
-  | box A ih => exact ih h₁
 
 end
 
@@ -271,20 +268,11 @@ lemma modalizedIn_or : (A ⋎ B).ModalizedIn p ↔ A.ModalizedIn p ∧ B.Modaliz
 lemma modalizedIn_imp : (A 🡒 B).ModalizedIn p ↔ A.ModalizedIn p ∧ B.ModalizedIn p := Iff.rfl
 @[simp, grind .] lemma modalizedIn_box : (□A).ModalizedIn p := trivial
 
-lemma ModalizedIn.subst {q : β} (h : ∀ a, (s a).ModalizedIn q ∨ A.ModalizedIn a) :
-    (A⟦s⟧).ModalizedIn q := by
-  induction A with
-  | atom a => exact (h a).resolve_right (· rfl)
-  | falsum => exact modalizedIn_bot
-  | and A B ihA ihB | or A B ihA ihB | imp A B ihA ihB =>
-    exact ⟨ihA fun a ↦ (h a).imp_right And.left, ihB fun a ↦ (h a).imp_right And.right⟩
-  | box A => exact modalizedIn_box
-
 end Formula
 
 namespace FormulaFinset
 
-variable {α : Type*} {Γ : FormulaFinset α} {A : Formula α}
+variable {α : Type*} {Γ Δ : FormulaFinset α} {A : Formula α}
 
 /-- `□A` for `A` in `Γ`. -/
 abbrev box [DecidableEq α] (Γ : FormulaFinset α) : FormulaFinset α := Γ.image (□·)
@@ -300,6 +288,28 @@ variable [DecidableEq α]
 
 @[simp, grind =]
 lemma box_insert : (insert A Γ).box = insert (□A) Γ.box := Finset.image_insert _ _ _
+
+/-- The atoms occurring in the formulas in `Γ`. -/
+def atoms (Γ : FormulaFinset α) : Finset α := Γ.biUnion Formula.atoms
+
+@[simp, grind =] lemma atoms_empty : (∅ : FormulaFinset α).atoms = ∅ := rfl
+
+@[simp, grind =]
+lemma atoms_insert : (insert A Γ).atoms = A.atoms ∪ Γ.atoms := Finset.biUnion_insert
+
+@[simp, grind =]
+lemma atoms_singleton : ({A} : FormulaFinset α).atoms = A.atoms := Finset.singleton_biUnion
+
+@[simp, grind =]
+lemma atoms_union : (Γ ∪ Δ).atoms = Γ.atoms ∪ Δ.atoms := Finset.union_biUnion
+
+@[simp, grind =] lemma atoms_box : Γ.box.atoms = Γ.atoms := Finset.image_biUnion
+
+lemma atoms_subset_of_mem (h : A ∈ Γ) : A.atoms ⊆ Γ.atoms := Finset.subset_biUnion_of_mem _ h
+
+lemma atoms_prebox : Γ.prebox.atoms ⊆ Γ.atoms := by
+  intro a
+  simpa [atoms] using fun A hA ha ↦ ⟨□A, hA, ha⟩
 
 @[grind .]
 lemma box_prebox_subset : Γ.prebox.box ⊆ Γ := by

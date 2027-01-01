@@ -212,28 +212,20 @@ lemma forces_subst {x : M.World} {A : Formula β} : x ⊩[M.subst s] A ↔ x ⊩
   | imp A B ihA ihB => exact forall_congr' fun y ↦ imp_congr_right fun _ ↦ imp_congr ihA ihB
   | box A ih => exact forall_congr' fun y ↦ imp_congr_right fun _ ↦ ih
 
-lemma forces_subst_congr [IsTrans _ M.MRel] {t : Substitution β α} {x : M.World}
-    (h₁ : ∀ b, x ⊩ s b 🡘 t b) (h₂ : ∀ b, x ⊩ □(s b 🡘 t b)) (A : Formula β) :
+lemma forces_subst_congr [IsTrans _ M.MRel] {t : Substitution β α} {A : Formula β} {x : M.World}
+    (h₁ : ∀ b, A.ModalizedIn b ∨ x ⊩ s b 🡘 t b) (h₂ : ∀ b, x ⊩ □(s b 🡘 t b)) :
     x ⊩ A⟦s⟧ ↔ x ⊩ A⟦t⟧ := by
   induction A generalizing x with
-  | atom b => exact forces_iff.mp (h₁ b) x (M.iRel_refl x)
+  | atom b => exact forces_iff.mp ((h₁ b).resolve_left (· rfl)) x (M.iRel_refl x)
   | falsum => rfl
-  | and A B ihA ihB => exact and_congr (ihA h₁ h₂) (ihB h₁ h₂)
-  | or A B ihA ihB => exact or_congr (ihA h₁ h₂) (ihB h₁ h₂)
+  | and A B ihA ihB => exact and_congr (ihA (by grind) h₂) (ihB (by grind) h₂)
+  | or A B ihA ihB => exact or_congr (ihA (by grind) h₂) (ihB (by grind) h₂)
   | imp A B ihA ihB =>
-    apply forall_congr'
-    intro y
-    apply imp_congr_right
-    intro Rxy
-    have h₃ : ∀ b, y ⊩ s b 🡘 t b := fun b ↦ (h₁ b).mono Rxy
-    have h₄ : ∀ b, y ⊩ □(s b 🡘 t b) := fun b ↦ (h₂ b).mono Rxy
-    exact imp_congr (ihA h₃ h₄) (ihB h₃ h₄)
+    exact forall_congr' fun y ↦ imp_congr_right fun Rxy ↦ imp_congr
+      (ihA (by grind) fun b ↦ (h₂ b).mono Rxy) (ihB (by grind) fun b ↦ (h₂ b).mono Rxy)
   | box A ih =>
-    apply forall_congr'
-    intro y
-    apply imp_congr_right
-    intro Rxy
-    exact ih (fun b ↦ h₂ b y Rxy) fun b z Ryz ↦ h₂ b z (IsTrans.trans _ _ _ Rxy Ryz)
+    exact forall_congr' fun y ↦ imp_congr_right fun Rxy ↦
+      ih (fun b ↦ .inr <| h₂ b y Rxy) fun b z Ryz ↦ h₂ b z (IsTrans.trans _ _ _ Rxy Ryz)
 
 instance [M.IsGL] : (M.subst s).IsGL where
   toIsTrans := inferInstanceAs (IsTrans _ M.MRel)

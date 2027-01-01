@@ -222,3 +222,15 @@ vDMKV86:
     title: Notre Dame Journal of Formal Logic
     volume: 27
     issue: 4
+
+vdGI21:
+  type: article
+  title: Sequent calculi for intuitionistic Gödel–Löb logic
+  author: ["van der Giessen, Iris", "Iemhoff, Rosalie"]
+  date: 2021
+  page-range: 221-246
+  parent:
+    type: periodical
+    title: Notre Dame Journal of Formal Logic
+    volume: 62
+    issue: 2

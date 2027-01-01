@@ -126,20 +126,6 @@ lemma box_mono (h : normalOf 𝔸 ⊢ A 🡒 B) : normalOf 𝔸 ⊢ □A 🡒 �
 
 lemma box_and : normalOf 𝔸 ⊢ □A ⋏ □B 🡒 □(A ⋏ B) := CK_iff_CC.mpr <| C_trans (box_mono and₃) axiomK
 
-@[grind ←]
-lemma box_congr (h : normalOf 𝔸 ⊢ A 🡘 B) : normalOf 𝔸 ⊢ □A 🡘 □B :=
-  E_intro (box_mono (K_left h)) (box_mono (K_right h))
-
-lemma subst_congr {β : Type*} {s t : Substitution β α} (h : ∀ b, normalOf 𝔸 ⊢ s b 🡘 t b)
-    (A : Formula β) : normalOf 𝔸 ⊢ A⟦s⟧ 🡘 A⟦t⟧ := by
-  induction A with
-  | atom b => exact h b
-  | falsum => exact E_intro C_id C_id
-  | and A B ihA ihB => exact EKK_of_E_of_E ihA ihB
-  | or A B ihA ihB => exact EAA_of_E_of_E ihA ihB
-  | imp A B ihA ihB => exact ECC_of_E_of_E ihA ihB
-  | box A ih => exact box_congr ih
-
 variable [DecidableEq α]
 
 lemma box_conj {Γ : FormulaFinset α} : normalOf 𝔸 ⊢ Γ.box.conj 🡒 □Γ.conj := by

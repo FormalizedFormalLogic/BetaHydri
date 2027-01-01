@@ -36,6 +36,7 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Reflect
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Step
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Substitution
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PredicateSubstitution
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Numerals
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Sigma1Preservativity
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.SlashTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.StandardProvability

@@ -53,25 +53,13 @@ lemma forces_not_iff (hx : K.IsWeaklyClassical x) {φ : Semisentenceᵢ L n} :
 theorem forces_doubleNegation_iff_eval (hx : K.IsWeaklyClassical x) (φ : Semisentence L n)
     (bv : Fin n → K.Domain x) :
     x ⊩[fun i ↦ bv i|Empty.elim] φᴺ ↔ φ.Eval (s := K.domainStructure x) bv Empty.elim := by
-  have hrel : ∀ {m k} (R : L.Rel k) (v : Fin k → ClosedSemiterm L m) (b : Fin m → K.Domain x),
-      x ⊩[fun i ↦ b i|Empty.elim] (.rel R v) ↔
-        (Semiformula.rel R v).Eval (s := K.domainStructure x) b Empty.elim := by
-    intro m k R v b
-    rw [Forces.rel, Semiformula.eval_rel, domainStructure_rel]
-    apply iff_of_eq
-    congr 1
-    funext i
-    rw [Function.comp_apply, coe_val_domainStructure]
-    congr 1
-    exact Subsingleton.elim _ _
+  have e : (fun i ↦ ((Empty.elim i : K.Domain x) : K.Carrier)) = Empty.elim :=
+    Subsingleton.elim _ _
   induction φ using Semiformula.rec' with
   | hverum => exact iff_of_true (fun _ _ ↦ by rintro ⟨⟩) trivial
   | hfalsum => simp
-  | hrel R v =>
-    rw [Semiformula.doubleNegation_rel, hx.forces_not_iff, hx.forces_not_iff, not_not, hrel]
-  | hnrel R v =>
-    rw [Semiformula.doubleNegation_nrel, hx.forces_not_iff, hrel, Semiformula.eval_rel,
-      Semiformula.eval_nrel]
+  | hrel R v => simp [hx.forces_not_iff, e, -Forces.not]
+  | hnrel R v => simp [hx.forces_not_iff, e, -Forces.not]
   | hand φ ψ ihφ ihψ => simp [ihφ, ihψ]
   | hor φ ψ ihφ ihψ =>
     simp only [Semiformula.doubleNegation_or, hx.forces_not_iff, Forces.and, ihφ, ihψ,

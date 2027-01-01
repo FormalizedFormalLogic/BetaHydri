@@ -85,8 +85,10 @@ public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.Interpret
 public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.OfPropositional
 public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.Sigma1
 public import BetaHydri.IntuitionisticProvabilityLogic.Formula
+public import BetaHydri.IntuitionisticProvabilityLogic.GödelTranslation
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.Logic
+public import BetaHydri.IntuitionisticProvabilityLogic.NNIL
 public import BetaHydri.IntuitionisticProvabilityLogic.OfPropositional
 public import BetaHydri.IntuitionisticProvabilityLogic.Parameters
 public import BetaHydri.IntuitionisticProvabilityLogic.ProvabilityModel

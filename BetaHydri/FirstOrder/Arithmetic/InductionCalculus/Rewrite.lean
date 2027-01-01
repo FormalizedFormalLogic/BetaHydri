@@ -35,6 +35,8 @@ class RewriteClosedᵢ {n : ℕ} (C : Semiformulaᵢ ℒₒᵣ ℕ n → Prop) :
 
 instance {n : ℕ} : RewriteClosedᵢ (n := n) fun _ ↦ True := ⟨fun _ _ _ ↦ trivial⟩
 
+instance {n : ℕ} : RewriteClosedᵢ (n := n) fun _ ↦ False := ⟨fun _ _ h ↦ h⟩
+
 namespace InductionCalculus
 
 variable {𝓢 : InductionCalculus} {Γ : LJ.Sequent ℒₒᵣ} {Ξ : LJ.Head ℒₒᵣ} {φ : Propositionᵢ ℒₒᵣ}

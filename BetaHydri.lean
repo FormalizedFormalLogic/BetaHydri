@@ -21,6 +21,7 @@ public import BetaHydri.FirstOrder.Arithmetic.HA.Decidable
 public import BetaHydri.FirstOrder.Arithmetic.HA.FixedPoint
 public import BetaHydri.FirstOrder.Arithmetic.HA.Friedman
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke
+public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.Gluing
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.Leaves
 public import BetaHydri.FirstOrder.Arithmetic.HA.Lindenbaum
 public import BetaHydri.FirstOrder.Arithmetic.HA.Propositional
@@ -50,6 +51,8 @@ public import BetaHydri.FirstOrder.Kripke.Completeness
 public import BetaHydri.FirstOrder.Kripke.Completeness.CanonicalModel
 public import BetaHydri.FirstOrder.Kripke.Completeness.Saturation
 public import BetaHydri.FirstOrder.Kripke.Pruning
+public import BetaHydri.FirstOrder.Kripke.Represents
+public import BetaHydri.FirstOrder.Kripke.Restriction
 public import BetaHydri.FirstOrder.Kripke.Soundness
 public import BetaHydri.FirstOrder.Kripke.Truth
 public import BetaHydri.FirstOrder.LJ.Derivable

@@ -99,7 +99,6 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Kripke
 public import BetaHydri.Propositional.Admissible
 public import BetaHydri.Propositional.Formula.Atoms
-public import BetaHydri.Propositional.Formula.Basic
 public import BetaHydri.Propositional.Formula.NNIL
 public import BetaHydri.Propositional.Interpret
 public import BetaHydri.Propositional.Kripke.Basic

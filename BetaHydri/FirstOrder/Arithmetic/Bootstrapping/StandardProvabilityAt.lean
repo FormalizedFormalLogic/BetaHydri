@@ -22,7 +22,7 @@ open scoped FFL.FirstOrder.Arithmetic FFL.FirstOrder.Bounding
 
 open FFL.Entailment HeytingArithmetic Bootstrapping.Arithmetic Theoryᵢ
 
-variable {V : Type*} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] {k m n : ℕ}
+variable {V : Type*} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] {m n : ℕ}
 variable {τ : ArithmeticSemisentence 1}
 
 /-- The formula saying that `φ` is provable at the numerals of the values of its variables. -/
@@ -48,23 +48,6 @@ numerals of the values of the variables.
 noncomputable def _root_.FFL.FirstOrder.Theoryᵢ.standardProvabilityAt (T : ArithmeticTheoryᵢ)
     [T.Presentation 𝚺 1] (φ : Semisentenceᵢ ℒₒᵣ n) : Semisentenceᵢ ℒₒᵣ n :=
   (fefermanProvableAtᵢ (Presentation.formula T).val φ)ⁱ
-
-private lemma provable_of_models {ψ : ArithmeticSemisentence k}
-    (hψ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 1 ψ)
-    (h : ∀ (M : Type) [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] (v : Fin k → M), M ⊧/v ψ) :
-    𝗛𝗔 ⊢ ∀¹* ψⁱ :=
-  provable_of_peano_pi2 hψ <| complete 𝗣𝗔 _ fun (M : Type) _ _ ↦ by
-    have : M↓[ℒₒᵣ] ⊧* 𝗜𝚺₁ := ModelsTheory.of_provably_subtheory M 𝗜𝚺₁ 𝗣𝗔 inferInstance
-    simpa using h M
-
-private lemma provable_imp_of_models {φ ψ : ArithmeticSemisentence k}
-    (hψ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 1 ψ)
-    (h : ∀ (M : Type) [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] (v : Fin k → M),
-      M ⊧/v φ → M ⊧/v ψ) :
-    𝗛𝗔 ⊢ ∀¹* (φⁱ 🡒 ψⁱ) :=
-  provable_imp_of_peano hψ <| complete 𝗣𝗔 _ fun (M : Type) _ _ ↦ by
-    have : M↓[ℒₒᵣ] ⊧* 𝗜𝚺₁ := ModelsTheory.of_provably_subtheory M 𝗜𝚺₁ 𝗣𝗔 inferInstance
-    simpa using h M
 
 variable {T : ArithmeticTheoryᵢ} [T.Presentation 𝚺 1] {σ : Sentenceᵢ ℒₒᵣ}
   {φ ψ : Semisentenceᵢ ℒₒᵣ n}

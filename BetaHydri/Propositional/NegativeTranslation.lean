@@ -1,9 +1,3 @@
-/-
-Released under Apache 2.0 license by its authors.
-
-Adapted from `ModalLogicArchive/Propositional/Hilbert/Minimal/Glivenko.lean` in
-https://github.com/FormalizedFormalLogic/ModalLogic at commit 9c485ca, with changes.
--/
 module
 
 public import Foundation.Propositional.Heyting.Semantics

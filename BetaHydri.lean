@@ -12,7 +12,6 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Friedman
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.NegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Numerals
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Sigma1Preservativity
-public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Sigma1Preservativity
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.SlashTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.StandardProvability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.StandardProvabilityAt

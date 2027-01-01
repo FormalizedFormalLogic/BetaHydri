@@ -101,6 +101,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.GödelTranslation
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Good
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.ModelClass
+public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.NNIL
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Unravelling
 public import BetaHydri.IntuitionisticProvabilityLogic.Logic
 public import BetaHydri.IntuitionisticProvabilityLogic.NNIL
@@ -108,6 +109,8 @@ public import BetaHydri.IntuitionisticProvabilityLogic.OfPropositional
 public import BetaHydri.IntuitionisticProvabilityLogic.Parameters
 public import BetaHydri.IntuitionisticProvabilityLogic.Preservativity.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.Preservativity.Calculus
+public import BetaHydri.IntuitionisticProvabilityLogic.Preservativity.PrimeFactorization
+public import BetaHydri.IntuitionisticProvabilityLogic.Preservativity.Soundness
 public import BetaHydri.IntuitionisticProvabilityLogic.ProvabilityModel
 public import BetaHydri.IntuitionisticProvabilityLogic.Sequent
 public import BetaHydri.IntuitionisticProvabilityLogic.ToClassical
@@ -131,6 +134,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Kripke
 public import BetaHydri.Propositional.Admissible
 public import BetaHydri.Propositional.Entailment.Minimal
 public import BetaHydri.Propositional.Entailment.Preservativity
+public import BetaHydri.Propositional.Entailment.PrimeFactorization
 public import BetaHydri.Propositional.Finiteness
 public import BetaHydri.Propositional.Formula.Atoms
 public import BetaHydri.Propositional.Formula.NNIL

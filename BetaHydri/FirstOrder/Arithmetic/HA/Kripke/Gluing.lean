@@ -52,7 +52,9 @@ lemma GlueRel.trans {a b c : Option (Σ i, (K i).World)} (hab : GlueRel K a b)
 
 open Classical in
 /-- The gluing of the Kripke structures `K i` at their roots `r i`: a new root below the disjoint
-sum of the `K i`.
+sum of the `K i`. The source asks at the new root only for truth in `ℕ`, and not that the atomic
+sentence is forced at every `r i`; for models of `𝗶𝗣𝗔⁻` this is the same, by
+`IntuitionisticPeanoMinus.represents_glue_none`.
 
 - [Tro73] -/
 noncomputable def glue (hr : ∀ i x, r i ≼ x) : Kripke.Structure ℒₒᵣ where
@@ -229,18 +231,10 @@ lemma val_root (u : Fin n → ClosedSemiterm ℒₒᵣ 0) (s : ξ → ClosedSemi
 
 lemma val_root_closed (t : ClosedSemiterm ℒₒᵣ 0) :
     (glue K r hr).val none ![] Empty.elim t = glueValue K r t := by
-  have e : (Rew.bind ![] Empty.elim : Rew ℒₒᵣ Empty 0 Empty 0) = Rew.id := by
-    ext x
-    · exact x.elim0
-    · exact x.elim
-  have h := val_root (K := K) (r := r) (hr := hr) ![] Empty.elim t
-  have e₁ : (![] : Fin 0 → (glue K r hr).Carrier) = glueValue K r ∘ ![] :=
-    funext fun j ↦ j.elim0
-  have e₂ : (Empty.elim : Empty → (glue K r hr).Carrier) = glueValue K r ∘ Empty.elim :=
-    funext fun j ↦ j.elim
-  rw [e] at h
-  rw [e₁, e₂]
-  exact h
+  induction t with
+  | bvar j => exact j.elim0
+  | fvar j => exact j.elim
+  | func f v ih => exact congrArg (((glue K r hr).str none).func f) (funext ih)
 
 end glue
 
@@ -276,7 +270,9 @@ private lemma iPeanoMinus_provable_subst_imply {ξ : Type*} (φ : Semiformulaᵢ
 
 variable {ι : Type*} {K : ι → Kripke.Structure ℒₒᵣ} {r : ∀ i, (K i).World} {hr : ∀ i x, r i ≼ x}
 
-private lemma represents_root (hK : ∀ i, K i ⊧* 𝗶𝗣𝗔⁻) :
+/-- The new root of a gluing of models of `𝗶𝗣𝗔⁻` represents `ℕ`: an atomic sentence is forced there
+if and only if it is true in `ℕ`. -/
+lemma IntuitionisticPeanoMinus.represents_glue_none (hK : ∀ i, K i ⊧* 𝗶𝗣𝗔⁻) :
     (glue K r hr).Represents none (glueValue K r)
       (fun t : ClosedSemiterm ℒₒᵣ 0 ↦ t.val (M := ℕ) ![] Empty.elim) where
   surjective n := ⟨↑n, by simp⟩
@@ -314,7 +310,7 @@ lemma IntuitionisticPeanoMinus.models_glue : glue K r hr ⊧* 𝗶𝗣𝗔⁻ :=
     (PeanoMinus.models_iff_toClassical (M := ℕ).mp inferInstance) σ hσ
   rw [e, e']
   apply (Represents.forces_iff_eval_and_forall (K := glue K r hr) (P := (· = none))
-    (by rintro _ rfl; exact represents_root hK) rfl
+    (by rintro _ rfl; exact represents_glue_none hK) rfl
     (IntuitionisticPeanoMinus.isCoherentImplication σ hσ)).mpr
   constructor
   · simpa [models_iff, Matrix.empty_eq, Empty.eq_elim] using hℕ

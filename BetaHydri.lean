@@ -45,6 +45,7 @@ public import BetaHydri.FirstOrder.Arithmetic.HA.Markov
 public import BetaHydri.FirstOrder.Arithmetic.HA.NegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.HA.Propositional
 public import BetaHydri.FirstOrder.Arithmetic.HA.Realizability.Basic
+public import BetaHydri.FirstOrder.Arithmetic.HA.Realizability.KleeneRealizability
 public import BetaHydri.FirstOrder.Arithmetic.HA.Realizability.QRealizability
 public import BetaHydri.FirstOrder.Arithmetic.HA.Sigma1
 public import BetaHydri.FirstOrder.Arithmetic.HA.Slash

@@ -63,6 +63,7 @@ public import BetaHydri.FirstOrder.Syntax.Intuitionistic.Coding
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.Eq
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.FreeVariables
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.Friedman
+public import BetaHydri.FirstOrder.Syntax.Intuitionistic.Harrop
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.Open
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.ToClassical
 public import BetaHydri.FirstOrder.Tarski.Intuitionistic

@@ -4,6 +4,7 @@ public import BetaHydri.FirstOrder.Arithmetic.HA.Basic
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.NegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Numeral
 public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.Eq
+public import BetaHydri.FirstOrder.Syntax.Intuitionistic.Harrop
 public import Foundation.Logic.Disjunctive
 
 @[expose] public section
@@ -11,9 +12,10 @@ public import Foundation.Logic.Disjunctive
 # The Kleene–Aczel slash and the disjunction and existence properties of Heyting arithmetic
 
 `𝓢 ∣[b|f] φ` is the Kleene–Aczel slash of a formula `φ` under the assignment `b`, `f` of natural
-numbers to its variables, relative to provability in `𝓢`. The systems `𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D]` with `D`
-closed under rewriting of free variables are sound for the slash, and have the disjunction property
-and the existence property; in particular, so does `𝗛𝗔`.
+numbers to its variables, relative to provability in `𝓢`. Let `D` be closed under rewriting of free
+variables and `T` a theory containing `𝗶𝗣𝗔⁻`. A consistent `𝐋𝐉𝐈[T, D]` whose axioms outside
+`𝗶𝗣𝗔⁻` are slashed is sound for the slash. Hence `𝗛𝗔`, also with Harrop sentences as further
+hypotheses, has the disjunction property and the existence property.
 -/
 
 namespace FFL.FirstOrder.Arithmetic
@@ -144,42 +146,49 @@ lemma provable_of_slash {φ : Semiformulaᵢ ℒₒᵣ ξ n} (h : 𝓢 ∣[b|f] 
     rw [Rewriting.app_exs]
     exact provable_exs_of_provable_subst ↑m (by simpa using ih hm)
 
-section
-
-variable {D : Semiformulaᵢ ℒₒᵣ ℕ 1 → Prop}
-
 /-- The classical readings of the theorems of `𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D]` are true in `ℕ`. -/
 @[grind →]
-lemma models_nat_of_provable {σ : Sentenceᵢ ℒₒᵣ} (h : 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ⊢ σ) :
-    ℕ↓[ℒₒᵣ] ⊧ σᶜ := by
+lemma models_nat_of_provable {D : Semiformulaᵢ ℒₒᵣ ℕ 1 → Prop} {σ : Sentenceᵢ ℒₒᵣ}
+    (h : 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ⊢ σ) : ℕ↓[ℒₒᵣ] ⊧ σᶜ := by
   obtain ⟨d⟩ := h
   have := d.sound (M := ℕ) (PeanoMinus.models_iff_toClassical.mp inferInstance)
     (fun φ _ ↦ models_succInd φᶜ) (fun _ ↦ 0) (by simp)
   simpa using this
 
-/-- An instance of an open formula is provable if and only if the classical reading of the
-formula is true in `ℕ`. -/
+section
+
+variable {T : ArithmeticTheoryᵢ} {D : Semiformulaᵢ ℒₒᵣ ℕ 1 → Prop} (h𝓢 : 𝗶𝗣𝗔⁻ ⊆ T)
+  (hc : 𝐋𝐉𝐈[T, D] ⊬ ⊥)
+
+include h𝓢 hc
+
+/-- In a consistent `𝐋𝐉𝐈[T, D]` an instance of an open formula is provable if and only if the
+classical reading of the formula is true in `ℕ`. -/
 @[grind =]
 lemma provable_numeralRew_iff_eval_of_open {φ : Semiformulaᵢ ℒₒᵣ ξ n} (hφ : φ.Open) :
-    𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ⊢ numeralRew b f ▹ φ ↔ φᶜ.Eval (M := ℕ) b f := by
+    𝐋𝐉𝐈[T, D] ⊢ numeralRew b f ▹ φ ↔ φᶜ.Eval (M := ℕ) b f := by
   constructor
   · intro h
-    exact (models_toClassical_numeralRew φ).mp (models_nat_of_provable h)
+    by_contra h'
+    have : 𝐋𝐉𝐈[T, D] ⊢ ∼(numeralRew b f ▹ φ) :=
+      provable_neg_of_open_of_not_models h𝓢 (by simpa using hφ)
+        (mt (models_toClassical_numeralRew φ).mp h')
+    exact hc (this ⨀ h)
   · intro h
-    exact provable_of_open_of_models (fun _ h ↦ h) (by simpa using hφ)
+    exact provable_of_open_of_models h𝓢 (by simpa using hφ)
       ((models_toClassical_numeralRew φ).mpr h)
 
 /-- The slash of an open formula is the truth of its classical reading in `ℕ`. -/
 @[grind =]
 lemma slash_iff_eval_of_open {φ : Semiformulaᵢ ℒₒᵣ ξ n} (hφ : φ.Open) :
-    𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[b|f] φ ↔ φᶜ.Eval (M := ℕ) b f := by
+    𝐋𝐉𝐈[T, D] ∣[b|f] φ ↔ φᶜ.Eval (M := ℕ) b f := by
   induction φ using Semiformulaᵢ.rec' with
-  | hRel r v => exact provable_numeralRew_iff_eval_of_open hφ
+  | hRel r v => exact provable_numeralRew_iff_eval_of_open h𝓢 hc hφ
   | hFalsum => simp
   | hAnd φ ψ ihφ ihψ => simp [ihφ hφ.1, ihψ hφ.2]
   | hOr φ ψ ihφ ihψ => simp [ihφ hφ.1, ihψ hφ.2]
   | hImp φ ψ ihφ ihψ =>
-    rw [slash_imply, ihφ hφ.1, ihψ hφ.2, provable_numeralRew_iff_eval_of_open hφ,
+    rw [slash_imply, ihφ hφ.1, ihψ hφ.2, provable_numeralRew_iff_eval_of_open h𝓢 hc hφ,
       Semiformula.eval_toClassical_imp,
       and_self]
   | hAll => simp at hφ
@@ -188,8 +197,8 @@ lemma slash_iff_eval_of_open {φ : Semiformulaᵢ ℒₒᵣ ξ n} (hφ : φ.Open
 /-- An open formula with a provable instance is slashed. -/
 @[grind .]
 lemma slash_of_provable_of_open {φ : Semiformulaᵢ ℒₒᵣ ξ n} (hφ : φ.Open)
-    (h : 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ⊢ numeralRew b f ▹ φ) : 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[b|f] φ :=
-  (slash_iff_eval_of_open hφ).mpr <| (provable_numeralRew_iff_eval_of_open hφ).mp h
+    (h : 𝐋𝐉𝐈[T, D] ⊢ numeralRew b f ▹ φ) : 𝐋𝐉𝐈[T, D] ∣[b|f] φ :=
+  (slash_iff_eval_of_open h𝓢 hc hφ).mpr <| (provable_numeralRew_iff_eval_of_open h𝓢 hc hφ).mp h
 
 end
 
@@ -216,11 +225,32 @@ lemma slash_allClosure_of_provable {k : ℕ} {φ : Semiformulaᵢ ℒₒᵣ ξ k
   | zero => exact H b h
   | succ k ih => exact ih (φ := ∀¹ φ) (fun _ ↦ slash_all_of_provable H) h
 
+/-- In a consistent `𝓢` a Harrop formula with a provable instance is slashed.
+- [TvD88] -/
+theorem slash_of_isHarrop (hc : 𝓢 ⊬ ⊥) {φ : Semiformulaᵢ ℒₒᵣ ξ n} (hφ : φ.IsHarrop)
+    (h : 𝓢 ⊢ numeralRew b f ▹ φ) : 𝓢 ∣[b|f] φ := by
+  induction hφ with
+  | falsum => exact (hc (by simpa using h)).elim
+  | rel => exact h
+  | and _ _ ihφ ihψ =>
+    rw [LogicalConnective.HomClass.map_and] at h
+    exact ⟨ihφ (Entailment.K_left h), ihψ (Entailment.K_right h)⟩
+  | imply _ _ ih =>
+    constructor
+    · intro hφ
+      rw [LogicalConnective.HomClass.map_imply] at h
+      exact ih (h ⨀ provable_of_slash hφ)
+    · exact h
+  | all _ ih => exact slash_all_of_provable (fun _ ↦ ih) h
+
 /-! ## Invariance and substitution -/
 
 section
 
-variable {D : Semiformulaᵢ ℒₒᵣ ℕ 1 → Prop} [RewriteClosedᵢ D]
+variable {T : ArithmeticTheoryᵢ} {D : Semiformulaᵢ ℒₒᵣ ℕ 1 → Prop} [RewriteClosedᵢ D]
+  (h𝓢 : 𝗶𝗣𝗔⁻ ⊆ T)
+
+include h𝓢
 
 /-- Instances of a formula at closed terms of equal values are equiprovable. -/
 @[grind .]
@@ -228,12 +258,11 @@ lemma provable_rew_iff_of_val_eq {τ₁ τ₂ : Rew ℒₒᵣ ξ n Empty 0}
     (hb : ∀ i, (τ₁ #i).val (M := ℕ) ![] Empty.elim = (τ₂ #i).val ![] Empty.elim)
     (hf : ∀ x, (τ₁ &x).val (M := ℕ) ![] Empty.elim = (τ₂ &x).val ![] Empty.elim)
     (φ : Semiformulaᵢ ℒₒᵣ ξ n) :
-    𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ⊢ τ₁ ▹ φ ↔ 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ⊢ τ₂ ▹ φ := by
-  have h𝓢 : 𝗶𝗣𝗔⁻ ⊆ (𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D]).theory := fun _ h ↦ h
-  have hEQ : 𝗘𝗤ᵢ ℒₒᵣ ⊆ (𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D]).theory := fun σ h ↦ .equal σ h
+    𝐋𝐉𝐈[T, D] ⊢ τ₁ ▹ φ ↔ 𝐋𝐉𝐈[T, D] ⊢ τ₂ ▹ φ := by
+  have hEQ : 𝗘𝗤ᵢ ℒₒᵣ ⊆ (𝐋𝐉𝐈[T, D]).theory := fun σ h ↦ h𝓢 (.equal σ h)
   have key {t u : ClosedSemiterm ℒₒᵣ 0}
       (h : t.val (M := ℕ) ![] Empty.elim = u.val ![] Empty.elim) :
-      𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ⊢ ᵢ“!!t = !!u” :=
+      𝐋𝐉𝐈[T, D] ⊢ ᵢ“!!t = !!u” :=
     provable_eq_trans h𝓢 (provable_eq_numeral h𝓢 t) <|
       provable_eq_symm h𝓢 <| h ▸ provable_eq_numeral h𝓢 u
   exact ⟨provable_replace hEQ (fun i ↦ key (hb i)) (fun x ↦ key (hf x)) φ,
@@ -244,16 +273,16 @@ rewriting. -/
 @[grind =]
 lemma slash_rew {n₁ n₂ : ℕ} {b₂ : Fin n₂ → ℕ} {f₂ : ξ₂ → ℕ} (ω : Rew ℒₒᵣ ξ₁ n₁ ξ₂ n₂)
     (φ : Semiformulaᵢ ℒₒᵣ ξ₁ n₁) :
-    𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[b₂|f₂] (ω ▹ φ) ↔
-      𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[Semiterm.val (M := ℕ) b₂ f₂ ∘ ω ∘ Semiterm.bvar|
+    𝐋𝐉𝐈[T, D] ∣[b₂|f₂] (ω ▹ φ) ↔
+      𝐋𝐉𝐈[T, D] ∣[Semiterm.val (M := ℕ) b₂ f₂ ∘ ω ∘ Semiterm.bvar|
         Semiterm.val (M := ℕ) b₂ f₂ ∘ ω ∘ Semiterm.fvar] φ := by
   have key {m₁ m₂ : ℕ} {b₂ : Fin m₂ → ℕ} (ω : Rew ℒₒᵣ ξ₁ m₁ ξ₂ m₂)
       (φ : Semiformulaᵢ ℒₒᵣ ξ₁ m₁) :
-      𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ⊢ numeralRew b₂ f₂ ▹ (ω ▹ φ) ↔
-        𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ⊢ numeralRew (Semiterm.val (M := ℕ) b₂ f₂ ∘ ω ∘ Semiterm.bvar)
+      𝐋𝐉𝐈[T, D] ⊢ numeralRew b₂ f₂ ▹ (ω ▹ φ) ↔
+        𝐋𝐉𝐈[T, D] ⊢ numeralRew (Semiterm.val (M := ℕ) b₂ f₂ ∘ ω ∘ Semiterm.bvar)
           (Semiterm.val (M := ℕ) b₂ f₂ ∘ ω ∘ Semiterm.fvar) ▹ φ := by
     rw [← TransitiveRewriting.comp_app]
-    exact provable_rew_iff_of_val_eq (by simp [Rew.comp_app]) (by simp [Rew.comp_app]) φ
+    exact provable_rew_iff_of_val_eq h𝓢 (by simp [Rew.comp_app]) (by simp [Rew.comp_app]) φ
   match φ with
   | .rel r v => simpa only [rew_rel, slash_rel] using key ω (rel r v)
   | .falsum => exact Iff.rfl
@@ -279,28 +308,28 @@ lemma slash_rew {n₁ n₂ : ℕ} {b₂ : Fin n₂ → ℕ} {f₂ : ξ₂ → �
 
 @[simp, grind =]
 lemma slash_substs {k : ℕ} (w : Fin k → Semiterm ℒₒᵣ ξ n) (φ : Semiformulaᵢ ℒₒᵣ ξ k) :
-    𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[b|f] (φ ⇜ w) ↔
-      𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[Semiterm.val (M := ℕ) b f ∘ w|f] φ := by
-  simp [Rewriting.subst, slash_rew, Function.comp_def]
+    𝐋𝐉𝐈[T, D] ∣[b|f] (φ ⇜ w) ↔
+      𝐋𝐉𝐈[T, D] ∣[Semiterm.val (M := ℕ) b f ∘ w|f] φ := by
+  simp [Rewriting.subst, slash_rew h𝓢, Function.comp_def]
 
 @[simp, grind =]
 lemma slash_emb (φ : Semiformulaᵢ ℒₒᵣ Empty n) :
-    𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[b|f] (Rewriting.emb (ξ := ξ) φ) ↔
-      𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[b|Empty.elim] φ := by
-  simp [Rewriting.emb, slash_rew, Function.comp_def, Empty.eq_elim]
+    𝐋𝐉𝐈[T, D] ∣[b|f] (Rewriting.emb (ξ := ξ) φ) ↔
+      𝐋𝐉𝐈[T, D] ∣[b|Empty.elim] φ := by
+  simp [Rewriting.emb, slash_rew h𝓢, Function.comp_def, Empty.eq_elim]
 
 @[simp, grind =]
 lemma slash_free (a : ℕ) (f : ℕ → ℕ) (φ : Semipropositionᵢ ℒₒᵣ (n + 1)) :
-    𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[b|a :>ₙ f] (Rewriting.free φ) ↔
-      𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[b <: a|f] φ := by
-  simp only [Rewriting.free, slash_rew, Function.comp_def, Rew.free_fvar, Semiterm.val_fvar,
+    𝐋𝐉𝐈[T, D] ∣[b|a :>ₙ f] (Rewriting.free φ) ↔
+      𝐋𝐉𝐈[T, D] ∣[b <: a|f] φ := by
+  simp only [Rewriting.free, slash_rew h𝓢, Function.comp_def, Rew.free_fvar, Semiterm.val_fvar,
     Nat.cases_succ]
   apply iff_of_eq; congr; funext x; cases x using Fin.lastCases <;> simp
 
 @[simp, grind =]
 lemma slash_shift (a : ℕ) (f : ℕ → ℕ) (φ : Semipropositionᵢ ℒₒᵣ n) :
-    𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[b|a :>ₙ f] (Rewriting.shift φ) ↔ 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[b|f] φ := by
-  simp [Rewriting.shift, slash_rew, Function.comp_def]
+    𝐋𝐉𝐈[T, D] ∣[b|a :>ₙ f] (Rewriting.shift φ) ↔ 𝐋𝐉𝐈[T, D] ∣[b|f] φ := by
+  simp [Rewriting.shift, slash_rew h𝓢, Function.comp_def]
 
 end
 
@@ -308,30 +337,32 @@ end
 
 section
 
-variable {D : Semiformulaᵢ ℒₒᵣ ℕ 1 → Prop}
+variable {T : ArithmeticTheoryᵢ} {D : Semiformulaᵢ ℒₒᵣ ℕ 1 → Prop} (h𝓢 : 𝗶𝗣𝗔⁻ ⊆ T)
 
-/-- The axioms of `𝗶𝗣𝗔⁻` are slashed. -/
+include h𝓢
+
+/-- The axioms of `𝗶𝗣𝗔⁻` are slashed in a consistent `𝐋𝐉𝐈[T, D]`. -/
 @[grind .]
-lemma slash_of_mem_iPeanoMinus {σ : Sentenceᵢ ℒₒᵣ} (hσ : σ ∈ 𝗶𝗣𝗔⁻) :
-    𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[![]|Empty.elim] σ := by
-  have hp : 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ⊢ numeralRew ![] Empty.elim ▹ σ := by
+lemma slash_of_mem_iPeanoMinus (hc : 𝐋𝐉𝐈[T, D] ⊬ ⊥) {σ : Sentenceᵢ ℒₒᵣ} (hσ : σ ∈ 𝗶𝗣𝗔⁻) :
+    𝐋𝐉𝐈[T, D] ∣[![]|Empty.elim] σ := by
+  have hp : 𝐋𝐉𝐈[T, D] ⊢ numeralRew ![] Empty.elim ▹ σ := by
     rw [numeralRew_nil_empty]
-    exact provable_of_mem hσ
+    exact provable_of_mem (h𝓢 hσ)
   cases hσ with
   | equal σ hσ =>
     cases hσ with
     | refl =>
-      exact slash_all_of_provable (fun _ ↦ slash_of_provable_of_open (by simp)) hp
+      exact slash_all_of_provable (fun _ ↦ slash_of_provable_of_open h𝓢 hc (by simp)) hp
     | symm =>
       exact slash_all_of_provable (fun _ ↦ slash_all_of_provable fun _ ↦
-        slash_of_provable_of_open (by simp)) hp
+        slash_of_provable_of_open h𝓢 hc (by simp)) hp
     | trans =>
       exact slash_all_of_provable (fun _ ↦ slash_all_of_provable fun _ ↦
-        slash_all_of_provable fun _ ↦ slash_of_provable_of_open (by simp)) hp
+        slash_all_of_provable fun _ ↦ slash_of_provable_of_open h𝓢 hc (by simp)) hp
     | funcExt g =>
-      exact slash_allClosure_of_provable (fun _ ↦ slash_of_provable_of_open (by simp)) hp
+      exact slash_allClosure_of_provable (fun _ ↦ slash_of_provable_of_open h𝓢 hc (by simp)) hp
     | relExt r =>
-      exact slash_allClosure_of_provable (fun _ ↦ slash_of_provable_of_open (by simp)) hp
+      exact slash_allClosure_of_provable (fun _ ↦ slash_of_provable_of_open h𝓢 hc (by simp)) hp
   | addEqOfLt =>
     apply slash_all_of_provable _ hp
     intro _ hp
@@ -339,132 +370,145 @@ lemma slash_of_mem_iPeanoMinus {σ : Sentenceᵢ ℒₒᵣ} (hσ : σ ∈ 𝗶�
     intro c h
     constructor
     · intro hlt
-      have hlt : c 1 < c 0 := by simpa using (slash_iff_eval_of_open (by simp)).mp hlt
+      have hlt : c 1 < c 0 := by simpa using (slash_iff_eval_of_open h𝓢 hc (by simp)).mp hlt
       use c 0 - c 1
-      apply (slash_iff_eval_of_open (by simp)).mpr
+      apply (slash_iff_eval_of_open h𝓢 hc (by simp)).mpr
       simpa [-lt_succ_iff_le, Nat.add_sub_of_le hlt.le] using Nat.lt_succ_of_le (Nat.sub_le _ _)
     · exact h
-  | zeroLtOne => exact slash_of_provable_of_open (by simp) hp
+  | zeroLtOne => exact slash_of_provable_of_open h𝓢 hc (by simp) hp
   | addZero | zeroLe | oneLeOfZeroLt | mulZero | mulOne | ltIrrefl =>
-    exact slash_all_of_provable (fun _ ↦ slash_of_provable_of_open (by simp)) hp
+    exact slash_all_of_provable (fun _ ↦ slash_of_provable_of_open h𝓢 hc (by simp)) hp
   | addComm | mulComm | ltTri =>
     exact slash_all_of_provable (fun _ ↦ slash_all_of_provable fun _ ↦
-      slash_of_provable_of_open (by simp)) hp
+      slash_of_provable_of_open h𝓢 hc (by simp)) hp
   | addAssoc | addLtAdd | mulAssoc | mulLtMul | distr | ltTrans =>
     exact slash_all_of_provable (fun _ ↦ slash_all_of_provable fun _ ↦
-      slash_all_of_provable fun _ ↦ slash_of_provable_of_open (by simp)) hp
+      slash_all_of_provable fun _ ↦ slash_of_provable_of_open h𝓢 hc (by simp)) hp
 
 variable [RewriteClosedᵢ D]
 
-/-- `𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D]` is sound for the slash.
+/-- `𝐋𝐉𝐈[T, D]` whose axioms are slashed is sound for the slash.
 - [TvD88] -/
-theorem Derivation.slash_sound {Γ Ξ} :
-    (d : Γ ⊢ᴵ[𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D]]! Ξ) → (f : ℕ → ℕ) → (∀ φ ∈ Γ, 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[![]|f] φ) →
-      Ξ.elim False (𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[![]|f] ·)
-  | .axm h, f, _ => (slash_emb _).mpr <| slash_of_mem_iPeanoMinus h
+theorem Derivation.slash_sound (hT : ∀ σ ∈ T, 𝐋𝐉𝐈[T, D] ∣[![]|Empty.elim] σ) {Γ Ξ} :
+    (d : Γ ⊢ᴵ[𝐋𝐉𝐈[T, D]]! Ξ) → (f : ℕ → ℕ) → (∀ φ ∈ Γ, 𝐋𝐉𝐈[T, D] ∣[![]|f] φ) →
+      Ξ.elim False (𝐋𝐉𝐈[T, D] ∣[![]|f] ·)
+  | .axm h, f, _ => (slash_emb h𝓢 _).mpr <| hT _ h
   | .ind (Γ := Γ) φ hφ t d₀ d, f, hΓ => by
-      suffices ∀ m, 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[![m]|f] φ by
-        simpa [Matrix.constant_eq_singleton] using this (t.val ![] f)
+      suffices ∀ m, 𝐋𝐉𝐈[T, D] ∣[![m]|f] φ by
+        simpa [slash_substs h𝓢, Matrix.constant_eq_singleton] using this (t.val ![] f)
       intro m
       induction m with
-      | zero => simpa [Matrix.constant_eq_singleton] using slash_sound d₀ f hΓ
+      | zero => simpa [slash_substs h𝓢, Matrix.constant_eq_singleton] using slash_sound hT d₀ f hΓ
       | succ m ih =>
-        have := slash_sound d (m :>ₙ f) fun χ hχ ↦ by
+        have := slash_sound hT d (m :>ₙ f) fun χ hχ ↦ by
           rcases Multiset.mem_add.mp hχ with hχ | hχ
           · rcases Multiset.mem_map.mp hχ with ⟨ψ, hψ, rfl⟩
-            simpa using hΓ ψ hψ
+            simpa [slash_shift h𝓢] using hΓ ψ hψ
           · obtain rfl : χ = free φ := by simpa using hχ
-            simpa [Matrix.empty_eq, Matrix.constant_eq_singleton] using ih
-        simpa [Semiterm.val_operator, Matrix.fun_eq_vec_two, Matrix.constant_eq_singleton,
-          Matrix.empty_eq] using this
+            simpa [slash_free h𝓢, Matrix.empty_eq, Matrix.constant_eq_singleton] using ih
+        simpa [slash_substs h𝓢, slash_shift h𝓢, Semiterm.val_operator, Matrix.fun_eq_vec_two,
+          Matrix.constant_eq_singleton, Matrix.empty_eq] using this
   | .identity R v, f, hΓ => hΓ _ (by simp)
   | .cut dφ d, f, hΓ => by
       obtain ⟨hΓ, hΔ⟩ := Multiset.forall_mem_add.mp hΓ
-      exact slash_sound d f <| Multiset.forall_mem_add.mpr
-        ⟨hΔ, by simpa using slash_sound dφ f hΓ⟩
+      exact slash_sound hT d f <| Multiset.forall_mem_add.mpr
+        ⟨hΔ, by simpa using slash_sound hT dφ f hΓ⟩
   | .contraction d, f, hΓ =>
-      slash_sound d f (by simpa only [Multiset.forall_mem_add,
+      slash_sound hT d f (by simpa only [Multiset.forall_mem_add,
         Multiset.forall_mem_atom, and_self] using hΓ)
   | .weakening d, f, hΓ =>
-      slash_sound d f fun φ hφ ↦ hΓ φ (Multiset.mem_add.mpr (Or.inl hφ))
-  | .weakeningRight d, f, hΓ => (slash_sound d f hΓ).elim
-  | .verum, f, _ => slash_of_provable_of_open (by simp) <| by
-      simp
+      slash_sound hT d f fun φ hφ ↦ hΓ φ (Multiset.mem_add.mpr (Or.inl hφ))
+  | .weakeningRight d, f, hΓ => (slash_sound hT d f hΓ).elim
+  | .verum, f, _ => ⟨id, by simp⟩
   | .falsum, _, hΓ => hΓ (⊥ : Propositionᵢ ℒₒᵣ) (by simp)
   | .positiveImply d, f, hΓ => by
       constructor
       · intro hφ
-        exact slash_sound d f <| Multiset.forall_mem_add.mpr ⟨hΓ, by simpa using hφ⟩
+        exact slash_sound hT d f <| Multiset.forall_mem_add.mpr ⟨hΓ, by simpa using hφ⟩
       · rw [numeralRew_nil]
         exact provable_of_derivable _ ⟨d.positiveImply⟩ fun γ hγ ↦
           numeralRew_nil f ▸ provable_of_slash (hΓ γ hγ)
   | .negativeImply dφ dψ, f, hΓ => by
       obtain ⟨⟨hΓ, hΔ⟩, hi⟩ := (by simpa only [Multiset.forall_mem_add,
         Multiset.forall_mem_atom] using hΓ)
-      exact slash_sound dψ f <| Multiset.forall_mem_add.mpr
-        ⟨hΔ, by simpa using hi.1 (slash_sound dφ f hΓ)⟩
-  | .positiveAnd dφ dψ, f, hΓ => ⟨slash_sound dφ f hΓ, slash_sound dψ f hΓ⟩
+      exact slash_sound hT dψ f <| Multiset.forall_mem_add.mpr
+        ⟨hΔ, by simpa using hi.1 (slash_sound hT dφ f hΓ)⟩
+  | .positiveAnd dφ dψ, f, hΓ => ⟨slash_sound hT dφ f hΓ, slash_sound hT dψ f hΓ⟩
   | .negativeAnd d, f, hΓ =>
-      slash_sound d f (by simpa only [Multiset.forall_mem_add, Multiset.forall_mem_atom,
+      slash_sound hT d f (by simpa only [Multiset.forall_mem_add, Multiset.forall_mem_atom,
         Multiset.insert_eq_cons, Multiset.forall_mem_cons, slash_and, and_assoc] using hΓ)
-  | .positiveOrLeft d, f, hΓ => Or.inl <| slash_sound d f hΓ
-  | .positiveOrRight d, f, hΓ => Or.inr <| slash_sound d f hΓ
+  | .positiveOrLeft d, f, hΓ => Or.inl <| slash_sound hT d f hΓ
+  | .positiveOrRight d, f, hΓ => Or.inr <| slash_sound hT d f hΓ
   | .negativeOr dφ dψ, f, hΓ => by
       obtain ⟨hΓ, hφ | hψ⟩ := (by simpa only [Multiset.forall_mem_add,
         Multiset.forall_mem_atom] using hΓ)
-      · exact slash_sound dφ f <| Multiset.forall_mem_add.mpr ⟨hΓ, by simpa using hφ⟩
-      · exact slash_sound dψ f <| Multiset.forall_mem_add.mpr ⟨hΓ, by simpa using hψ⟩
+      · exact slash_sound hT dφ f <| Multiset.forall_mem_add.mpr ⟨hΓ, by simpa using hφ⟩
+      · exact slash_sound hT dψ f <| Multiset.forall_mem_add.mpr ⟨hΓ, by simpa using hψ⟩
   | .positiveForall (φ := φ) d, f, hΓ => by
       constructor
       · intro m
-        have := slash_sound d (m :>ₙ f) fun χ hχ ↦ by
+        have := slash_sound hT d (m :>ₙ f) fun χ hχ ↦ by
           rcases Multiset.mem_map.mp hχ with ⟨ψ, hψ, rfl⟩
-          simpa using hΓ ψ hψ
-        simpa [Matrix.empty_eq, Matrix.constant_eq_singleton] using this
+          simpa [slash_shift h𝓢] using hΓ ψ hψ
+        simpa [slash_free h𝓢, Matrix.empty_eq, Matrix.constant_eq_singleton] using this
       · rw [numeralRew_nil]
         exact provable_of_derivable _ ⟨d.positiveForall⟩ fun γ hγ ↦
           numeralRew_nil f ▸ provable_of_slash (hΓ γ hγ)
   | .negativeForall (t := t) d, f, hΓ => by
       obtain ⟨hΓ, hAll⟩ := (by simpa only [Multiset.forall_mem_add,
         Multiset.forall_mem_atom] using hΓ)
-      exact slash_sound d f <| Multiset.forall_mem_add.mpr ⟨hΓ, by
-        simpa [Matrix.constant_eq_singleton] using hAll.1 (t.val ![] f)⟩
+      exact slash_sound hT d f <| Multiset.forall_mem_add.mpr ⟨hΓ, by
+        simpa [slash_substs h𝓢, Matrix.constant_eq_singleton] using hAll.1 (t.val ![] f)⟩
   | .positiveExists (t := t) d, f, hΓ =>
-      ⟨t.val ![] f, by simpa [Matrix.constant_eq_singleton] using slash_sound d f hΓ⟩
+      ⟨t.val ![] f, by
+        simpa [slash_substs h𝓢, Matrix.constant_eq_singleton] using slash_sound hT d f hΓ⟩
   | .negativeExists (φ := φ) (Ξ := Ξ) d, f, hΓ => by
       obtain ⟨hΓ, m, hm⟩ := (by simpa only [Multiset.forall_mem_add,
         Multiset.forall_mem_atom] using hΓ)
-      have hd := slash_sound d (m :>ₙ f) (fun χ hχ ↦ by
+      have hd := slash_sound hT d (m :>ₙ f) (fun χ hχ ↦ by
         rcases Multiset.mem_add.mp hχ with hχ | hχ
         · rcases Multiset.mem_map.mp hχ with ⟨ψ, hψ, rfl⟩
-          simpa using hΓ ψ hψ
+          simpa [slash_shift h𝓢] using hΓ ψ hψ
         · have : χ = free φ := by simpa using hχ
-          simpa [this, Matrix.empty_eq, Matrix.constant_eq_singleton] using hm)
+          simpa [this, slash_free h𝓢, Matrix.empty_eq, Matrix.constant_eq_singleton] using hm)
       cases Ξ with
       | none => exact hd
-      | some ψ => simpa [LJ.Head.shift] using hd
+      | some ψ => simpa [slash_shift h𝓢, LJ.Head.shift] using hd
 
-/-- Every theorem of `𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D]` is slashed. -/
-@[grind →]
-theorem slash_of_provable {σ : Sentenceᵢ ℒₒᵣ} (h : 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ⊢ σ) :
-    𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ∣[![]|Empty.elim] σ := by
+/-- A consistent `𝐋𝐉𝐈[T, D]` whose axioms outside `𝗶𝗣𝗔⁻` are slashed slashes every theorem.
+- [TvD88] -/
+theorem slash_of_provable (hc : 𝐋𝐉𝐈[T, D] ⊬ ⊥)
+    (hT : ∀ σ ∈ T, σ ∈ 𝗶𝗣𝗔⁻ ∨ 𝐋𝐉𝐈[T, D] ∣[![]|Empty.elim] σ) {σ : Sentenceᵢ ℒₒᵣ}
+    (h : 𝐋𝐉𝐈[T, D] ⊢ σ) : 𝐋𝐉𝐈[T, D] ∣[![]|Empty.elim] σ := by
   obtain ⟨d⟩ := h
-  exact (slash_emb (f := fun _ : ℕ ↦ 0) σ).mp <| d.slash_sound (fun _ ↦ 0) (by simp)
+  have hT' : ∀ σ ∈ T, 𝐋𝐉𝐈[T, D] ∣[![]|Empty.elim] σ := fun σ hσ ↦
+    (hT σ hσ).elim (slash_of_mem_iPeanoMinus h𝓢 hc) id
+  exact (slash_emb h𝓢 (f := fun _ : ℕ ↦ 0) σ).mp <|
+    d.slash_sound h𝓢 hT' (fun _ ↦ 0) (by simp)
 
 /-! ## The disjunction and existence properties -/
 
-/-- The disjunction property of `𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D]`.
+/-- The disjunction property of `𝐋𝐉𝐈[T, D]` whose axioms outside `𝗶𝗣𝗔⁻` are slashed if it is
+consistent.
 - [TvD88] -/
-instance : Entailment.Disjunctive 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] where
-  disjunctive h := (slash_of_provable h).imp
-    (fun h ↦ by simpa using provable_of_slash h)
-    (fun h ↦ by simpa using provable_of_slash h)
+theorem provable_or_of_slash_axioms
+    (hT : 𝐋𝐉𝐈[T, D] ⊬ ⊥ → ∀ σ ∈ T, σ ∈ 𝗶𝗣𝗔⁻ ∨ 𝐋𝐉𝐈[T, D] ∣[![]|Empty.elim] σ)
+    {φ ψ : Sentenceᵢ ℒₒᵣ} (h : 𝐋𝐉𝐈[T, D] ⊢ φ ⋎ ψ) : 𝐋𝐉𝐈[T, D] ⊢ φ ∨ 𝐋𝐉𝐈[T, D] ⊢ ψ := by
+  by_cases hc : 𝐋𝐉𝐈[T, D] ⊢ ⊥
+  · exact .inl <| Entailment.of_O hc
+  · exact (slash_of_provable h𝓢 hc (hT hc) h).imp
+      (fun h ↦ by simpa using provable_of_slash h)
+      (fun h ↦ by simpa using provable_of_slash h)
 
-/-- The existence property of `𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D]`.
+/-- The existence property of `𝐋𝐉𝐈[T, D]` whose axioms outside `𝗶𝗣𝗔⁻` are slashed if it is
+consistent.
 - [TvD88] -/
-theorem exists_provable_subst_numeral_of_provable_exs {φ : Semisentenceᵢ ℒₒᵣ 1}
-    (h : 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ⊢ ∃¹ φ) : ∃ n : ℕ, 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] ⊢ φ/[↑n] := by
-  obtain ⟨n, hn⟩ := slash_of_provable h
+theorem exists_provable_subst_numeral_of_provable_exs
+    (hT : 𝐋𝐉𝐈[T, D] ⊬ ⊥ → ∀ σ ∈ T, σ ∈ 𝗶𝗣𝗔⁻ ∨ 𝐋𝐉𝐈[T, D] ∣[![]|Empty.elim] σ)
+    {φ : Semisentenceᵢ ℒₒᵣ 1} (h : 𝐋𝐉𝐈[T, D] ⊢ ∃¹ φ) : ∃ n : ℕ, 𝐋𝐉𝐈[T, D] ⊢ φ/[↑n] := by
+  by_cases hc : 𝐋𝐉𝐈[T, D] ⊢ ⊥
+  · exact ⟨0, Entailment.of_O hc⟩
+  obtain ⟨n, hn⟩ := slash_of_provable h𝓢 hc (hT hc) h
   use n
   have e : numeralRew (n :> ![]) Empty.elim ▹ φ = φ/[(↑n : ClosedSemiterm ℒₒᵣ 0)] := by
     unfold Rewriting.subst
@@ -477,6 +521,10 @@ theorem exists_provable_subst_numeral_of_provable_exs {φ : Semisentenceᵢ ℒ�
   exact e ▸ provable_of_slash hn
 
 end
+
+instance {D : Semiformulaᵢ ℒₒᵣ ℕ 1 → Prop} [RewriteClosedᵢ D] :
+    Entailment.Disjunctive 𝐋𝐉𝐈[𝗶𝗣𝗔⁻, D] where
+  disjunctive := provable_or_of_slash_axioms subset_rfl fun _ _ h ↦ .inl h
 
 end InductionCalculus
 
@@ -496,8 +544,85 @@ instance : Entailment.Disjunctive 𝗛𝗔 where
 - [TvD88] -/
 theorem exists_provable_subst_numeral_of_provable_exs {φ : Semisentenceᵢ ℒₒᵣ 1}
     (h : 𝗛𝗔 ⊢ ∃¹ φ) : ∃ n : ℕ, 𝗛𝗔 ⊢ φ/[↑n] :=
-  (InductionCalculus.exists_provable_subst_numeral_of_provable_exs (provable_iff.mp h)).imp
-    fun _ ↦ provable_iff.mpr
+  (InductionCalculus.exists_provable_subst_numeral_of_provable_exs subset_rfl
+    (fun _ _ h ↦ .inl h) (provable_iff.mp h)).imp fun _ ↦ provable_iff.mpr
+
+/-! ## Harrop hypotheses -/
+
+section
+
+variable {Γ : ArithmeticTheoryᵢ} (hΓ : ∀ σ ∈ Γ, σ.IsHarrop)
+
+include hΓ
+
+private lemma slash_axioms_of_isHarrop {D : Semiformulaᵢ ℒₒᵣ ℕ 1 → Prop}
+    (hc : 𝐋𝐉𝐈[𝗶𝗣𝗔⁻ ∪ Γ, D] ⊬ ⊥) :
+    ∀ σ ∈ 𝗶𝗣𝗔⁻ ∪ Γ, σ ∈ 𝗶𝗣𝗔⁻ ∨ 𝐋𝐉𝐈[𝗶𝗣𝗔⁻ ∪ Γ, D] ∣[![]|Empty.elim] σ :=
+  fun σ hσ ↦ hσ.imp_right fun h ↦ InductionCalculus.slash_of_isHarrop hc (hΓ σ h) <| by
+    simpa using InductionCalculus.provable_of_mem (𝓢 := 𝐋𝐉𝐈[𝗶𝗣𝗔⁻ ∪ Γ, D]) hσ
+
+/-- The disjunction property of `𝗛𝗔` under Harrop hypotheses.
+- [TvD88] -/
+theorem provable_or_of_isHarrop {φ ψ : Sentenceᵢ ℒₒᵣ} (h : 𝗛𝗔 ∪ Γ ⊢ φ ⋎ ψ) :
+    𝗛𝗔 ∪ Γ ⊢ φ ∨ 𝗛𝗔 ∪ Γ ⊢ ψ :=
+  (InductionCalculus.provable_or_of_slash_axioms Set.subset_union_left
+    (slash_axioms_of_isHarrop hΓ) (provable_union_iff.mp h)).imp
+    provable_union_iff.mpr provable_union_iff.mpr
+
+/-- The existence property of `𝗛𝗔` under Harrop hypotheses.
+- [TvD88] -/
+theorem exists_provable_subst_numeral_of_isHarrop {φ : Semisentenceᵢ ℒₒᵣ 1}
+    (h : 𝗛𝗔 ∪ Γ ⊢ ∃¹ φ) : ∃ n : ℕ, 𝗛𝗔 ∪ Γ ⊢ φ/[↑n] :=
+  (InductionCalculus.exists_provable_subst_numeral_of_provable_exs Set.subset_union_left
+    (slash_axioms_of_isHarrop hΓ) (provable_union_iff.mp h)).imp fun _ ↦ provable_union_iff.mpr
+
+end
+
+section
+
+variable {σ : Sentenceᵢ ℒₒᵣ} (hσ : σ.IsHarrop)
+
+include hσ
+
+/-- The disjunction property of `𝗛𝗔` under a Harrop hypothesis.
+- [TvD88] -/
+theorem provable_imp_or_of_isHarrop {φ ψ : Sentenceᵢ ℒₒᵣ} (h : 𝗛𝗔 ⊢ σ 🡒 φ ⋎ ψ) :
+    𝗛𝗔 ⊢ σ 🡒 φ ∨ 𝗛𝗔 ⊢ σ 🡒 ψ := by
+  have hΓ : ∀ τ ∈ ({σ} : ArithmeticTheoryᵢ), τ.IsHarrop := by simpa
+  have e : adjoin σ 𝗛𝗔 = 𝗛𝗔 ∪ {σ} := Set.union_singleton.symm
+  have h₁ : 𝗛𝗔 ∪ {σ} ⊢ φ ⋎ ψ := e ▸ Entailment.Deduction.inv h
+  exact (provable_or_of_isHarrop hΓ h₁).imp
+    (fun h ↦ Entailment.deduction (e ▸ h))
+    (fun h ↦ Entailment.deduction (e ▸ h))
+
+/-- The existence property of `𝗛𝗔` under a Harrop hypothesis.
+- [TvD88] -/
+theorem exists_provable_imp_subst_numeral_of_isHarrop {φ : Semisentenceᵢ ℒₒᵣ 1}
+    (h : 𝗛𝗔 ⊢ σ 🡒 ∃¹ φ) : ∃ n : ℕ, 𝗛𝗔 ⊢ σ 🡒 φ/[↑n] := by
+  have hΓ : ∀ τ ∈ ({σ} : ArithmeticTheoryᵢ), τ.IsHarrop := by simpa
+  have e : adjoin σ 𝗛𝗔 = 𝗛𝗔 ∪ {σ} := Set.union_singleton.symm
+  have h₁ : 𝗛𝗔 ∪ {σ} ⊢ ∃¹ φ := e ▸ Entailment.Deduction.inv h
+  exact (exists_provable_subst_numeral_of_isHarrop hΓ h₁).imp
+    fun _ h ↦ Entailment.deduction (e ▸ h)
+
+/-- The independence of premise rule of `𝗛𝗔`, for a Harrop premise such as a negation.
+- [TvD88] -/
+theorem provable_exs_imp_of_isHarrop {φ : Semisentenceᵢ ℒₒᵣ 1} (h : 𝗛𝗔 ⊢ σ 🡒 ∃¹ φ) :
+    𝗛𝗔 ⊢ ∃¹ ((σ/[] : Semisentenceᵢ ℒₒᵣ 1) 🡒 φ) := by
+  obtain ⟨n, hn⟩ := exists_provable_imp_subst_numeral_of_isHarrop hσ h
+  apply provable_iff.mpr
+  apply InductionCalculus.provable_exs_of_provable_subst ↑n
+  have e : (σ/[] : Semisentenceᵢ ℒₒᵣ 1)/[(↑n : ClosedSemiterm ℒₒᵣ 0)] = σ := by
+    have : (Rew.subst ![(↑n : ClosedSemiterm ℒₒᵣ 0)]).comp (Rew.subst ![]) =
+        (Rew.id : Rew ℒₒᵣ Empty 0 Empty 0) := by
+      ext x
+      · exact x.elim0
+      · exact x.elim
+    rw [Rewriting.subst, Rewriting.subst, ← TransitiveRewriting.comp_app, this,
+      ReflectiveRewriting.id_app]
+  simpa [e] using provable_iff.mp hn
+
+end
 
 end HeytingArithmetic
 

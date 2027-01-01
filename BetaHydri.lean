@@ -20,6 +20,7 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedDeduction
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Friedman
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.InductionAxiom
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.NegativeTranslation
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Coded
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Evaluation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Intuitionistic
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Step

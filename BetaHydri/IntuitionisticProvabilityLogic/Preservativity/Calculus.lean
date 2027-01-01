@@ -230,13 +230,8 @@ variable {T T' : Logic α} {Δ Δ' : Set (Formula α)} {𝔸 𝔸' : Set (Formul
 
 lemma mono (hT : T ⊆ T') (hΔ : Δ ⊆ Δ') (h𝔸 : 𝔸 ⊆ 𝔸') (h : T.PreservativityDerivable Δ 𝔸 A B) :
     T'.PreservativityDerivable Δ' 𝔸' A B := by
-  induction h with
-  | imp h => exact imp <| hT h
-  | axm h => exact axm <| h𝔸 h
-  | conj _ _ ih₁ ih₂ => exact conj ih₁ ih₂
-  | cut _ _ ih₁ ih₂ => exact cut ih₁ ih₂
-  | disj _ _ ih₁ ih₂ => exact disj ih₁ ih₂
-  | mont hC _ ih => exact mont (hΔ hC) ih
+  simpa using subst (s := atom) (fun _ h ↦ subst_id.symm ▸ hT h) (fun _ h ↦ subst_id.symm ▸ hΔ h)
+    (by simpa using fun _ _ h ↦ axm <| h𝔸 h) h
 
 /-- The calculus with Visser's scheme and the further axioms `𝔸` is monotone in `T` and `Δ`.
 

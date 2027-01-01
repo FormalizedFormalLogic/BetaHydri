@@ -21,6 +21,10 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Friedman
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.InductionAxiom
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.NegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PredicateSubstitution
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Evaluation
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Intuitionistic
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Step
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Substitution
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Sigma1Preservativity
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.SlashTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.StandardProvability
@@ -51,9 +55,11 @@ public import BetaHydri.FirstOrder.Arithmetic.HA.Friedman
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.Gluing
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.Leaves
+public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.PeanoExtension
 public import BetaHydri.FirstOrder.Arithmetic.HA.Lindenbaum
 public import BetaHydri.FirstOrder.Arithmetic.HA.Markov
 public import BetaHydri.FirstOrder.Arithmetic.HA.NegativeTranslation
+public import BetaHydri.FirstOrder.Arithmetic.HA.PartialTruth
 public import BetaHydri.FirstOrder.Arithmetic.HA.Propositional
 public import BetaHydri.FirstOrder.Arithmetic.HA.SelfCompletion
 public import BetaHydri.FirstOrder.Arithmetic.HA.Sigma1
@@ -81,6 +87,7 @@ public import BetaHydri.FirstOrder.Kripke.Completeness.CanonicalModel
 public import BetaHydri.FirstOrder.Kripke.Completeness.Saturation
 public import BetaHydri.FirstOrder.Kripke.Eq
 public import BetaHydri.FirstOrder.Kripke.Pruning
+public import BetaHydri.FirstOrder.Kripke.Reduct
 public import BetaHydri.FirstOrder.Kripke.Represents
 public import BetaHydri.FirstOrder.Kripke.Restriction
 public import BetaHydri.FirstOrder.Kripke.Soundness

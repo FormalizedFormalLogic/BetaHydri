@@ -86,6 +86,8 @@ public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.OfPropositiona
 public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.Sigma1
 public import BetaHydri.IntuitionisticProvabilityLogic.Formula
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Basic
+public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.OfPropositional
+public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Perfect
 public import BetaHydri.IntuitionisticProvabilityLogic.LLePlus.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.Logic
 public import BetaHydri.IntuitionisticProvabilityLogic.OfPropositional
@@ -105,6 +107,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Gentzen.Kripke
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Interpolation
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Unprovable
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLC.Basic
+public import BetaHydri.IntuitionisticProvabilityLogic.iGLC.Completeness
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Completeness
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Basic
@@ -112,6 +115,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Kripke
 public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iK4.Basic
 public import BetaHydri.Propositional.Admissible
+public import BetaHydri.Propositional.Entailment.PrimeSet
 public import BetaHydri.Propositional.Formula.Atoms
 public import BetaHydri.Propositional.Formula.NNIL
 public import BetaHydri.Propositional.Interpret

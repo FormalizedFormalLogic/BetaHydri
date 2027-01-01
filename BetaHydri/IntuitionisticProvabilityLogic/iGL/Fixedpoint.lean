@@ -3,9 +3,9 @@ module
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Interpolation
 
 /-!
-# The fixed-point theorem of `iGL`
+# The fixed-point theorem of `𝐢𝐆𝐋`
 
-A formula in which an atom occurs only inside boxes has a fixed point for this atom in `iGL`.
+A formula in which an atom occurs only inside boxes has a fixed point for this atom in `𝐢𝐆𝐋`.
 
 - [IdJZ05]
 -/
@@ -51,7 +51,7 @@ universe u
 
 variable {α : Type u} [DecidableEq α]
 
-/-- Fixed-point theorem of `iGL`: a formula in which `p` occurs only inside boxes has a fixed
+/-- Fixed-point theorem of `𝐢𝐆𝐋`: a formula in which `p` occurs only inside boxes has a fixed
 point for `p`.
 
 - [IdJZ05]
@@ -108,7 +108,7 @@ theorem exists_fixpoint {A : Formula α} {p : α} (hA : A.ModalizedIn p) :
       CK_of_C_of_C (C_swap h₄) <| C_swap <| CK_iff_CC.mp h₃
     exact h₇ ⨀ (axiomL ⨀ normalOf.nec h₇)
 
-/-- Fixed-point theorem of `iGL`, with the designated atom as a separate sort.
+/-- Fixed-point theorem of `𝐢𝐆𝐋`, with the designated atom as a separate sort.
 
 - [IdJZ05]
 -/

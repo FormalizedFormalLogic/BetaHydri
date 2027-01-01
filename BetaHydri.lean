@@ -3,6 +3,7 @@ module -- shake: keep-all -- deprecated_module: ignore
 public import BetaHydri.FirstOrder.Arithmetic.Basic
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Definability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DepthDerivability
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DepthNegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.D1
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.D2
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.D3
@@ -14,6 +15,7 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Sigma1Preservativity
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.SlashTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.StandardProvability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.StandardProvabilityAt
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Formula.Iteration
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Basic
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Coding
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Depth
@@ -28,6 +30,7 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionisti
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Proof.Depth
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Theory
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Language
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Proof.Bounded
 public import BetaHydri.FirstOrder.Arithmetic.HA.Basic
 public import BetaHydri.FirstOrder.Arithmetic.HA.BoundedQuantifier
 public import BetaHydri.FirstOrder.Arithmetic.HA.Conservativity

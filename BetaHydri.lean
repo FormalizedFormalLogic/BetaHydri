@@ -1,6 +1,8 @@
 module -- shake: keep-all -- deprecated_module: ignore
 
 public import BetaHydri.FirstOrder.Arithmetic.Basic
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.BoxTranslation
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.CodedBoxTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.CodedProvabilityAt
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Definability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DepthDerivability
@@ -13,6 +15,7 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityConditio
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FefermanDerivability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FefermanEquivalence
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FefermanProvability
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedBoxTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedDeduction
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedSlash.Basic
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedSlash.HeytingArithmetic
@@ -54,6 +57,7 @@ public import BetaHydri.FirstOrder.Arithmetic.HA.Lindenbaum
 public import BetaHydri.FirstOrder.Arithmetic.HA.Markov
 public import BetaHydri.FirstOrder.Arithmetic.HA.NegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.HA.Propositional
+public import BetaHydri.FirstOrder.Arithmetic.HA.SelfCompletion
 public import BetaHydri.FirstOrder.Arithmetic.HA.Sigma1
 public import BetaHydri.FirstOrder.Arithmetic.HA.Slash
 public import BetaHydri.FirstOrder.Arithmetic.HA.Substitution
@@ -144,12 +148,15 @@ public import BetaHydri.Propositional.Kripke.Basic
 public import BetaHydri.Propositional.Kripke.Completeness
 public import BetaHydri.Propositional.Kripke.Interpret
 public import BetaHydri.Propositional.Kripke.Leaves
+public import BetaHydri.Propositional.Kripke.Pointed
+public import BetaHydri.Propositional.Kripke.Projective
 public import BetaHydri.Propositional.Kripke.Unprovable
 public import BetaHydri.Propositional.LJ.Basic
 public import BetaHydri.Propositional.LJ.Interpolation
 public import BetaHydri.Propositional.Lindenbaum
 public import BetaHydri.Propositional.NNILApprox
 public import BetaHydri.Propositional.NegativeTranslation
+public import BetaHydri.Propositional.Projective
 public import BetaHydri.Propositional.SigmaRelation
 public import BetaHydri.ProvabilityLogic.Arithmetic.UniformSolovaySentences
 public import BetaHydri.Syntax.Predicate.Language

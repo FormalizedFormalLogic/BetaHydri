@@ -186,12 +186,6 @@ lemma represents_world (x : P) :
         R0.models_iff_of_Sigma0 (M := M y) (σ := .rel r fun i ↦ #i) (by simp) (bv := c)
     exact ⟨fun hR ↦ (h x).mp (hR x (Std.Refl.refl x)), fun hR y _ ↦ (h y).mpr hR⟩
 
-lemma forces_world_iff_of_isCoherent {φ : Semiformulaᵢ ℒₒᵣ ξ n} (hφ : φ.IsCoherent)
-    {b : Fin n → ℕ} {f : ξ → ℕ} :
-    WithLeaves.world x ⊩[ofLeaves R M][fun i _ ↦ numeral (b i)|fun j _ ↦ numeral (f j)] φ ↔
-      φᶜ.Eval (M := ℕ) b f :=
-  (represents_world x).forces_iff_eval hφ
-
 lemma forces_world_iff_of_isCoherentImplication {φ : Semiformulaᵢ ℒₒᵣ ξ n}
     (hφ : φ.IsCoherentImplication) {b : Fin n → ℕ} {f : ξ → ℕ} :
     WithLeaves.world x ⊩[ofLeaves R M][fun i _ ↦ numeral (b i)|fun j _ ↦ numeral (f j)] φ ↔

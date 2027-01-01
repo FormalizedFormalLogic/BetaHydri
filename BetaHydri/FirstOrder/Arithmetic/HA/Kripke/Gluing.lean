@@ -368,18 +368,14 @@ theorem IntuitionisticPeanoMinus.forces_glue_none_exs_iff {φ : Semisentenceᵢ 
 
 end
 
-namespace HeytingArithmetic
-
-variable (hK : ∀ i, K i ⊧* 𝗛𝗔)
-include hK
-
-/-- The gluing of Kripke models of `𝗛𝗔` is a model of `𝗛𝗔`.
+/-- The gluing of Kripke models of `𝗶𝗣𝗔⁻` with an induction scheme is a model of the same theory.
 
 - [Tro73] -/
-theorem models_glue : glue K r hr ⊧* 𝗛𝗔 := by
+theorem models_glue {D} (hK : ∀ i, K i ⊧* 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D) :
+    glue K r hr ⊧* 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D := by
   have hK' : ∀ i, K i ⊧* 𝗶𝗣𝗔⁻ := fun i ↦ (hK i).of_subset Set.subset_union_left
   constructor
-  rintro σ (hσ | ⟨φ, -, rfl⟩)
+  rintro σ (hσ | ⟨φ, hφ, rfl⟩)
   · exact (IntuitionisticPeanoMinus.models_glue hK').models_set hσ
   apply Kripke.Structure.models_univCl
   intro z fv hfv
@@ -389,17 +385,12 @@ theorem models_glue : glue K r hr ⊧* 𝗛𝗔 := by
     intro i x fv hfv
     apply forces_some.mpr
     rw [Matrix.empty_eq fun j : Fin 0 ↦ ((![] : Fin 0 → (glue K r hr).Carrier) j).2 i]
-    exact Forces.of_univCl ((hK i).models_set (Or.inr ⟨φ, trivial, rfl⟩)) x hfv
+    exact Forces.of_univCl ((hK i).models_set (Or.inr ⟨φ, hφ, rfl⟩)) x hfv
   rcases z with _ | ⟨i, x⟩
   swap
   · exact hsome i x fv hfv
   rw [succIndᵢ_eq]
   intro y _ h w hw a ha
-  have hmono : ∀ {y z : (glue K r hr).World} {m} {bv : Fin m → (glue K r hr).Carrier}
-      {ψ : Semiformulaᵢ ℒₒᵣ ℕ m}, (∀ j, bv j ∈ (glue K r hr).Domain y) →
-      (∀ j, fv j ∈ (glue K r hr).Domain y) → y ⊩[glue K r hr][bv|fv] ψ →
-      (glue K r hr).Rel y z → z ⊩[glue K r hr][bv|fv] ψ :=
-    fun hbv hfv h hyz ↦ h.monotone hbv hfv hyz
   rcases w with _ | ⟨i, x⟩
   swap
   · have hfvx : ∀ j, fv j ∈ (glue K r hr).Domain (some ⟨i, x⟩) :=
@@ -407,7 +398,7 @@ theorem models_glue : glue K r hr ⊧* 𝗛𝗔 := by
     have h' := hsome i x fv hfvx
     rw [succIndᵢ_eq] at h'
     exact h' _ ((glue K r hr).rel_refl _)
-      (hmono (fun j ↦ j.elim0) (fun j ↦ (glue K r hr).domain_monotone (.root _) (hfv j)) h hw)
+      (h.monotone (fun j ↦ j.elim0) (fun j ↦ (glue K r hr).domain_monotone (.root _) (hfv j)) hw)
       _ ((glue K r hr).rel_refl _) a ha
   obtain rfl : y = none := by
     cases hw
@@ -444,6 +435,13 @@ theorem models_glue : glue K r hr ⊧* 𝗛𝗔 := by
       exact forces_root_of_val_eq hK' (by simp) <| (congrArg (fun c ↦ (none : (glue K r hr).World)
         ⊩[glue K r hr][![c]|glueValue K r ∘ s] φ) e).mp h1
   exact forces_root_of_val_eq hK' (by simp) (hnum (t.val (M := ℕ) ![] Empty.elim))
+
+namespace HeytingArithmetic
+
+/-- The gluing of Kripke models of `𝗛𝗔` is a model of `𝗛𝗔`.
+
+- [Tro73] -/
+theorem models_glue (hK : ∀ i, K i ⊧* 𝗛𝗔) : glue K r hr ⊧* 𝗛𝗔 := Arithmetic.models_glue hK
 
 end HeytingArithmetic
 

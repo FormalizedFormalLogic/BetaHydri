@@ -1,5 +1,6 @@
 module
 
+public import BetaHydri.FirstOrder.LJ.Theory
 public import BetaHydri.FirstOrder.Kripke.Completeness.CanonicalModel
 public import BetaHydri.FirstOrder.Kripke.Soundness
 

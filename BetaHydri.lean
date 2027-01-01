@@ -91,6 +91,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.Logic
 public import BetaHydri.IntuitionisticProvabilityLogic.NNIL
 public import BetaHydri.IntuitionisticProvabilityLogic.OfPropositional
 public import BetaHydri.IntuitionisticProvabilityLogic.Parameters
+public import BetaHydri.IntuitionisticProvabilityLogic.Preservativity.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.ProvabilityModel
 public import BetaHydri.IntuitionisticProvabilityLogic.Sequent
 public import BetaHydri.IntuitionisticProvabilityLogic.ToClassical
@@ -110,6 +111,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Kripke
 public import BetaHydri.Propositional.Admissible
 public import BetaHydri.Propositional.Entailment.Minimal
+public import BetaHydri.Propositional.Entailment.Preservativity
 public import BetaHydri.Propositional.Formula.Atoms
 public import BetaHydri.Propositional.Formula.NNIL
 public import BetaHydri.Propositional.Interpret

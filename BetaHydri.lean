@@ -2,6 +2,7 @@ module -- shake: keep-all -- deprecated_module: ignore
 
 public import BetaHydri.FirstOrder.Arithmetic.Basic
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Definability
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DepthDerivability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.D1
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.D2
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.D3
@@ -11,12 +12,15 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.StandardProvability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.StandardProvabilityAt
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Basic
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Coding
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Depth
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.FreeVariables
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Functions
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.FvSubst
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.GödelGentzen
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Proof.Basic
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Proof.Closure
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Proof.Coding
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Proof.Depth
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Theory
 public import BetaHydri.FirstOrder.Arithmetic.HA.Basic
 public import BetaHydri.FirstOrder.Arithmetic.HA.BoundedQuantifier
@@ -32,6 +36,7 @@ public import BetaHydri.FirstOrder.Arithmetic.HA.NegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.HA.Propositional
 public import BetaHydri.FirstOrder.Arithmetic.HA.Sigma1
 public import BetaHydri.FirstOrder.Arithmetic.HA.Slash
+public import BetaHydri.FirstOrder.Arithmetic.Model.Compactness
 public import BetaHydri.FirstOrder.Arithmetic.Schemata
 public import BetaHydri.FirstOrder.Arithmetic.WitnessComparison
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Basic

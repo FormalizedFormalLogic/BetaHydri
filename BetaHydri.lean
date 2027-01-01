@@ -107,6 +107,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.Logic
 public import BetaHydri.IntuitionisticProvabilityLogic.NNIL
 public import BetaHydri.IntuitionisticProvabilityLogic.OfPropositional
 public import BetaHydri.IntuitionisticProvabilityLogic.Parameters
+public import BetaHydri.IntuitionisticProvabilityLogic.Preservativity.Axiomatization
 public import BetaHydri.IntuitionisticProvabilityLogic.Preservativity.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.Preservativity.Calculus
 public import BetaHydri.IntuitionisticProvabilityLogic.Preservativity.PrimeFactorization

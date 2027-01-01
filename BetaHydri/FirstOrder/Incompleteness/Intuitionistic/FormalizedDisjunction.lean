@@ -27,15 +27,8 @@ private lemma exists_fixedpoint_pair (φ ψ : ArithmeticSemisentence 2) :
       ![⌜HeytingArithmetic.multifixedpoint χ 0⌝, ⌜HeytingArithmetic.multifixedpoint χ 1⌝] :=
     Matrix.fun_eq_vec_two _
   use HeytingArithmetic.multifixedpoint χ 0, HeytingArithmetic.multifixedpoint χ 1
-  and_intros
-  · have h := HeytingArithmetic.multidiagonal χ 0
-    rw [e] at h
-    rw [Semiformula.toIntuitionistic_rew]
-    exact h
-  · have h := HeytingArithmetic.multidiagonal χ 1
-    rw [e] at h
-    rw [Semiformula.toIntuitionistic_rew]
-    exact h
+  constructor <;> rw [Semiformula.toIntuitionistic_rew, ← e] <;>
+    exact HeytingArithmetic.multidiagonal χ _
 
 private lemma exists_matrix_fefermanProvabilityPredᵢ (T : ArithmeticTheoryᵢ) [T.Presentation 𝚺 1] :
     ∃ θ : ℬ[<, ℒₒᵣ].Semisentence 2, ∀ (V : Type) [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁]

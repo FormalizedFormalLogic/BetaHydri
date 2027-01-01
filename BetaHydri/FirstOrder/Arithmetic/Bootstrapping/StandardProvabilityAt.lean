@@ -1,7 +1,7 @@
 module
 
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.StandardProvability
-public import BetaHydri.FirstOrder.Kripke.Completeness
+public import BetaHydri.FirstOrder.LJ.Theory
 
 /-!
 # Provability of formulas with free variables

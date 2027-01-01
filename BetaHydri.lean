@@ -118,6 +118,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Gentzen.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Gentzen.Kripke
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Good
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Interpolation
+public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Projective
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Unprovable
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLCa.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLCp.Basic

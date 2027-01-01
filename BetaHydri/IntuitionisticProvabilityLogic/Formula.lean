@@ -265,9 +265,6 @@ variable {s : Substitution α β}
 @[simp, grind =] lemma subst_box : (□A)⟦s⟧ = □A⟦s⟧ := rfl
 
 @[simp, grind =]
-lemma subst_id : A⟦atom⟧ = A := by induction A <;> simp_all
-
-@[simp, grind =]
 lemma subst_conj₂ : ∀ Γ : List (Formula α), (⋀Γ)⟦s⟧ = ⋀(Γ.map fun A ↦ A⟦s⟧)
   | [] => rfl
   | [_] => rfl

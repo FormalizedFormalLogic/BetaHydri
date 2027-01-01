@@ -3,7 +3,7 @@ module
 public import BetaHydri.IntuitionisticProvabilityLogic.Logic
 
 /-!
-# The logic `iK4`
+# The logic `𝐢𝐊𝟒`
 -/
 
 @[expose] public section

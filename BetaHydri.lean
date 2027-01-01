@@ -131,6 +131,7 @@ public import BetaHydri.FirstOrder.Tarski.Intuitionistic
 public import BetaHydri.FirstOrder.Tarski.Intuitionistic.Eq
 public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.Interpret
 public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.OfPropositional
+public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.SelfCompletion
 public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.Sigma1
 public import BetaHydri.IntuitionisticProvabilityLogic.BoxTranslation
 public import BetaHydri.IntuitionisticProvabilityLogic.Formula

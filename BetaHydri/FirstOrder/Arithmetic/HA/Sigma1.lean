@@ -207,11 +207,7 @@ theorem provable_lem_sigma1_TFAE (hσ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 1 σ) :
   tfae_have 3 → 1 := by
     rintro (h | h)
     · exact Entailment.A_intro_left (provable_of_peano_pi2 (k := 0) hσ h)
-    · have h' : 𝗣𝗔 ⊢ σ 🡒 ⊥ := by
-        apply Theory.Proof.small_complete
-        apply consequence_iff.mpr
-        intro M _ _ hM
-        simpa using models_of_provable hM h
+    · have h' : 𝗣𝗔 ⊢ σ 🡒 ⊥ := Entailment.N_iff_CO.mp h
       have hN := provable_imp_of_peano (k := 0) (φ := σ) (ψ := ⊥) (by simp) h'
       exact Entailment.A_intro_right hN
   tfae_finish

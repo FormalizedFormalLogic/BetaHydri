@@ -115,6 +115,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.Preservativity.Calculus
 public import BetaHydri.IntuitionisticProvabilityLogic.Preservativity.PrimeFactorization
 public import BetaHydri.IntuitionisticProvabilityLogic.Preservativity.SelfCompleteNNIL
 public import BetaHydri.IntuitionisticProvabilityLogic.Preservativity.Soundness
+public import BetaHydri.IntuitionisticProvabilityLogic.Preservativity.TNNIL
 public import BetaHydri.IntuitionisticProvabilityLogic.ProvabilityModel
 public import BetaHydri.IntuitionisticProvabilityLogic.Sequent
 public import BetaHydri.IntuitionisticProvabilityLogic.SigmaRelation
@@ -133,6 +134,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Unprovable
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLC.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLCa.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLCa.Good
+public import BetaHydri.IntuitionisticProvabilityLogic.iGLCaHσ.Conservativity
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLCp.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLCp.Good
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Basic
@@ -140,6 +142,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Completeness
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Kripke
 public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.Basic
+public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.Conservativity
 public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.TNNIL
 public import BetaHydri.IntuitionisticProvabilityLogic.iK4.Basic
 public import BetaHydri.Propositional.Admissible

@@ -105,17 +105,14 @@ lemma _root_.FFL.FirstOrder.Theoryᵢ.provable_standardProvabilityAt_and_imp
     {χ : Semisentenceᵢ ℒₒᵣ n} (h : T ⊢ ∀¹* (φ ⋏ ψ 🡒 χ)) :
     𝗛𝗔 ⊢ ∀¹* (T.standardProvabilityAt φ ⋏ T.standardProvabilityAt ψ 🡒
       T.standardProvabilityAt χ) := by
-  have h := provable_imp_of_models
-    (φ := fefermanProvableAtᵢ (Presentation.formula T).val φ ⋏
-      fefermanProvableAtᵢ (Presentation.formula T).val ψ)
-    (hierarchy_fefermanProvableAtᵢ (Presentation.formula T).sigma_prop χ)
-    fun M _ _ v h' ↦ by
-      obtain ⟨h₁, h₂⟩ : FefermanProvableAtᵢ (Presentation.formula T).val φ v ∧
-          FefermanProvableAtᵢ (Presentation.formula T).val ψ v := by simpa using h'
-      have h₃ := FefermanProvableAtᵢ.of_allClosure (.of_presentation h) v
-      simpa using h₃.mp (h₁.and h₂)
-  rw [Semiformula.toIntuitionistic_and] at h
-  exact h
+  apply provable_allClosure_imp_imp_iff.mpr
+  have h₁ := T.provable_standardProvabilityAt (provable_allClosure_imp_imp_iff.mp h)
+  have h₂ := T.provable_standardProvabilityAt_imp φ (ψ 🡒 χ)
+  have h₃ := T.provable_standardProvabilityAt_imp ψ χ
+  simp only [provable_allClosure_iff, Rewriting.subst, LogicalConnective.HomClass.map_imply]
+    at h₁ h₂ h₃ ⊢
+  apply Derivable.imply_intro
+  exact (h₃.of_empty _).mp <| ((h₂.mp h₁).of_empty _).mp <| .assumption _ _
 
 theorem _root_.FFL.FirstOrder.Theoryᵢ.provable_standardProvabilityAt_all
     (φ : Semisentenceᵢ ℒₒᵣ (n + 1)) :

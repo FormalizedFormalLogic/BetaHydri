@@ -4,6 +4,7 @@ public import BetaHydri.FirstOrder.Arithmetic.Basic
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.BoxTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.CodedBoxTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.CodedProvabilityAt
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Conservativity
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Definability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DepthDerivability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.D1
@@ -47,7 +48,9 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionisti
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Proof.Depth
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Proof.FvSubst
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Theory
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.ToClassical
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Language
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.ToClassical
 public import BetaHydri.FirstOrder.Arithmetic.HA.Basic
 public import BetaHydri.FirstOrder.Arithmetic.HA.BoundedQuantifier
 public import BetaHydri.FirstOrder.Arithmetic.HA.Conservativity

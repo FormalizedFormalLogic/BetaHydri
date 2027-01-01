@@ -1,6 +1,6 @@
 module
 
-public import BetaHydri.FirstOrder.Arithmetic.HA.Realizability.Basic
+public import BetaHydri.FirstOrder.Arithmetic.HA.Realizability.Soundness
 
 /-!
 # Kleene realizability for `𝗛𝗔`

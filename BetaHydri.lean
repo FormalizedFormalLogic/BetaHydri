@@ -77,6 +77,7 @@ public import BetaHydri.FirstOrder.Arithmetic.HA.PartialTruth
 public import BetaHydri.FirstOrder.Arithmetic.HA.Propositional
 public import BetaHydri.FirstOrder.Arithmetic.HA.SelfCompletion
 public import BetaHydri.FirstOrder.Arithmetic.HA.Sigma1
+public import BetaHydri.FirstOrder.Arithmetic.HA.Sigma1Preservativity.Weakening
 public import BetaHydri.FirstOrder.Arithmetic.HA.Slash
 public import BetaHydri.FirstOrder.Arithmetic.HA.Substitution
 public import BetaHydri.FirstOrder.Arithmetic.HFS.Basic

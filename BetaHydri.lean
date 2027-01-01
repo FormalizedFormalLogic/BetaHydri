@@ -3,6 +3,8 @@ module -- shake: keep-all -- deprecated_module: ignore
 public import BetaHydri.FirstOrder.Arithmetic.Basic
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Definability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DepthDerivability
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DepthDerivabilityAt
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DepthSlashTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.D1
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.D2
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.D3

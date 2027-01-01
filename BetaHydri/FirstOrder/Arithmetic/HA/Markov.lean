@@ -36,7 +36,7 @@ theorem provable_dne_standardProvability_iff [𝗛𝗔 ⪯ T] :
       fefermanProvability_apply _
     have hd : 𝗛𝗔 ⊢ T.standardProvability σ ⋎ ∼T.standardProvability σ := by
       rw [e] at h ⊢
-      exact ((provable_lem_sigma1_TFAE hσ).out 2 1).mp h
+      exact provable_lem_of_provable_dne_sigma1 hσ h
     rcases Entailment.Disjunctive.disjunctive hd with h | h
     · exact Provabilityᵢ.Reflection.refl (𝔅 := T.standardProvability) h
     · apply Provabilityᵢ.löb_theorem (𝔅 := T.standardProvability)

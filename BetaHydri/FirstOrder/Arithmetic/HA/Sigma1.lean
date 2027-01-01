@@ -172,6 +172,14 @@ theorem provable_friedmanTranslation_toIntuitionistic_iff (hσ : ℬ[<, ℒₒ�
         (LJ.Derivation.friedmanTranslationOfHasCoherentAntecedents _ _ (by simp))
     · exact (Derivable.assumption _ _).trans_lj (LJ.Derivation.friedmanTranslationIntro _ _)
 
+lemma provable_lem_of_provable_dne_sigma1 (hσ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 1 σ)
+    (h : 𝗛𝗔 ⊢ ∼∼σⁱ 🡒 σⁱ) : 𝗛𝗔 ⊢ σⁱ ⋎ ∼σⁱ := by
+  have hF : 𝗛𝗔 ⊢ (((σⁱ)^[∼σⁱ] 🡒 ∼σⁱ) 🡒 ∼σⁱ) 🡒 (σⁱ)^[∼σⁱ] :=
+    provable_friedmanTranslation (∼σⁱ) h
+  have e := provable_friedmanTranslation_toIntuitionistic_iff hσ (∼σⁱ)
+  have hA : 𝗛𝗔 ⊢ ((σⁱ)^[∼σⁱ] 🡒 ∼σⁱ) 🡒 ∼σⁱ := by int_prover [e]
+  exact Entailment.K_left e ⨀ (hF ⨀ hA)
+
 /-- For a `Σ₁` sentence `σ`, `𝗛𝗔` decides `σⁱ` if and only if it proves Markov's principle for `σⁱ`,
 if and only if `𝗣𝗔` decides `σ`.
 
@@ -182,13 +190,7 @@ theorem provable_lem_sigma1_TFAE (hσ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 1 σ) :
   tfae_have 1 → 2 := by
     intro h
     int_prover [h]
-  tfae_have 2 → 1 := by
-    intro h
-    have hF : 𝗛𝗔 ⊢ (((σⁱ)^[∼σⁱ] 🡒 ∼σⁱ) 🡒 ∼σⁱ) 🡒 (σⁱ)^[∼σⁱ] :=
-      provable_friedmanTranslation (∼σⁱ) h
-    have e := provable_friedmanTranslation_toIntuitionistic_iff hσ (∼σⁱ)
-    have hA : 𝗛𝗔 ⊢ ((σⁱ)^[∼σⁱ] 🡒 ∼σⁱ) 🡒 ∼σⁱ := by int_prover [e]
-    exact Entailment.K_left e ⨀ (hF ⨀ hA)
+  tfae_have 2 → 1 := provable_lem_of_provable_dne_sigma1 hσ
   tfae_have 1 → 3 := by
     intro h
     rcases Entailment.Disjunctive.disjunctive h with h | h

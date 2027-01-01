@@ -40,18 +40,9 @@ lemma insert_iff (hp : IsSentenceᵢ ℒₒᵣ p)
       apply Derivableᵢ.weakening hf _ d
       intro a ha
       by_cases hap : a = p <;> simp [hap, ha]
-  · rintro ⟨s, hs, d⟩
-    have hf : IsFormulaSetᵢ ℒₒᵣ (insert p s) := by
-      simpa [hp.isFormulaᵢ] using d.isFormulaSetᵢ
-    use insert p s
-    and_intros
-    · intro a ha
-      rcases (by simpa using ha : a = p ∨ a ∈ s) with rfl | ha
-      · exact ⟨hp, (hτ' a).mpr <| .inl rfl⟩
-      · exact ⟨(hs a ha).1, (hτ' a).mpr <| .inr (hs a ha).2⟩
-    · apply Derivableᵢ.mp (p := p)
-      · exact .weakening hf (fun a ha ↦ by simp [ha]) d
-      · exact .initial hf (by simp)
+  · intro h
+    apply (h.mono fun a _ ha ↦ (hτ' a).mpr <| .inr ha).mp
+    exact .of_axiom hp <| (hτ' p).mpr <| .inl rfl
 
 end FefermanProvableᵢ
 

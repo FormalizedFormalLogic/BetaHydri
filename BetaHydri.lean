@@ -107,6 +107,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.Logic
 public import BetaHydri.IntuitionisticProvabilityLogic.NNIL
 public import BetaHydri.IntuitionisticProvabilityLogic.OfPropositional
 public import BetaHydri.IntuitionisticProvabilityLogic.Parameters
+public import BetaHydri.IntuitionisticProvabilityLogic.Preservativity.Adequate
 public import BetaHydri.IntuitionisticProvabilityLogic.Preservativity.Axiomatization
 public import BetaHydri.IntuitionisticProvabilityLogic.Preservativity.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.Preservativity.Calculus
@@ -135,6 +136,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Completeness
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Kripke
 public import BetaHydri.Propositional.Admissible
+public import BetaHydri.Propositional.Entailment.FiniteModulo
 public import BetaHydri.Propositional.Entailment.Minimal
 public import BetaHydri.Propositional.Entailment.Preservativity
 public import BetaHydri.Propositional.Entailment.PrimeFactorization

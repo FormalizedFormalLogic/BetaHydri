@@ -95,10 +95,12 @@ public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.Interpret
 public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.OfPropositional
 public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.Sigma1
 public import BetaHydri.IntuitionisticProvabilityLogic.BoxTranslation
+public import BetaHydri.IntuitionisticProvabilityLogic.ExtensiblyComplete
 public import BetaHydri.IntuitionisticProvabilityLogic.Formula
 public import BetaHydri.IntuitionisticProvabilityLogic.GödelTranslation
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Good
+public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.ModelClass
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Unravelling
 public import BetaHydri.IntuitionisticProvabilityLogic.Logic
 public import BetaHydri.IntuitionisticProvabilityLogic.NNIL
@@ -119,7 +121,9 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Good
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Interpolation
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Unprovable
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLCa.Basic
+public import BetaHydri.IntuitionisticProvabilityLogic.iGLCa.Good
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLCp.Basic
+public import BetaHydri.IntuitionisticProvabilityLogic.iGLCp.Good
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Completeness
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Basic

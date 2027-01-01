@@ -34,6 +34,7 @@ public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.Kripke
 public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.Rewrite
 public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.Schema
 public import BetaHydri.FirstOrder.Arithmetic.Schemata
+public import BetaHydri.FirstOrder.Arithmetic.WitnessComparison
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Basic
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Decidable
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Kripke
@@ -41,6 +42,7 @@ public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.NegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Numeral
 public import BetaHydri.FirstOrder.Arithmetic.iQ.Basic
 public import BetaHydri.FirstOrder.Arithmetic.iQ.NegativeTranslation
+public import BetaHydri.FirstOrder.Incompleteness.Intuitionistic.FormalizedDisjunction
 public import BetaHydri.FirstOrder.Incompleteness.Intuitionistic.Second
 public import BetaHydri.FirstOrder.Incompleteness.ProvabilityAbstraction.ExactHeight
 public import BetaHydri.FirstOrder.Incompleteness.ProvabilityAbstraction.Intuitionistic.Basic

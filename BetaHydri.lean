@@ -133,12 +133,15 @@ public import BetaHydri.Propositional.Kripke.Basic
 public import BetaHydri.Propositional.Kripke.Completeness
 public import BetaHydri.Propositional.Kripke.Interpret
 public import BetaHydri.Propositional.Kripke.Leaves
+public import BetaHydri.Propositional.Kripke.Pointed
+public import BetaHydri.Propositional.Kripke.Projective
 public import BetaHydri.Propositional.Kripke.Unprovable
 public import BetaHydri.Propositional.LJ.Basic
 public import BetaHydri.Propositional.LJ.Interpolation
 public import BetaHydri.Propositional.Lindenbaum
 public import BetaHydri.Propositional.NNILApprox
 public import BetaHydri.Propositional.NegativeTranslation
+public import BetaHydri.Propositional.Projective
 public import BetaHydri.Propositional.SigmaRelation
 public import BetaHydri.ProvabilityLogic.Arithmetic.UniformSolovaySentences
 public import BetaHydri.Syntax.Predicate.Language

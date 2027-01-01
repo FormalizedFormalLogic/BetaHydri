@@ -103,11 +103,14 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Gentzen.Kripke
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Good
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Interpolation
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Unprovable
+public import BetaHydri.IntuitionisticProvabilityLogic.iGLCa.Basic
+public import BetaHydri.IntuitionisticProvabilityLogic.iGLCp.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Completeness
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Kripke
 public import BetaHydri.Propositional.Admissible
+public import BetaHydri.Propositional.Entailment.Minimal
 public import BetaHydri.Propositional.Formula.Atoms
 public import BetaHydri.Propositional.Formula.NNIL
 public import BetaHydri.Propositional.Interpret

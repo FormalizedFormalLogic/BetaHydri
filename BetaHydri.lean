@@ -22,7 +22,9 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionisti
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Proof.Closure
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Proof.Coding
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Theory
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.ToClassical
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Language
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.ToClassical
 public import BetaHydri.FirstOrder.Arithmetic.HA.Basic
 public import BetaHydri.FirstOrder.Arithmetic.HA.BoundedQuantifier
 public import BetaHydri.FirstOrder.Arithmetic.HA.Conservativity

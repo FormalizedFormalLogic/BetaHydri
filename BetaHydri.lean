@@ -15,8 +15,10 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityConditio
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FefermanDerivability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FefermanEquivalence
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FefermanProvability
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedBoxTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedDeduction
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Friedman
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.InductionAxiom
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.NegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Sigma1Preservativity
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.SlashTranslation

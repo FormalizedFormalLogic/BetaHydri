@@ -32,11 +32,11 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.NegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Coded
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Evaluation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Intuitionistic
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Numerals
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Reflection
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Step
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Substitution
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PredicateSubstitution
-public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Numerals
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Sigma1Preservativity
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.SlashTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.StandardProvability

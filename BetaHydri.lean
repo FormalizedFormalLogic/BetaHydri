@@ -136,6 +136,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.Interpret
 public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.OfPropositional
 public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.Sigma1
 public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.SolovayFunction
+public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.SolovayFunction.Boxed
 public import BetaHydri.IntuitionisticProvabilityLogic.BoxTranslation
 public import BetaHydri.IntuitionisticProvabilityLogic.Formula
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Basic

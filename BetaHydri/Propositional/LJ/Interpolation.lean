@@ -22,12 +22,7 @@ namespace LJ
 open Derivation
 
 attribute [local grind =] Multiset.subset_iff Multiset.mem_add Multiset.mem_atom_iff
-  Multiset.add_bind
-
-@[local simp, local grind =]
-private lemma atom_bind {β : Type*} (a : α) (f : α → Multiset β) :
-    (⦃a⦄ : Multiset α).bind f = f a := by
-  simp [Multiset.atom_eq_singleton]
+  Multiset.add_bind Multiset.atom_eq_singleton Multiset.singleton_bind
 
 /-- `F` is an interpolant of the sequent `Γ + Δ ⊢ C` split into `Γ` and `Δ`, `C`. -/
 structure IsInterpolant (Γ Δ : Sequent α) (C F : Formula α) : Prop where

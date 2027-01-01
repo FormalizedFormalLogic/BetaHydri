@@ -1,5 +1,6 @@
 module
 
+public import BetaHydri.FirstOrder.LJ.Theory
 public import BetaHydri.FirstOrder.LJ.ToClassical
 public import BetaHydri.FirstOrder.Tarski.Intuitionistic
 public import Foundation.FirstOrder.LJ.GoedelGentzen
@@ -25,7 +26,7 @@ lemma Semiformula.doubleNegation_allClosure {L : Language} {ξ : Type*} {k : ℕ
   | zero => simp
   | succ k ih => simp [allClosure_succ, ih]
 
-variable {L : Language} [L.DecidableEq] {T : Theory L} {σ : Sentence L}
+variable {L : Language} [L.DecidableEq] {T : Theory L} {T' : Theoryᵢ L} {σ : Sentence L}
 
 open LJ.Derivation
 
@@ -66,6 +67,25 @@ theorem Theory.provable_iff_doubleNegation : T ⊢ σ ↔ T.doubleNegation ⊢ �
 @[grind =]
 theorem Theory.unprovable_falsum_iff_doubleNegation : T ⊬ ⊥ ↔ T.doubleNegation ⊬ ⊥ := by
   simpa using (Theory.provable_iff_doubleNegation (T := T) (σ := ⊥)).not
+
+/-- The negative translation of an implication is interderivable with the implication of the
+negative translations. -/
+@[grind =]
+lemma Theoryᵢ.Derivable.doubleNegation_imply_iff {Γ : LJ.Sequent L} {φ ψ : Proposition L} :
+    Γ ⊢ᴵ[T'] some (φ 🡒 ψ)ᴺ ↔ Γ ⊢ᴵ[T'] some (φᴺ 🡒 ψᴺ) := by
+  rw [Semiformula.doubleNegation_imply]
+  constructor
+  · intro h
+    apply Derivable.imply_intro
+    apply Derivable.trans_lj _ (dneOfNegative (Semiformula.doubleNegation_isNegative ψ))
+    apply Derivable.imply_intro
+    apply (h.of_subset fun _ h ↦ by simp [h]).mp
+    apply Derivable.and_intro _ (.assumption _ _)
+    exact (Derivable.of_mem (by simp)).trans_lj (negDoubleNegation' φ).2
+  · intro h
+    apply Derivable.imply_intro
+    have hA : Γ + ⦃∼(∼φ)ᴺ ⋏ ∼ψᴺ⦄ ⊢ᴵ[T'] some (∼(∼φ)ᴺ ⋏ ∼ψᴺ) := .assumption _ _
+    exact hA.and_right.mp <| (h.weaken _).mp <| hA.and_left.trans_lj (negDoubleNegation' φ).1
 
 omit [L.DecidableEq] in
 /-- A theory proves every theorem of a theory whose axioms it proves. -/
@@ -118,12 +138,7 @@ theorem provable_iff_doubleNegation_of_models {L : Language.{u}} [L.DecidableEq]
     apply Theory.Proof.small_complete
     apply consequence_iff.mpr
     intro M _ _ hM
-    have hU' := Theoryᵢ.models_toClassical_iff.mp <| (hT M).mp hM
-    have := LJ.Derivation.sound_tarski b.derivation (fun _ ↦ Classical.arbitrary M)
-      fun φ hφ ↦ by
-        obtain ⟨π, hπ, rfl⟩ := Multiset.mem_map.mp hφ
-        simpa [Matrix.empty_eq] using hU' π (b.axioms_mem π hπ)
-    simpa [Matrix.empty_eq] using this
+    simpa using Theoryᵢ.models_toClassical_of_provable ⟨b⟩ ((hT M).mp hM)
 
 theorem unprovable_falsum_iff_of_models {L : Language.{u}} [L.DecidableEq] {T : Theory L}
     {U : Theoryᵢ L} (hU : ∀ π ∈ U, U ⊢ (πᶜ)ᴺ)

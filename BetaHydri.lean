@@ -20,6 +20,7 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionisti
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Proof.Coding
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Theory
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Language
+public import BetaHydri.FirstOrder.Arithmetic.HA.Admissible
 public import BetaHydri.FirstOrder.Arithmetic.HA.Basic
 public import BetaHydri.FirstOrder.Arithmetic.HA.BoundedQuantifier
 public import BetaHydri.FirstOrder.Arithmetic.HA.Conservativity
@@ -36,6 +37,7 @@ public import BetaHydri.FirstOrder.Arithmetic.HA.Propositional
 public import BetaHydri.FirstOrder.Arithmetic.HA.Sigma1
 public import BetaHydri.FirstOrder.Arithmetic.HA.Slash
 public import BetaHydri.FirstOrder.Arithmetic.HA.Substitution
+public import BetaHydri.FirstOrder.Arithmetic.HA.VisserRule
 public import BetaHydri.FirstOrder.Arithmetic.Schemata
 public import BetaHydri.FirstOrder.Arithmetic.WitnessComparison
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Basic

@@ -130,6 +130,10 @@ namespace glue
 
 variable {K r} {hr : ∀ i x, r i ≼ x} {ξ : Type*} {n : ℕ} {i : ι}
 
+lemma eq_none_or_exists_rel : ∀ z : (glue K r hr).World, z = none ∨ ∃ i, some ⟨i, r i⟩ ≼ z
+  | none => .inl rfl
+  | some ⟨i, x⟩ => .inr ⟨i, .lift (hr i x)⟩
+
 @[simp]
 lemma val_apply (x : (K i).World) (bv : Fin n → (glue K r hr).Carrier)
     (fv : ξ → (glue K r hr).Carrier) (t : ArithmeticSemiterm ξ n) :

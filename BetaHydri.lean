@@ -92,6 +92,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Completeness
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Kripke
 public import BetaHydri.Propositional.Formula.Atoms
+public import BetaHydri.Propositional.Formula.NNIL
 public import BetaHydri.Propositional.Interpret
 public import BetaHydri.Propositional.Kripke.Basic
 public import BetaHydri.Propositional.Kripke.Completeness
@@ -102,4 +103,5 @@ public import BetaHydri.Propositional.LJ.Basic
 public import BetaHydri.Propositional.LJ.Interpolation
 public import BetaHydri.Propositional.Lindenbaum
 public import BetaHydri.Propositional.NegativeTranslation
+public import BetaHydri.Propositional.SigmaRelation
 public import BetaHydri.ProvabilityLogic.Arithmetic.UniformSolovaySentences

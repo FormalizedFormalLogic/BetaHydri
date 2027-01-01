@@ -586,6 +586,83 @@ theorem exists_provable_subst_numeral_of_provable_exs {φ : Semisentenceᵢ ℒ�
     ∃ n : ℕ, 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ⊢ φ/[↑n] :=
   Theoryᵢ.exists_provable_subst_numeral_of_slash_axioms Set.subset_union_left slash_axioms h
 
+/-! ### Harrop hypotheses -/
+
+section
+
+variable {Γ : ArithmeticTheoryᵢ} (hΓ : ∀ σ ∈ Γ, σ.IsHarrop)
+
+include hΓ
+
+private lemma slash_axioms_of_isHarrop (hc : 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ∪ Γ ⊬ ⊥) :
+    ∀ σ ∈ 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ∪ Γ,
+      (𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ∪ Γ) ∣[![]|Empty.elim] σ := by
+  have h₁ : 𝗶𝗣𝗔⁻ ⊆ 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ∪ Γ :=
+    Set.subset_union_left.trans Set.subset_union_left
+  have h₂ : InductionSchemeᵢ ℒₒᵣ D ⊆ 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ∪ Γ :=
+    fun _ h ↦ .inl (.inr h)
+  rintro σ ((hσ | hσ) | hσ)
+  · exact Theoryᵢ.slash_of_mem_iPeanoMinus h₁ hc hσ
+  · exact Theoryᵢ.slash_of_mem_inductionScheme h₁ h₂ hσ
+  · exact Theoryᵢ.slash_of_isHarrop hc (hΓ σ hσ) <| by
+      simpa using Entailment.by_axm (𝓢 := 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ∪ Γ)
+        (Set.mem_union_right _ hσ)
+
+/-- The disjunction property of `𝗶𝗣𝗔⁻` with an induction scheme under Harrop hypotheses. -/
+theorem provable_or_of_isHarrop {φ ψ : Sentenceᵢ ℒₒᵣ}
+    (h : 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ∪ Γ ⊢ φ ⋎ ψ) :
+    𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ∪ Γ ⊢ φ ∨ 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ∪ Γ ⊢ ψ :=
+  Theoryᵢ.provable_or_of_slash_axioms (Set.subset_union_left.trans Set.subset_union_left)
+    (slash_axioms_of_isHarrop hΓ) h
+
+/-- The existence property of `𝗶𝗣𝗔⁻` with an induction scheme under Harrop hypotheses. -/
+theorem exists_provable_subst_numeral_of_isHarrop {φ : Semisentenceᵢ ℒₒᵣ 1}
+    (h : 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ∪ Γ ⊢ ∃¹ φ) :
+    ∃ n : ℕ, 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ∪ Γ ⊢ φ/[↑n] :=
+  Theoryᵢ.exists_provable_subst_numeral_of_slash_axioms
+    (Set.subset_union_left.trans Set.subset_union_left) (slash_axioms_of_isHarrop hΓ) h
+
+end
+
+section
+
+variable {σ : Sentenceᵢ ℒₒᵣ} (hσ : σ.IsHarrop)
+
+include hσ
+
+/-- The disjunction property of `𝗶𝗣𝗔⁻` with an induction scheme under a Harrop hypothesis. -/
+theorem provable_imp_or_of_isHarrop {φ ψ : Sentenceᵢ ℒₒᵣ}
+    (h : 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ⊢ σ 🡒 φ ⋎ ψ) :
+    𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ⊢ σ 🡒 φ ∨ 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ⊢ σ 🡒 ψ := by
+  have hΓ : ∀ τ ∈ ({σ} : ArithmeticTheoryᵢ), τ.IsHarrop := by simpa
+  have e : adjoin σ (𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D) = 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ∪ {σ} :=
+    Set.union_singleton.symm
+  have h₁ : 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ∪ {σ} ⊢ φ ⋎ ψ := e ▸ Entailment.Deduction.inv h
+  exact (provable_or_of_isHarrop hΓ h₁).imp
+    (fun h ↦ Entailment.deduction (e ▸ h))
+    (fun h ↦ Entailment.deduction (e ▸ h))
+
+/-- The existence property of `𝗶𝗣𝗔⁻` with an induction scheme under a Harrop hypothesis. -/
+theorem exists_provable_imp_subst_numeral_of_isHarrop {φ : Semisentenceᵢ ℒₒᵣ 1}
+    (h : 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ⊢ σ 🡒 ∃¹ φ) :
+    ∃ n : ℕ, 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ⊢ σ 🡒 φ/[↑n] := by
+  have hΓ : ∀ τ ∈ ({σ} : ArithmeticTheoryᵢ), τ.IsHarrop := by simpa
+  have e : adjoin σ (𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D) = 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ∪ {σ} :=
+    Set.union_singleton.symm
+  have h₁ : 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ∪ {σ} ⊢ ∃¹ φ := e ▸ Entailment.Deduction.inv h
+  exact (exists_provable_subst_numeral_of_isHarrop hΓ h₁).imp
+    fun _ h ↦ Entailment.deduction (e ▸ h)
+
+/-- The independence of premise rule of `𝗶𝗣𝗔⁻` with an induction scheme, for a Harrop premise. -/
+theorem provable_exs_imp_of_isHarrop {φ : Semisentenceᵢ ℒₒᵣ 1}
+    (h : 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ⊢ σ 🡒 ∃¹ φ) :
+    𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ⊢ ∃¹ ((σ/[] : Semisentenceᵢ ℒₒᵣ 1) 🡒 φ) := by
+  obtain ⟨n, hn⟩ := exists_provable_imp_subst_numeral_of_isHarrop hσ h
+  apply Theoryᵢ.provable_exs_of_provable_subst ↑n
+  simpa [Rewriting.subst, ← TransitiveRewriting.comp_app, Rew.subst_comp_subst] using hn
+
+end
+
 end Arithmetic
 
 namespace Arithmetic.HeytingArithmetic
@@ -604,7 +681,7 @@ theorem exists_provable_subst_numeral_of_provable_exs {φ : Semisentenceᵢ ℒ�
     (h : 𝗛𝗔 ⊢ ∃¹ φ) : ∃ n : ℕ, 𝗛𝗔 ⊢ φ/[↑n] :=
   Arithmetic.exists_provable_subst_numeral_of_provable_exs h
 
-/-! ## Harrop hypotheses -/
+/-! ### Harrop hypotheses -/
 
 section
 
@@ -612,30 +689,17 @@ variable {Γ : ArithmeticTheoryᵢ} (hΓ : ∀ σ ∈ Γ, σ.IsHarrop)
 
 include hΓ
 
-private lemma slash_axioms_of_isHarrop (hc : 𝗛𝗔 ∪ Γ ⊬ ⊥) :
-    ∀ σ ∈ 𝗛𝗔 ∪ Γ, (𝗛𝗔 ∪ Γ) ∣[![]|Empty.elim] σ := by
-  have h₁ : 𝗶𝗣𝗔⁻ ⊆ 𝗛𝗔 ∪ Γ := Set.subset_union_left.trans Set.subset_union_left
-  have h₂ : InductionSchemeᵢ ℒₒᵣ (fun _ ↦ True) ⊆ 𝗛𝗔 ∪ Γ := fun _ h ↦ .inl (.inr h)
-  rintro σ ((hσ | hσ) | hσ)
-  · exact Theoryᵢ.slash_of_mem_iPeanoMinus h₁ hc hσ
-  · exact Theoryᵢ.slash_of_mem_inductionScheme h₁ h₂ hσ
-  · exact Theoryᵢ.slash_of_isHarrop hc (hΓ σ hσ) <| by
-      simpa using Entailment.by_axm (𝓢 := 𝗛𝗔 ∪ Γ) (Set.mem_union_right _ hσ)
-
 /-- The disjunction property of `𝗛𝗔` under Harrop hypotheses.
 - [TvD88] -/
 theorem provable_or_of_isHarrop {φ ψ : Sentenceᵢ ℒₒᵣ} (h : 𝗛𝗔 ∪ Γ ⊢ φ ⋎ ψ) :
     𝗛𝗔 ∪ Γ ⊢ φ ∨ 𝗛𝗔 ∪ Γ ⊢ ψ :=
-  Theoryᵢ.provable_or_of_slash_axioms (Set.subset_union_left.trans Set.subset_union_left)
-    (slash_axioms_of_isHarrop hΓ) h
+  Arithmetic.provable_or_of_isHarrop hΓ h
 
 /-- The existence property of `𝗛𝗔` under Harrop hypotheses.
 - [TvD88] -/
 theorem exists_provable_subst_numeral_of_isHarrop {φ : Semisentenceᵢ ℒₒᵣ 1}
     (h : 𝗛𝗔 ∪ Γ ⊢ ∃¹ φ) : ∃ n : ℕ, 𝗛𝗔 ∪ Γ ⊢ φ/[↑n] :=
-  Theoryᵢ.exists_provable_subst_numeral_of_slash_axioms
-    (Set.subset_union_left.trans Set.subset_union_left)
-    (slash_axioms_of_isHarrop hΓ) h
+  Arithmetic.exists_provable_subst_numeral_of_isHarrop hΓ h
 
 end
 
@@ -648,31 +712,20 @@ include hσ
 /-- The disjunction property of `𝗛𝗔` under a Harrop hypothesis.
 - [TvD88] -/
 theorem provable_imp_or_of_isHarrop {φ ψ : Sentenceᵢ ℒₒᵣ} (h : 𝗛𝗔 ⊢ σ 🡒 φ ⋎ ψ) :
-    𝗛𝗔 ⊢ σ 🡒 φ ∨ 𝗛𝗔 ⊢ σ 🡒 ψ := by
-  have hΓ : ∀ τ ∈ ({σ} : ArithmeticTheoryᵢ), τ.IsHarrop := by simpa
-  have e : adjoin σ 𝗛𝗔 = 𝗛𝗔 ∪ {σ} := Set.union_singleton.symm
-  have h₁ : 𝗛𝗔 ∪ {σ} ⊢ φ ⋎ ψ := e ▸ Entailment.Deduction.inv h
-  exact (provable_or_of_isHarrop hΓ h₁).imp
-    (fun h ↦ Entailment.deduction (e ▸ h))
-    (fun h ↦ Entailment.deduction (e ▸ h))
+    𝗛𝗔 ⊢ σ 🡒 φ ∨ 𝗛𝗔 ⊢ σ 🡒 ψ :=
+  Arithmetic.provable_imp_or_of_isHarrop hσ h
 
 /-- The existence property of `𝗛𝗔` under a Harrop hypothesis.
 - [TvD88] -/
 theorem exists_provable_imp_subst_numeral_of_isHarrop {φ : Semisentenceᵢ ℒₒᵣ 1}
-    (h : 𝗛𝗔 ⊢ σ 🡒 ∃¹ φ) : ∃ n : ℕ, 𝗛𝗔 ⊢ σ 🡒 φ/[↑n] := by
-  have hΓ : ∀ τ ∈ ({σ} : ArithmeticTheoryᵢ), τ.IsHarrop := by simpa
-  have e : adjoin σ 𝗛𝗔 = 𝗛𝗔 ∪ {σ} := Set.union_singleton.symm
-  have h₁ : 𝗛𝗔 ∪ {σ} ⊢ ∃¹ φ := e ▸ Entailment.Deduction.inv h
-  exact (exists_provable_subst_numeral_of_isHarrop hΓ h₁).imp
-    fun _ h ↦ Entailment.deduction (e ▸ h)
+    (h : 𝗛𝗔 ⊢ σ 🡒 ∃¹ φ) : ∃ n : ℕ, 𝗛𝗔 ⊢ σ 🡒 φ/[↑n] :=
+  Arithmetic.exists_provable_imp_subst_numeral_of_isHarrop hσ h
 
 /-- The independence of premise rule of `𝗛𝗔`, for a Harrop premise such as a negation.
 - [TvD88] -/
 theorem provable_exs_imp_of_isHarrop {φ : Semisentenceᵢ ℒₒᵣ 1} (h : 𝗛𝗔 ⊢ σ 🡒 ∃¹ φ) :
-    𝗛𝗔 ⊢ ∃¹ ((σ/[] : Semisentenceᵢ ℒₒᵣ 1) 🡒 φ) := by
-  obtain ⟨n, hn⟩ := exists_provable_imp_subst_numeral_of_isHarrop hσ h
-  apply Theoryᵢ.provable_exs_of_provable_subst ↑n
-  simpa [Rewriting.subst, ← TransitiveRewriting.comp_app, Rew.subst_comp_subst] using hn
+    𝗛𝗔 ⊢ ∃¹ ((σ/[] : Semisentenceᵢ ℒₒᵣ 1) 🡒 φ) :=
+  Arithmetic.provable_exs_imp_of_isHarrop hσ h
 
 end
 

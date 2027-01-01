@@ -11,9 +11,14 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityConditio
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.NumeralInstance
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.VecTerm
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FefermanDerivability
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FefermanEquivalence
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FefermanProvability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedDeduction
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedSlash.Basic
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedSlash.HeytingArithmetic
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedSlash.InductionAxiom
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Friedman
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.InductionAxiom
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.NegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Sigma1Preservativity
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.SlashTranslation
@@ -33,6 +38,7 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionisti
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Proof.Coding
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Proof.Depth
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Proof.FvSubst
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.SlashTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Theory
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Language
 public import BetaHydri.FirstOrder.Arithmetic.HA.Basic

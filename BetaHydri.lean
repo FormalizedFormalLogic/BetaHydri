@@ -23,6 +23,7 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.NegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Coded
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Evaluation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Intuitionistic
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Reflection
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Step
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Substitution
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PredicateSubstitution
@@ -51,6 +52,7 @@ public import BetaHydri.FirstOrder.Arithmetic.HA.Basic
 public import BetaHydri.FirstOrder.Arithmetic.HA.BoundedQuantifier
 public import BetaHydri.FirstOrder.Arithmetic.HA.Conservativity
 public import BetaHydri.FirstOrder.Arithmetic.HA.Decidable
+public import BetaHydri.FirstOrder.Arithmetic.HA.DepthReflection
 public import BetaHydri.FirstOrder.Arithmetic.HA.FixedPoint
 public import BetaHydri.FirstOrder.Arithmetic.HA.Friedman
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke

@@ -124,16 +124,22 @@ private lemma exists_witness_comparison_pair (T : ArithmeticTheoryᵢ) [𝗛𝗔
         simpa [hα, hβ] using witnessLE_or_witnessLT (hP V _) (hP V _) h
     exact C_trans h <| CA_of_C_of_C (C_trans (K_right eσ) or₁) (C_trans (K_right eτ) or₂)
 
-/-- If `T ⊬ □ ⊥`, then `T ⊬ □ (σ ⋎ τ) 🡒 □ σ ⋎ □ τ` for some sentences `σ` and `τ`.
+/-- `T ⊬ □ (σ ⋎ τ) 🡒 □ σ ⋎ □ τ` for some sentences `σ` and `τ` if and only if `T ⊬ □ ⊥`.
 
 - [Vis02]
 -/
-theorem Theoryᵢ.exists_unprovable_formalized_disjunction (T : ArithmeticTheoryᵢ) [𝗛𝗔 ⪯ T]
-    [T.Presentation 𝚺 1] (h : T ⊬ T.standardProvability ⊥) :
-    ∃ σ τ : Sentenceᵢ ℒₒᵣ, T ⊬ T.standardProvability (σ ⋎ τ) 🡒
-      T.standardProvability σ ⋎ T.standardProvability τ := by
-  obtain ⟨σ, τ, _, _, hστ, hτσ, hn, hor⟩ := exists_witness_comparison_pair T
-  exact ⟨σ, τ, Provabilityᵢ.unprovable_formalized_disjunction hστ hτσ hn hor h⟩
+theorem Theoryᵢ.exists_unprovable_formalized_disjunction_iff (T : ArithmeticTheoryᵢ) [𝗛𝗔 ⪯ T]
+    [T.Presentation 𝚺 1] :
+    (∃ σ τ : Sentenceᵢ ℒₒᵣ, T ⊬ T.standardProvability (σ ⋎ τ) 🡒
+      T.standardProvability σ ⋎ T.standardProvability τ) ↔ T ⊬ T.standardProvability ⊥ := by
+  constructor
+  · rintro ⟨σ, τ, h⟩ hb
+    have h₁ : T ⊢ T.standardProvability ⊥ 🡒 T.standardProvability σ :=
+      WeakerThan.pbl (𝓢 := 𝗛𝗔) <| Provabilityᵢ.mono efq
+    exact h <| C_of_conseq <| or₁ ⨀ (h₁ ⨀ hb)
+  · intro h
+    obtain ⟨σ, τ, _, _, hστ, hτσ, hn, hor⟩ := exists_witness_comparison_pair T
+    exact ⟨σ, τ, Provabilityᵢ.unprovable_formalized_disjunction hστ hτσ hn hor h⟩
 
 /-- `𝗛𝗔` does not prove the formalized disjunction property of its provability predicate.
 
@@ -144,7 +150,7 @@ theorem Theoryᵢ.exists_unprovable_formalized_disjunction (T : ArithmeticTheory
 theorem Arithmetic.HeytingArithmetic.exists_unprovable_formalized_disjunction :
     ∃ σ τ : Sentenceᵢ ℒₒᵣ, 𝗛𝗔 ⊬ 𝗛𝗔.standardProvability (σ ⋎ τ) 🡒
       𝗛𝗔.standardProvability σ ⋎ 𝗛𝗔.standardProvability τ := by
-  apply Theoryᵢ.exists_unprovable_formalized_disjunction
+  apply (Theoryᵢ.exists_unprovable_formalized_disjunction_iff 𝗛𝗔).mpr
   by_contra h
   exact inconsistent_unprovable <| dni' h
 

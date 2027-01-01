@@ -1,6 +1,6 @@
 module
 
-public import BetaHydri.FirstOrder.Arithmetic.HA.Realizability.Basic
+public import BetaHydri.FirstOrder.Arithmetic.HA.Realizability.Soundness
 
 /-!
 # `𝐪`-realizability and Church's rule for `𝗛𝗔`

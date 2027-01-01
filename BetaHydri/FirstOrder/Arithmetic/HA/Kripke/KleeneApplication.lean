@@ -88,10 +88,6 @@ noncomputable def recGraph : 𝚺ᴬ₁.Semisentence 3 := .mkSigma “n q u. ∃
 /-- Primitive recursion: the index of the function with the graph `recGraph`. -/
 noncomputable def primrec : ℕ := kleeneRecursionIndex recGraph
 
-/-- A search for `u` with `χ(a, b, u)`, where `a` and `b` are the values of `e₁` and `e₂`. -/
-noncomputable def search (χ : 𝚺ᴬ₁.Semisentence 3) : ℕ := kleeneIndex <|
-  .mkSigma “z u. ∃ a b, !(kleeneAppAt e₁).val z a ∧ !(kleeneAppAt e₂).val z b ∧ !χ.val a b u”
-
 end KleeneIndex
 
 end Arithmetic
@@ -151,8 +147,6 @@ def IsZero (x : K.World) (a : K.Carrier) : Prop := K.Holds x “z. z = 0” ![a]
 def IsPositive (x : K.World) (a : K.Carrier) : Prop := K.Holds x “z. ¬z = 0” ![a]
 
 def IsSucc (x : K.World) (b a : K.Carrier) : Prop := K.Holds x “b a. b = a + 1” ![b, a]
-
-def IsLess (x : K.World) (a b : K.Carrier) : Prop := K.Holds x “a b. a < b” ![a, b]
 
 /-- Forcing of the intuitionistic reading of a formula in binder notation. The full simp set does
 not terminate here. -/
@@ -510,83 +504,7 @@ lemma computes_primrec_succ (hp : K.IsPair x p a s) (hq : K.IsPair x q p c)
         exact ⟨hp.2, hq.2, hq'.2, hc.2, hw.2, hv.2, hu.2⟩)).subst
   rwa [val_cons, val_cons, val_nil] at h
 
-private lemma exists_computes_search {φ : ArithmeticSemisentence 2} {χ : 𝚺ᴬ₁.Semisentence 3}
-    (h : ∀ (M : Type) [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] (a b : M),
-      M ⊧/![a, b] φ → ∃ u, M ⊧/![a, b, u] χ.val)
-    (h₁ : K.Computes x e₁ z a) (h₂ : K.Computes x e₂ z b) (h₃ : K.Holds x φ ![a, b]) :
-    ∃ u, K.Computes x (search e₁ e₂ χ) z u ∧ x ⊩[![a, b, u]|Empty.elim] χ.valⁱ := by
-  have hM (M : Type) [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] (z a b : M)
-      (h₁ : KleeneApp (e₁ : M) z a) (h₂ : KleeneApp (e₂ : M) z b) (h₃ : M ⊧/![a, b] φ) :
-      ∃ u, KleeneApp (search e₁ e₂ χ : M) z u ∧ M ⊧/![a, b, u] χ.val := by
-    obtain ⟨u, hu⟩ := h M a b h₃
-    obtain ⟨u, hu⟩ : ∃ u, KleeneApp (search e₁ e₂ χ : M) z u :=
-      exists_kleeneApp_kleeneIndex_iff.mpr ⟨u, by simpa using ⟨a, h₁, b, h₂, hu⟩⟩
-    obtain ⟨a', h₁', b', h₂', h⟩ := by simpa using hu.of_kleeneIndex
-    obtain rfl := h₁.functional h₁'
-    obtain rfl := h₂.functional h₂'
-    exact ⟨u, hu, h⟩
-  generalize search e₁ e₂ χ = e at hM
-  have h := (Holds.of_models (x := x) (bv := ![z, a, b])
-    (φ := “z a b. !(kleeneAppAt e₁).val z a ∧ !(kleeneAppAt e₂).val z b ∧ !φ a b”)
-    (ψ := “z a b. ∃ u, !(kleeneAppAt e).val z u ∧ !χ.val a b u”)
-    hK (by simp) (fun M _ _ v ↦ by simpa using hM M (v 0) (v 1) (v 2)) (by
-      constructor
-      · exact forall_mem₃ h₁.mem_left h₁.mem_right h₂.mem_right
-      · simp_forces
-        exact ⟨h₁.2, h₂.2, h₃.2⟩)).2
-  simp_forces at h
-  obtain ⟨u, hu, h₄, h₅⟩ := h
-  exact ⟨u, ⟨forall_mem₂ h₁.mem_left hu, h₄⟩, h₅⟩
-
 end
-
-/-- An index that decides which disjunct of `χ₁(a, b) ∨ χ₂(a, b)` holds. -/
-lemma exists_decision (χ₁ χ₂ : 𝚺ᴬ₁.Semisentence 2) (e₁ e₂ : ℕ) :
-    ∃ e, ∀ {K : Kripke.Structure ℒₒᵣ}, K ⊧* 𝗛𝗔 → ∀ {x : K.World} {z a b},
-      K.Computes x e₁ z a → K.Computes x e₂ z b →
-        K.Holds x χ₁.val ![a, b] ∨ K.Holds x χ₂.val ![a, b] →
-          ∃ c, K.Computes x e z c ∧ (K.IsZero x c ∧ K.Holds x χ₁.val ![a, b] ∨
-            K.IsPositive x c ∧ K.Holds x χ₂.val ![a, b]) := by
-  let χ : 𝚺ᴬ₁.Semisentence 3 := .mkSigma
-    “a b c. (!(“z. z = 0”) c ∧ !χ₁.val a b) ∨ (!(“z. ¬z = 0”) c ∧ !χ₂.val a b)”
-  have hχ (M : Type) [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] (a b : M)
-      (h : M ⊧/![a, b] (χ₁.val ⋎ χ₂.val)) : ∃ c, M ⊧/![a, b, c] χ.val := by
-    replace h : M ⊧/![a, b] χ₁.val ∨ M ⊧/![a, b] χ₂.val := by simpa using h
-    rcases h with h | h
-    · exact ⟨0, by simpa [χ] using h⟩
-    · exact ⟨1, by simpa [χ] using h⟩
-  use search e₁ e₂ χ
-  intro K hK x z a b h₁ h₂ h
-  have hm := forall_mem₂ h₁.mem_right h₂.mem_right
-  obtain ⟨c, h₃, h⟩ := exists_computes_search hK hχ h₁ h₂ ⟨hm, h.imp And.right And.right⟩
-  have hc : ∀ i, ![c] i ∈ K.Domain x := by simpa using h₃.mem_right
-  simp only [χ] at h
-  simp_forces at h
-  exact ⟨c, h₃, h.imp (fun h ↦ ⟨⟨hc, h.1⟩, hm, h.2⟩) fun h ↦ ⟨⟨hc, h.1⟩, hm, h.2⟩⟩
-
-/-- An index of the subtraction `b - a`. -/
-lemma exists_sub (e₁ e₂ : ℕ) : ∃ e, ∀ {K : Kripke.Structure ℒₒᵣ}, K ⊧* 𝗛𝗔 →
-    ∀ {x : K.World} {z a b}, K.Computes x e₁ z a → K.Computes x e₂ z b → K.IsLess x a b →
-      ∃ u c v d w, K.Computes x e z u ∧ K.IsPair x u c v ∧ K.IsPair x v d w ∧
-        K.Holds x “a b c. c < b + 1” ![a, b, c] ∧ K.Holds x “a b c. a + c = b” ![a, b, c] := by
-  let χ : 𝚺ᴬ₁.Semisentence 3 := .mkSigma “a b u. ∃ c v d w, !pairDef.val u c v ∧
-    !pairDef.val v d w ∧ !(“a b c. c < b + 1”) a b c ∧ !(“a b c. a + c = b”) a b c”
-  have hχ (M : Type) [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] (a b : M)
-      (h : M ⊧/![a, b] (“a b. a < b” : ArithmeticSemisentence 2)) : ∃ u, M ⊧/![a, b, u] χ.val := by
-    replace h : a < b := by simpa using h
-    obtain ⟨c, rfl⟩ := exists_add_of_le h.le
-    simp [χ]
-  use search e₁ e₂ χ
-  intro K hK x z a b h₁ h₂ h₃
-  have ha := h₁.mem_right
-  have hb := h₂.mem_right
-  obtain ⟨u, h₄, h⟩ := exists_computes_search hK hχ h₁ h₂ h₃
-  simp only [χ] at h
-  simp_forces at h
-  obtain ⟨c, hc, v, hv, d, hd, w, hw, h₅, h₆, h₇, h₈⟩ := h
-  have hm : ∀ i, ![a, b, c] i ∈ K.Domain x := forall_mem₃ ha hb hc
-  exact ⟨u, c, v, d, w, h₄, ⟨forall_mem₃ h₄.mem_right hc hv, h₅⟩,
-    ⟨forall_mem₃ hv hd hw, h₆⟩, ⟨hm, h₇⟩, ⟨hm, h₈⟩⟩
 
 lemma val_numeral {ξ : Type*} {m : ℕ} {bv : Fin m → K.Carrier} {fv : ξ → K.Carrier} :
     K.val x bv fv ↑e = K.val x ![] Empty.elim ↑e := by

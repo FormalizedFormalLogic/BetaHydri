@@ -1,6 +1,7 @@
 module -- shake: keep-all -- deprecated_module: ignore
 
 public import BetaHydri.FirstOrder.Arithmetic.Basic
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.CodedDepthDerivabilityAt
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.CodedProvabilityAt
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Definability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DepthDerivability
@@ -12,6 +13,7 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityConditio
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.EquationalTheory
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.NumeralInstance
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.VecTerm
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityRelation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FefermanDerivability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FefermanProvability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedDeduction

@@ -29,19 +29,6 @@ def atoms : Formula α → Multiset α
 @[simp, grind =] lemma atoms_neg : (∼A).atoms = A.atoms := add_zero _
 @[simp, grind =] lemma atoms_top : (⊤ : Formula α).atoms = 0 := add_zero _
 
-section
-
-variable {β : Type*} {s t : Substitution α β}
-
-lemma subst_congr (h : ∀ a ∈ A.atoms, s a = t a) : A⟦s⟧ = A⟦t⟧ := by
-  induction A <;> simp_all
-
-@[simp, grind =]
-lemma atoms_subst : (A⟦s⟧).atoms = A.atoms.bind fun a ↦ (s a).atoms := by
-  induction A <;> simp_all [Multiset.atom_eq_singleton]
-
-end
-
 @[simp, grind =]
 lemma mem_atoms_conj₂ : a ∈ (⋀l).atoms ↔ ∃ A ∈ l, a ∈ A.atoms := by
   induction l using List.induction_with_singleton with
@@ -59,6 +46,19 @@ lemma mem_atoms_disj₂ : a ∈ (⋁l).atoms ↔ ∃ A ∈ l, a ∈ A.atoms := b
     simp
   | hsingle => simp
   | hcons A l h ih => simp [List.disj₂_cons_nonempty h, ih]
+
+section
+
+variable {β : Type*} {s t : Substitution α β}
+
+lemma subst_congr (h : ∀ a ∈ A.atoms, s a = t a) : A⟦s⟧ = A⟦t⟧ := by
+  induction A <;> simp_all
+
+@[simp, grind =]
+lemma atoms_subst : (A⟦s⟧).atoms = A.atoms.bind fun a ↦ (s a).atoms := by
+  induction A <;> simp_all [Multiset.atom_eq_singleton]
+
+end
 
 /-- The occurrences of propositional variables of polarity `s` in a formula, where `true` is
 positive. -/

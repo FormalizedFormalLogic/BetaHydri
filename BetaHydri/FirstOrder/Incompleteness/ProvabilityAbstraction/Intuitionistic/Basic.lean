@@ -218,9 +218,9 @@ theorem formalized_unprovable_unprovability : T₀ ⊢ 𝔅.con 🡒 ∼𝔅 (�
   have h₃ : T₀ ⊢ 𝔅 (∼𝔅 σ) 🡒 𝔅 (𝔅 σ) 🡒 𝔅 ⊥ := D2
   exact contra <| mdp₁ h₃ h₂
 
-/-- The formalized disjunction property of `σ` and `τ` is unprovable, provided that `T₀` proves
-that each of them implies the provability of the other, that they exclude each other, and that
-`𝔅 σ ⋎ 𝔅 τ` implies `σ ⋎ τ`. -/
+/-- If `T ⊬ 𝔅 ⊥`, the formalized disjunction property of `σ` and `τ` is unprovable in `T`, provided
+that `T₀` proves that each of them implies its own provability and that of the other, that they
+exclude each other, and that `𝔅 σ ⋎ 𝔅 τ` implies `σ ⋎ τ`. -/
 theorem unprovable_formalized_disjunction {σ τ : Sentenceᵢ L}
     [𝔅.FormalizedCompleteOn σ] [𝔅.FormalizedCompleteOn τ]
     (hστ : T₀ ⊢ σ 🡒 𝔅 τ) (hτσ : T₀ ⊢ τ 🡒 𝔅 σ) (hn : T₀ ⊢ ∼(σ ⋏ τ))

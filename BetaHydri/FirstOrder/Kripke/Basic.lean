@@ -243,9 +243,14 @@ lemma monotone {n} {bv : Fin n → K.Carrier} (hbv : ∀ i, bv i ∈ K.Domain x)
       monotone (Fin.cases (by simpa using ha) (by simpa using hbv)) hfv h hy⟩
 
 /-- A negative formula is stable under double negation. -/
-lemma of_not_not {n} {bv : Fin n → K.Carrier} {φ : Semiformulaᵢ L ξ n} (hφ : φ.IsNegative)
-    (hbv : ∀ i, bv i ∈ K.Domain x) (hfv : ∀ i, fv i ∈ K.Domain x) (h : x ⊩[bv|fv] (∼∼φ)) :
-    x ⊩[bv|fv] φ := by
+lemma not_not_iff {n} {bv : Fin n → K.Carrier} {φ : Semiformulaᵢ L ξ n} (hφ : φ.IsNegative)
+    (hbv : ∀ i, bv i ∈ K.Domain x) (hfv : ∀ i, fv i ∈ K.Domain x) :
+    x ⊩[bv|fv] (∼∼φ) ↔ x ⊩[bv|fv] φ := by
+  constructor
+  swap
+  · intro h y hy hn
+    exact hn y (K.rel_refl y) <| h.monotone hbv hfv hy
+  intro h
   induction hφ generalizing x with
   | falsum => exact h x (K.rel_refl x) fun _ _ ↦ by rintro ⟨⟩
   | and _ _ ihφ ihψ =>

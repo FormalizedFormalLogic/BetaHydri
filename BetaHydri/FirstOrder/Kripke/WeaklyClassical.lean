@@ -100,7 +100,7 @@ theorem forces_doubleNegation_iff_eval (hx : K.IsWeaklyClassical x) (φ : Semise
       have hbv : ∀ i, (a :> fun i ↦ (bv i : K.Carrier)) i ∈ K.Domain y :=
         Fin.cases (by simpa using ha) fun i ↦ by
           simpa using K.domain_monotone hy (bv i).property
-      apply Forces.of_not_not (Semiformula.doubleNegation_isNegative φ) hbv fun i ↦ i.elim
+      apply (Forces.not_not_iff (Semiformula.doubleNegation_isNegative φ) hbv fun i ↦ i.elim).mp
       intro z hz hnz
       exact hn z (K.rel_trans hy hz) ⟨a, K.domain_monotone hz ha, hnz⟩
   | hexs φ ih =>

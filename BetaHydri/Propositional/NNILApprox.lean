@@ -243,14 +243,21 @@ lemma nnilMeasure_lt_of_le_of_lt (h₁ : A.impIndex ≤ B.impIndex)
 lemma nnilMeasure_lt_of_impIndex_lt (h : A.impIndex < B.impIndex) :
     A.nnilMeasure < B.nnilMeasure := Prod.Lex.toLex_lt_toLex.mpr (.inl h)
 
+lemma impSubformulas_eq_filter :
+    A.impSubformulas = A.subformulas.filter fun B ↦ B.imp?.isSome := by
+  have h₁ (a : α) : (#a).imp? = none := rfl
+  have h₂ : (⊥ : Formula α).imp? = none := rfl
+  have h₃ (B C : Formula α) : (B ⋏ C).imp? = none := rfl
+  have h₄ (B C : Formula α) : (B ⋎ C).imp? = none := rfl
+  have h₅ (B C : Formula α) : (B 🡒 C).imp? = some (B, C) := rfl
+  induction A <;>
+    simp [subformulas, Finset.filter_union, Finset.filter_insert, Finset.filter_singleton, *]
+
 lemma impSubformulas_subset_of_mem (h : M ∈ A.impSubformulas) :
     M.impSubformulas ⊆ A.impSubformulas := by
-  induction A with
-  | atom => simp at h
-  | falsum => simp at h
-  | and => grind
-  | or => grind
-  | imp => grind
+  simp only [impSubformulas_eq_filter] at *
+  exact Finset.filter_subset_filter _ <|
+    FormulaFinset.SubformulaClosed.closed M (Finset.mem_filter.mp h).left
 
 lemma complexity_le_of_mem_impSubformulas (h : M ∈ A.impSubformulas) :
     M.complexity ≤ A.complexity := by
@@ -666,8 +673,7 @@ lemma nnilMeasure_disj₂_bracketReplace_conjuncts :
   intro E hE
   rcases List.mem_append.mp hE with hE | hE
   · obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hE
-    obtain ⟨G, hG, hp⟩ := List.mem_filterMap.mp hp
-    obtain rfl := imp?_eq_some.mp hp
+    have hG : p.1 🡒 p.2 ∈ B.conjuncts := by simpa using hp
     intro M hM
     apply Finset.mem_union_left
     exact mem_impSubformulas_conjuncts.mpr ⟨_, hG, by simp [hM]⟩
@@ -718,9 +724,7 @@ def nnilApprox : Formula α → Formula α
     · obtain ⟨_, hG, h⟩ := List.exists_of_findSome?_eq_some _hp
       obtain rfl := atom?_eq_some.mp h
       exact nnilMeasure_filter_conjuncts hG _h
-    · obtain ⟨G, hG, h⟩ := List.mem_filterMap.mp _hq
-      obtain rfl := imp?_eq_some.mp h
-      exact nnilMeasure_map_conjuncts hG
+    · exact nnilMeasure_map_conjuncts (by simpa using _hq)
     · exact nnilMeasure_disj₂_bracketReplace_conjuncts
 
 /-! ### The steps of the recursion in Kripke models -/
@@ -949,9 +953,7 @@ theorem atoms_nnilApprox_subset (A : Formula α) : (nnilApprox A).atoms ⊆ A.at
   | case10 B C _ _ _ _ ih₁ ih₂ =>
     have hX : ∀ q ∈ B.conjuncts.filterMap imp?, q.1 🡒 q.2 ∈ B.conjuncts := by
       intro q hq
-      obtain ⟨G, hG, e⟩ := List.mem_filterMap.mp hq
-      obtain rfl := imp?_eq_some.mp e
-      exact hG
+      simpa using hq
     have hB : ∀ G ∈ B.conjuncts, ∀ a ∈ G.atoms, a ∈ B.atoms :=
       fun G hG a ha ↦ Multiset.mem_of_subset (atoms_subset_of_mem_conjuncts hG) ha
     intro a h
@@ -1014,10 +1016,7 @@ lemma forces_of_forces_nnilApprox {κ : Type*} {K : Kripke.Model κ α} {x : K.W
     replace hQ := (forces_bracket_iff hy).mp <| forces_bracketReplace_iff_forces_bracket.mp hQ
     rcases List.mem_append.mp hE with hE | hE
     · obtain ⟨q, hq, rfl⟩ := List.mem_map.mp hE
-      have hq' : q.1 🡒 q.2 ∈ B.conjuncts := by
-        obtain ⟨G, hG, e⟩ := List.mem_filterMap.mp hq
-        obtain rfl := imp?_eq_some.mp e
-        exact hG
+      have hq' : q.1 🡒 q.2 ∈ B.conjuncts := by simpa using hq
       have hF : y ⊩ q.2 := hB _ hq' y (K.rel_refl y) hQ
       have hD := forces_conj₂.mp (h.left.mono Rxy) _ <|
         List.mem_map.mpr ⟨⟨q, hq⟩, List.mem_attach _ _, rfl⟩

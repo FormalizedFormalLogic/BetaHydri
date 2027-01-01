@@ -3,6 +3,7 @@ module
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.Leaves
 public import BetaHydri.FirstOrder.Incompleteness.ProvabilityAbstraction.ExactHeight
 public import BetaHydri.FirstOrder.Kripke.Soundness
+public import BetaHydri.Propositional.Admissible
 public import BetaHydri.Propositional.Kripke.Completeness
 public import BetaHydri.Propositional.Kripke.Interpret
 public import BetaHydri.Propositional.Kripke.Unprovable
@@ -18,6 +19,7 @@ single realization does this for all formulas at once.
 
 - [AB05]
 - [Tro73]
+- [Vis02]
 -/
 
 @[expose] public section
@@ -170,6 +172,13 @@ theorem forall_provable_interpret_iff {α : Type*} {A : Propositional.Formula α
 
 /-- de Jongh's theorem. -/
 alias deJongh := forall_provable_interpret_iff
+
+/-- A propositional rule admissible in `𝗛𝗔` is admissible in `𝐈𝐧𝐭`.
+
+- [Vis02] -/
+theorem int_admissible_of_admissible {α : Type*} {A B : Propositional.Formula α}
+    (h : 𝗛𝗔.Admissible A B) : (𝐈𝐧𝐭 : Propositional.Logic α).Admissible A B :=
+  h.int_admissible fun _ ↦ forall_provable_interpret_iff.mp
 
 /-- `𝗛𝗔` does not prove every instance of the distribution of an implication with a negated
 antecedent over disjunction.

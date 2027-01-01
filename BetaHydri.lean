@@ -1,14 +1,21 @@
 module -- shake: keep-all -- deprecated_module: ignore
 
 public import BetaHydri.FirstOrder.Arithmetic.Basic
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.BoxTranslation
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.CodedBoxTranslation
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.CodedProvabilityAt
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Definability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DepthDerivability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.D1
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.D2
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.D3
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.EquationalTheory
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.NumeralInstance
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.VecTerm
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FefermanDerivability
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FefermanEquivalence
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FefermanProvability
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedBoxTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedDeduction
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Friedman
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.InductionAxiom
@@ -26,6 +33,7 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionisti
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Functions
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.FvSubst
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.GödelGentzen
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.NumeralInstance
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.PredicateSubstitution
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Proof.Basic
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Proof.Closure
@@ -47,6 +55,7 @@ public import BetaHydri.FirstOrder.Arithmetic.HA.Lindenbaum
 public import BetaHydri.FirstOrder.Arithmetic.HA.Markov
 public import BetaHydri.FirstOrder.Arithmetic.HA.NegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.HA.Propositional
+public import BetaHydri.FirstOrder.Arithmetic.HA.SelfCompletion
 public import BetaHydri.FirstOrder.Arithmetic.HA.Sigma1
 public import BetaHydri.FirstOrder.Arithmetic.HA.Slash
 public import BetaHydri.FirstOrder.Arithmetic.HA.Substitution

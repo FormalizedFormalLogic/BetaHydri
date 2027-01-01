@@ -1,13 +1,14 @@
 module
 
+public import BetaHydri.IntuitionisticProvabilityLogic.ExcludedMiddle
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Unprovable
-public import BetaHydri.IntuitionisticProvabilityLogic.ToClassical
 public import Foundation.ProvabilityLogic.GL.Basic
 
 /-!
 # `iGL` is strictly included in `GL`
 
-The classical reading of every theorem of `iGL` is a theorem of `GL`, and the converse fails.
+The classical reading of every theorem of `iGL` is a theorem of `GL`, and the converse fails
+without excluded middle.
 -/
 
 @[expose] public section
@@ -20,31 +21,34 @@ namespace Logic.iGL
 
 variable {α : Type*} {A : Formula α}
 
-theorem toClassical (h : 𝐢𝐆𝐋 ⊢ A) : 𝐆𝐋 ⊢ Aᶜ := by
-  induction (h : Logic.NormalOf _ A) with
-  | axm hA =>
-    rcases hA with ⟨B, rfl⟩ | ⟨B, rfl⟩
-    · exact ProvabilityLogic.Logic.GL.axiom4
-    · exact ProvabilityLogic.Logic.GL.axiomL
-  | mdp _ _ ih₁ ih₂ => exact ProvabilityLogic.Logic.normalOf.mdp ih₁ ih₂
-  | nec _ ih => exact ProvabilityLogic.Logic.normalOf.nec ih
-  | verum => exact ProvabilityLogic.Logic.normalOf.verum
-  | implyK => exact ProvabilityLogic.Logic.normalOf.implyK
-  | implyS => exact ProvabilityLogic.Logic.normalOf.implyS
-  | andElimL => exact ProvabilityLogic.Logic.normalOf.andElimL
-  | andElimR => exact ProvabilityLogic.Logic.normalOf.andElimR
-  | andIntro => exact ProvabilityLogic.Logic.normalOf.andIntro
-  | orIntroL => exact ProvabilityLogic.Logic.normalOf.orIntroL
-  | orIntroR => exact ProvabilityLogic.Logic.normalOf.orIntroR
-  | orElim => exact ProvabilityLogic.Logic.normalOf.orElim
-  | efq => exact Entailment.efq
-  | axiomK => exact ProvabilityLogic.Logic.normalOf.axiomK
-
-/-! ### Classical readings provable in `GL` -/
-
 lemma provable_toClassical_lem (A : Formula α) : 𝐆𝐋 ⊢ (A ⋎ ∼A)ᶜ := by
   simp only [Formula.toClassical_or, Formula.toClassical_neg]
   cl_prover
+
+theorem toClassical (h : 𝐢𝐆𝐋 ⊢ A) : 𝐆𝐋 ⊢ Aᶜ := by
+  apply Logic.normalOf.toClassical _ h
+  rintro _ (⟨B, rfl⟩ | ⟨B, rfl⟩)
+  · exact ProvabilityLogic.Logic.GL.axiom4
+  · exact ProvabilityLogic.Logic.GL.axiomL
+
+/-- `iGL` with excluded middle is `GL`. -/
+theorem provable_union_lem_iff :
+    Logic.normalOf (𝐢𝐆𝐋 ∪ {A ⋎ ∼A | A}) ⊢ A ↔ 𝐆𝐋 ⊢ Aᶜ := by
+  constructor
+  · intro h
+    apply Logic.normalOf.toClassical _ h
+    rintro B (hB | ⟨C, rfl⟩)
+    · exact toClassical hB
+    · exact provable_toClassical_lem C
+  · intro h
+    have h₁ : Logic.normalOf (𝐢𝐆𝐋 ∪ {A ⋎ ∼A | A}) ⊢ (Aᶜ)ⁱ := by
+      apply Logic.normalOf.toIntuitionistic _ h
+      rintro _ (⟨B, rfl⟩ | ⟨B, rfl⟩)
+      · exact Logic.normalOf.axm <| .inl axiom4
+      · exact Logic.normalOf.axm <| .inl axiomL
+    exact K_left (Logic.normalOf.provable_toIntuitionistic_toClassical_iff A) ⨀ h₁
+
+/-! ### Classical readings provable in `GL` -/
 
 lemma provable_toClassical_dne (A : Formula α) : 𝐆𝐋 ⊢ (∼∼A 🡒 A)ᶜ := by
   simp only [Formula.toClassical_imp, Formula.toClassical_neg]

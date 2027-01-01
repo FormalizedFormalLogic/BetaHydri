@@ -14,6 +14,7 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionisti
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Proof.Basic
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Proof.Coding
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Theory
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Language
 public import BetaHydri.FirstOrder.Arithmetic.HA.Basic
 public import BetaHydri.FirstOrder.Arithmetic.HA.BoundedQuantifier
 public import BetaHydri.FirstOrder.Arithmetic.HA.Conservativity
@@ -25,6 +26,7 @@ public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.Leaves
 public import BetaHydri.FirstOrder.Arithmetic.HA.Lindenbaum
 public import BetaHydri.FirstOrder.Arithmetic.HA.Propositional
 public import BetaHydri.FirstOrder.Arithmetic.HA.Slash
+public import BetaHydri.FirstOrder.Arithmetic.HA.Substitution
 public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.Basic
 public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.Entailment
 public import BetaHydri.FirstOrder.Arithmetic.InductionCalculus.Eq
@@ -49,6 +51,7 @@ public import BetaHydri.FirstOrder.Kripke.Basic
 public import BetaHydri.FirstOrder.Kripke.Completeness
 public import BetaHydri.FirstOrder.Kripke.Completeness.CanonicalModel
 public import BetaHydri.FirstOrder.Kripke.Completeness.Saturation
+public import BetaHydri.FirstOrder.Kripke.Eq
 public import BetaHydri.FirstOrder.Kripke.Pruning
 public import BetaHydri.FirstOrder.Kripke.Soundness
 public import BetaHydri.FirstOrder.Kripke.Truth
@@ -56,6 +59,7 @@ public import BetaHydri.FirstOrder.LJ.Derivable
 public import BetaHydri.FirstOrder.LJ.Entailment
 public import BetaHydri.FirstOrder.LJ.Friedman
 public import BetaHydri.FirstOrder.LJ.GödelGentzen
+public import BetaHydri.FirstOrder.LJ.RelSubst
 public import BetaHydri.FirstOrder.LJ.ToClassical
 public import BetaHydri.FirstOrder.Syntax.Classical.ToIntuitionistic
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.BinderNotation
@@ -64,6 +68,7 @@ public import BetaHydri.FirstOrder.Syntax.Intuitionistic.Eq
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.FreeVariables
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.Friedman
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.Open
+public import BetaHydri.FirstOrder.Syntax.Intuitionistic.RelSubst
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.ToClassical
 public import BetaHydri.FirstOrder.Tarski.Intuitionistic
 public import BetaHydri.FirstOrder.Tarski.Intuitionistic.Eq
@@ -91,3 +96,4 @@ public import BetaHydri.Propositional.Kripke.Leaves
 public import BetaHydri.Propositional.LJ.Basic
 public import BetaHydri.Propositional.Lindenbaum
 public import BetaHydri.ProvabilityLogic.Arithmetic.UniformSolovaySentences
+public import BetaHydri.Syntax.Predicate.Language

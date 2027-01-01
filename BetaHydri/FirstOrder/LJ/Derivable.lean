@@ -326,4 +326,34 @@ lemma Theoryᵢ.provable_iff_derivable {T : Theoryᵢ L} {σ : Sentenceᵢ L} :
         exact ⟨τ ::ₘ Γ, by simpa using ⟨hτ, hΓ⟩, by simp⟩
     exact ⟨⟨Γ, hΓ, d⟩⟩
 
+/-- A theory which proves the universal closure of `φ` proves the closure of `φ` under every
+assignment of variables and terms to its free variables. -/
+lemma Theoryᵢ.provable_allClosure_of_univCl {T : Theoryᵢ L} {φ : Propositionᵢ L}
+    (h : T ⊢ φ.univCl) {k : ℕ} (ω : Rew L ℕ 0 Empty k) : T ⊢ ∀¹* (ω ▹ φ) := by
+  rw [Theoryᵢ.provable_iff_derivable] at h ⊢
+  rw [Rewriting.emb_allClosure]
+  apply LJ.Derivable.allClosure_of_subst_fvar
+  · rintro _ ⟨τ, -, rfl⟩
+    simp [Rewriting.shift, Rewriting.emb, ← TransitiveRewriting.comp_app]
+  obtain ⟨Δ, hΔ, ⟨d⟩⟩ := h.of_univCl
+  let ω' : Rew L ℕ 0 ℕ 0 := (Rew.subst fun i : Fin k ↦ &(i : ℕ)).comp (Rew.emb.comp ω)
+  have e : Rew.rewrite (fun x ↦ ω' &x) = ω' := by
+    ext x
+    · exact x.elim0
+    · simp
+  have eΔ : Δ.map (Rew.rewrite (fun x ↦ ω' &x) ▹ ·) = Δ := by
+    have h₁ : ∀ ψ ∈ Δ, Rew.rewrite (fun x ↦ ω' &x) ▹ ψ = ψ := by
+      intro ψ hψ
+      obtain ⟨τ, -, rfl⟩ := hΔ ψ hψ
+      simp only [Rewriting.emb, ← TransitiveRewriting.comp_app]
+      congr 2
+      ext x
+      · exact x.elim0
+      · exact x.elim
+    exact (Multiset.map_congr rfl h₁).trans (Multiset.map_id' Δ)
+  have e' : Rew.rewrite (fun x ↦ ω' &x) ▹ φ =
+      (Rewriting.emb (ω ▹ φ) : Semipropositionᵢ L k) ⇜ fun i ↦ &(i : ℕ) := by
+    simp only [e, ω', Rewriting.subst, Rewriting.emb, TransitiveRewriting.comp_app]
+  exact ⟨Δ, hΔ, ⟨(d.rewrite fun x ↦ ω' &x).cast eΔ (congrArg some e')⟩⟩
+
 end FFL.FirstOrder

@@ -28,7 +28,7 @@ rev = "main"
 [[require]]
 name = "Forgive"
 git = "https://github.com/FormalizedFormalLogic/forgive"
-rev = "v4.37.0"
+rev = "v4.37.1"
 
 [[require]]
 name = "OpenProblem"

@@ -164,6 +164,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Completeness
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Kripke
+public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.Arithmetic
 public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.TNNIL
 public import BetaHydri.IntuitionisticProvabilityLogic.iK4.Basic

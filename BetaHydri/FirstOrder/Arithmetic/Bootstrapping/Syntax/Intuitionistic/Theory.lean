@@ -40,19 +40,22 @@ noncomputable instance union [T.Presentation 𝚺 1] [U.Presentation 𝚺 1] :
     exact or_congr (mem_iff σ) (mem_iff σ)
 
 noncomputable instance insert (σ : Sentenceᵢ L) [T.Presentation 𝚺 1] :
-    (Insert.insert σ T).Presentation 𝚺 1 where
-  formula := formula {σ} ⋎ formula T
-  mem_iff π := by
-    rw [Bounding.HierarchySymbol.Semiformula.val_or, LogicalConnective.HomClass.map_or]
-    exact or_congr ((mem_iff (T := {σ}) π).trans Set.mem_singleton_iff) (mem_iff π)
+    (Insert.insert σ T).Presentation 𝚺 1 := inferInstanceAs (({σ} ∪ T).Presentation 𝚺 1)
 
 variable {V : Type*} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁]
+
+omit [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] in
+@[simp, grind =]
+lemma models_formula_union_iff [T.Presentation 𝚺 1] [U.Presentation 𝚺 1] {a : V} :
+    V ⊧/![a] (formula (T ∪ U)).val ↔ V ⊧/![a] (formula T).val ∨ V ⊧/![a] (formula U).val := by
+  change V ⊧/![a] (formula T ⋎ formula U).val ↔ _
+  rw [Bounding.HierarchySymbol.Semiformula.val_or, LogicalConnective.HomClass.map_or]
+  rfl
 
 @[simp, grind =]
 lemma models_formula_insert_iff (σ : Sentenceᵢ L) [T.Presentation 𝚺 1] {a : V} :
     V ⊧/![a] (formula (Insert.insert σ T)).val ↔ a = ⌜σ⌝ ∨ V ⊧/![a] (formula T).val := by
-  change V ⊧/![a] (formula {σ} ⋎ formula T : 𝚺ᴬ₁.Semisentence 1).val ↔ _
-  rw [Bounding.HierarchySymbol.Semiformula.val_or, LogicalConnective.HomClass.map_or]
+  apply models_formula_union_iff.trans
   exact or_congr_left (by simp [formula, Sentenceᵢ.quote_eq_encode])
 
 end Presentation

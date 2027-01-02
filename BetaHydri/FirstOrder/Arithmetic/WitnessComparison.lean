@@ -98,10 +98,10 @@ theorem exists_sigma1_reduction {k : ℕ} {φ ψ : ArithmeticSemisentence k}
 lemma exists_sigma1_comparison (T : ArithmeticTheoryᵢ) [T.Presentation 𝚺 1]
     {π : ArithmeticSentence} (hπ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 1 π) :
     ∃ α β : 𝚺ᴬ₁.Semisentence 2, ∀ σ τ : Sentenceᵢ ℒₒᵣ,
-      𝗛𝗔 ⊢ (α.val/[⌜σ⌝, ⌜τ⌝])ⁱ 🡒 T.standardProvability τ ⋎ πⁱ ∧
-      𝗛𝗔 ⊢ (β.val/[⌜σ⌝, ⌜τ⌝])ⁱ 🡒 T.standardProvability σ ∧
+      𝗛𝗔 ⊢ (α.val/[⌜σ⌝, ⌜τ⌝])ⁱ 🡒 𝔅[T] τ ⋎ πⁱ ∧
+      𝗛𝗔 ⊢ (β.val/[⌜σ⌝, ⌜τ⌝])ⁱ 🡒 𝔅[T] σ ∧
       𝗛𝗔 ⊢ ∼((α.val/[⌜σ⌝, ⌜τ⌝])ⁱ ⋏ (β.val/[⌜σ⌝, ⌜τ⌝])ⁱ) ∧
-      𝗛𝗔 ⊢ (T.standardProvability τ ⋎ πⁱ) ⋎ T.standardProvability σ 🡒
+      𝗛𝗔 ⊢ (𝔅[T] τ ⋎ πⁱ) ⋎ 𝔅[T] σ 🡒
         (α.val/[⌜σ⌝, ⌜τ⌝])ⁱ ⋎ (β.val/[⌜σ⌝, ⌜τ⌝])ⁱ := by
   let θ : ArithmeticSemisentence 1 := fefermanProvableᵢ (Theoryᵢ.Presentation.formula T).val
   have hθ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 1 θ :=
@@ -110,10 +110,10 @@ lemma exists_sigma1_comparison (T : ArithmeticTheoryᵢ) [T.Presentation 𝚺 1]
     (φ := θ/[#1] ⋎ π/[]) (ψ := θ/[#0]) (by simp [hθ, hπ]) (by simp [hθ])
   use α, β
   intro σ τ
-  have eσ : (θ/[#0])ⁱ/[⌜σ⌝, ⌜τ⌝] = T.standardProvability σ := by
+  have eσ : (θ/[#0])ⁱ/[⌜σ⌝, ⌜τ⌝] = 𝔅[T] σ := by
     simp [θ, fefermanProvability, Provabilityᵢ.pr, Rewriting.subst,
       Semiformula.toIntuitionistic_rew, ← TransitiveRewriting.comp_app, Rew.subst_comp_subst]
-  have eτ : (θ/[#1])ⁱ/[⌜σ⌝, ⌜τ⌝] = T.standardProvability τ := by
+  have eτ : (θ/[#1])ⁱ/[⌜σ⌝, ⌜τ⌝] = 𝔅[T] τ := by
     simp [θ, fefermanProvability, Provabilityᵢ.pr, Rewriting.subst,
       Semiformula.toIntuitionistic_rew, ← TransitiveRewriting.comp_app, Rew.subst_comp_subst]
   have eπ : (π/[])ⁱ/[⌜σ⌝, ⌜τ⌝] = πⁱ := by

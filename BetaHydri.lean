@@ -5,9 +5,11 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.BoxTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.CodedBoxTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.CodedDepthDerivabilityAt
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.CodedProvabilityAt
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Conservativity
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Definability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DepthDerivability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DepthDerivabilityAt
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DepthNegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DepthSlashTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.D1
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.D2
@@ -28,10 +30,12 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedSlash.Heyt
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedSlash.InductionAxiom
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Friedman
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.InductionAxiom
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.KleeneApplication
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.NegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Coded
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Evaluation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Intuitionistic
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Numerals
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Step
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Substitution
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PredicateSubstitution
@@ -39,6 +43,7 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Sigma1Preservativity
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.SlashTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.StandardProvability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.StandardProvabilityAt
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Formula.Iteration
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Basic
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Coding
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Depth
@@ -57,13 +62,18 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionisti
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.SlashTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Theory
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Language
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Proof.Bounded
 public import BetaHydri.FirstOrder.Arithmetic.HA.Basic
 public import BetaHydri.FirstOrder.Arithmetic.HA.BoundedQuantifier
 public import BetaHydri.FirstOrder.Arithmetic.HA.Conservativity
 public import BetaHydri.FirstOrder.Arithmetic.HA.Decidable
 public import BetaHydri.FirstOrder.Arithmetic.HA.FixedPoint
 public import BetaHydri.FirstOrder.Arithmetic.HA.Friedman
+public import BetaHydri.FirstOrder.Arithmetic.HA.KleeneApplication
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke
+public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.Definable
+public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.DefinableTree
+public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.FiniteDepth
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.Gluing
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.Leaves
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.PeanoExtension
@@ -78,6 +88,8 @@ public import BetaHydri.FirstOrder.Arithmetic.HA.Slash
 public import BetaHydri.FirstOrder.Arithmetic.HA.Substitution
 public import BetaHydri.FirstOrder.Arithmetic.HFS.Basic
 public import BetaHydri.FirstOrder.Arithmetic.Model.Compactness
+public import BetaHydri.FirstOrder.Arithmetic.Model.DefinableEmbedding
+public import BetaHydri.FirstOrder.Arithmetic.PA.Recursion
 public import BetaHydri.FirstOrder.Arithmetic.Schemata
 public import BetaHydri.FirstOrder.Arithmetic.WitnessComparison
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Basic
@@ -87,7 +99,9 @@ public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.NegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Numeral
 public import BetaHydri.FirstOrder.Arithmetic.iQ.Basic
 public import BetaHydri.FirstOrder.Arithmetic.iQ.NegativeTranslation
+public import BetaHydri.FirstOrder.Incompleteness.Intuitionistic.First
 public import BetaHydri.FirstOrder.Incompleteness.Intuitionistic.FormalizedDisjunction
+public import BetaHydri.FirstOrder.Incompleteness.Intuitionistic.FormalizedMarkovRule
 public import BetaHydri.FirstOrder.Incompleteness.Intuitionistic.Second
 public import BetaHydri.FirstOrder.Incompleteness.ProvabilityAbstraction.ExactHeight
 public import BetaHydri.FirstOrder.Incompleteness.ProvabilityAbstraction.Intuitionistic.Basic
@@ -96,7 +110,10 @@ public import BetaHydri.FirstOrder.Kripke.Basic
 public import BetaHydri.FirstOrder.Kripke.Completeness
 public import BetaHydri.FirstOrder.Kripke.Completeness.CanonicalModel
 public import BetaHydri.FirstOrder.Kripke.Completeness.Saturation
+public import BetaHydri.FirstOrder.Kripke.Definable
+public import BetaHydri.FirstOrder.Kripke.DirectedSystem
 public import BetaHydri.FirstOrder.Kripke.Eq
+public import BetaHydri.FirstOrder.Kripke.Gluing
 public import BetaHydri.FirstOrder.Kripke.Pruning
 public import BetaHydri.FirstOrder.Kripke.Reduct
 public import BetaHydri.FirstOrder.Kripke.Represents
@@ -122,6 +139,7 @@ public import BetaHydri.FirstOrder.Syntax.Intuitionistic.Harrop
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.Open
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.RelSubst
 public import BetaHydri.FirstOrder.Syntax.Intuitionistic.ToClassical
+public import BetaHydri.FirstOrder.Tarski.DefinableStructure
 public import BetaHydri.FirstOrder.Tarski.Intuitionistic
 public import BetaHydri.FirstOrder.Tarski.Intuitionistic.Eq
 public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.Interpret
@@ -178,6 +196,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Completeness
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Kripke
+public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Unprovable
 public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.Conservativity
 public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.TNNIL
@@ -195,7 +214,9 @@ public import BetaHydri.Propositional.Formula.Atoms
 public import BetaHydri.Propositional.Formula.NNIL
 public import BetaHydri.Propositional.Interpret
 public import BetaHydri.Propositional.Kripke.Basic
+public import BetaHydri.Propositional.Kripke.BoundedBisimulation
 public import BetaHydri.Propositional.Kripke.Completeness
+public import BetaHydri.Propositional.Kripke.ExtensionProperty
 public import BetaHydri.Propositional.Kripke.Interpret
 public import BetaHydri.Propositional.Kripke.Leaves
 public import BetaHydri.Propositional.Kripke.Pointed
@@ -213,3 +234,4 @@ public import BetaHydri.Propositional.Projective
 public import BetaHydri.Propositional.SigmaRelation
 public import BetaHydri.ProvabilityLogic.Arithmetic.UniformSolovaySentences
 public import BetaHydri.Syntax.Predicate.Language
+public import BetaHydri.ToMathlib.Order.SuccPred.Tree

@@ -5,6 +5,8 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.BoxTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Conservativity
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Definability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DepthDerivability
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DepthDerivabilityAt
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DepthSlashTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.D1
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.D2
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.D3
@@ -13,6 +15,7 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedDeduction
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Friedman
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.KleeneApplication
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.NegativeTranslation
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.PartialTruth.Numerals
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Sigma1Preservativity
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.SlashTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.StandardProvability
@@ -110,9 +113,11 @@ public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.Interpret
 public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.OfPropositional
 public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.Sigma1
 public import BetaHydri.IntuitionisticProvabilityLogic.BoxTranslation
+public import BetaHydri.IntuitionisticProvabilityLogic.ExtensiblyComplete
 public import BetaHydri.IntuitionisticProvabilityLogic.Formula
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Good
+public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.ModelClass
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Unravelling
 public import BetaHydri.IntuitionisticProvabilityLogic.LLePlus.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.Logic
@@ -136,7 +141,9 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Interpolation
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Unprovable
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLC.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLCa.Basic
+public import BetaHydri.IntuitionisticProvabilityLogic.iGLCa.Good
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLCp.Basic
+public import BetaHydri.IntuitionisticProvabilityLogic.iGLCp.Good
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Completeness
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Basic
@@ -152,6 +159,7 @@ public import BetaHydri.Propositional.Formula.NNIL
 public import BetaHydri.Propositional.Interpret
 public import BetaHydri.Propositional.Kripke.Basic
 public import BetaHydri.Propositional.Kripke.Completeness
+public import BetaHydri.Propositional.Kripke.ExtensionProperty
 public import BetaHydri.Propositional.Kripke.Interpret
 public import BetaHydri.Propositional.Kripke.Leaves
 public import BetaHydri.Propositional.Kripke.Pointed

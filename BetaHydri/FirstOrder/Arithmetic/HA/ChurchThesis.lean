@@ -328,27 +328,41 @@ private lemma provable_all_not_not_or (P : Semisentenceᵢ ℒₒᵣ 1) :
 
 instance : 𝗛𝗔 ⪯ 𝗛𝗔 ∪ 𝗖𝗧₀ := Entailment.WeakerThan.ofSubset Set.subset_union_left
 
-/-- `𝗛𝗔` does not prove the excluded middle for the formulas `∼K(x)`, where `K` is the `𝚺ᴬ₁` formula
-`kleeneHalting`.
+/-- `𝗛𝗔` together with Church's thesis does not prove the excluded middle for the formulas `∼K(x)`,
+where `K` is the `𝚺ᴬ₁` formula `kleeneHalting`. -/
+theorem unprovable_all_wlem_kleeneHalting_of_churchThesis :
+    𝗛𝗔 ∪ 𝗖𝗧₀ ⊬ ᵢ“∀ x, ¬!kleeneHalting.valⁱ x ∨ ¬¬!kleeneHalting.valⁱ x” := by
+  by_contra h
+  exact unprovable_falsum_of_churchThesis <| provable_not_all_wlem_kleeneHalting ⨀ h
+
+/-- `𝗛𝗔` does not prove the excluded middle for the formulas `∼K(x)`, where `K` is `kleeneHalting`.
 
 - [TvD88] -/
 theorem unprovable_all_wlem_kleeneHalting :
     𝗛𝗔 ⊬ ᵢ“∀ x, ¬!kleeneHalting.valⁱ x ∨ ¬¬!kleeneHalting.valⁱ x” := by
   by_contra h
-  exact unprovable_falsum_of_churchThesis <|
-    provable_not_all_wlem_kleeneHalting ⨀ Entailment.WeakerThan.pbl h
+  exact unprovable_all_wlem_kleeneHalting_of_churchThesis <| Entailment.WeakerThan.pbl h
 
-/-- `𝗛𝗔` does not prove the double negation shift for `∼K(x) ⋎ ∼∼K(x)`, where `K` is the `𝚺ᴬ₁`
-formula `kleeneHalting`.
+/-- `𝗛𝗔` together with Church's thesis does not prove the double negation shift for
+`∼K(x) ⋎ ∼∼K(x)`, where `K` is the `𝚺ᴬ₁` formula `kleeneHalting`. -/
+theorem unprovable_doubleNegationShift_kleeneHalting_of_churchThesis :
+    𝗛𝗔 ∪ 𝗖𝗧₀ ⊬ ᵢ“(∀ x, ¬¬(¬!kleeneHalting.valⁱ x ∨ ¬¬!kleeneHalting.valⁱ x)) →
+      ¬¬∀ x, ¬!kleeneHalting.valⁱ x ∨ ¬¬!kleeneHalting.valⁱ x” := by
+  by_contra h
+  exact unprovable_falsum_of_churchThesis <|
+    (h ⨀ Entailment.WeakerThan.pbl (provable_all_not_not_or _)) ⨀
+      provable_not_all_wlem_kleeneHalting
+
+/-- `𝗛𝗔` does not prove the double negation shift for `∼K(x) ⋎ ∼∼K(x)`, where `K` is
+`kleeneHalting`.
 
 - [TvD88] -/
 theorem unprovable_doubleNegationShift_kleeneHalting :
     𝗛𝗔 ⊬ ᵢ“(∀ x, ¬¬(¬!kleeneHalting.valⁱ x ∨ ¬¬!kleeneHalting.valⁱ x)) →
       ¬¬∀ x, ¬!kleeneHalting.valⁱ x ∨ ¬¬!kleeneHalting.valⁱ x” := by
   by_contra h
-  exact unprovable_falsum_of_churchThesis <|
-    Entailment.WeakerThan.pbl (h ⨀ provable_all_not_not_or _) ⨀
-      provable_not_all_wlem_kleeneHalting
+  exact unprovable_doubleNegationShift_kleeneHalting_of_churchThesis <|
+    Entailment.WeakerThan.pbl h
 
 end Arithmetic.HeytingArithmetic
 

@@ -374,7 +374,10 @@ private lemma isTruthAt_truthStepᵢ {k : K.Carrier} (hk : k ∈ K.Domain x)
 
 /-- `truthStepᵢ Ξ` satisfies the clauses of truth up to depth `0`. -/
 lemma isTruthAt_truthStepᵢ_zero {k : K.Carrier} (hk : k ∈ K.Domain x)
-    (h : ∀ y, x ≼ y → P.toModel y k = 0) : IsTruthAt P (truthStepᵢ Ξ) x k := by
+    (h : P.toModel x k = 0) : IsTruthAt P (truthStepᵢ Ξ) x k := by
+  have h (y) (hy : x ≼ y) : P.toModel y k = 0 := by
+    simpa using P.models_mono (v := ![k]) (φ := “k. k = 0”) hy (by simp) (by simpa using hk)
+      (by simpa using h)
   apply isTruthAt_truthStepᵢ hEq hk
   intro y hy e _ p _ hp
   simp [h y hy] at hp
@@ -439,8 +442,11 @@ lemma IsTruthAt.forces_truthStepᵢ_iff (h : IsTruthAt P Ξ x k) : ∀ y, x ≼ 
 /-- If `Ξ` satisfies the clauses of truth up to depth `k`, then `truthStepᵢ Ξ` satisfies them up to
 depth `k + 1`. -/
 lemma IsTruthAt.truthStepᵢ_succ (h : IsTruthAt P Ξ x k) {k' : K.Carrier} (hk' : k' ∈ K.Domain x)
-    (hkk' : ∀ y, x ≼ y → P.toModel y k' = P.toModel y k + 1) :
+    (hkk' : P.toModel x k' = P.toModel x k + 1) :
     IsTruthAt P (truthStepᵢ Ξ) x k' := by
+  have hkk' (y) (hy : x ≼ y) : P.toModel y k' = P.toModel y k + 1 := by
+    simpa using P.models_mono (v := ![k', k]) (φ := “k' k. k' = k + 1”) hy (by simp)
+      (Fin.forall_fin_two.mpr ⟨hk', hk⟩) (by simpa using hkk')
   apply isTruthAt_truthStepᵢ hEq hk'
   intro y hy e he p hp hp'
   exact h.forces_truthStepᵢ_iff hEq hInd hk y hy e he p hp <| by simpa [hkk' y hy] using hp'

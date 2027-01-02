@@ -47,6 +47,22 @@ lemma mem_atoms_disj₂ : a ∈ (⋁l).atoms ↔ ∃ A ∈ l, a ∈ A.atoms := b
   | hsingle => simp
   | hcons A l h ih => simp [List.disj₂_cons_nonempty h, ih]
 
+lemma atom_mem_subformulas [DecidableEq α] : #a ∈ A.subformulas ↔ a ∈ A.atoms := by
+  induction A <;> simp_all [subformulas]
+
+section
+
+variable {β : Type*} {s t : Substitution α β}
+
+lemma subst_congr (h : ∀ a ∈ A.atoms, s a = t a) : A⟦s⟧ = A⟦t⟧ := by
+  induction A <;> simp_all
+
+@[simp, grind =]
+lemma atoms_subst : (A⟦s⟧).atoms = A.atoms.bind fun a ↦ (s a).atoms := by
+  induction A <;> simp_all [Multiset.atom_eq_singleton]
+
+end
+
 /-- The occurrences of propositional variables of polarity `s` in a formula, where `true` is
 positive. -/
 def polarAtoms : Bool → Formula α → Multiset α

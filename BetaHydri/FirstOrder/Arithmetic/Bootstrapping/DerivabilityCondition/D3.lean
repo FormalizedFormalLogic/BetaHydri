@@ -30,12 +30,8 @@ private noncomputable def numVec (v : Fin k → V) : V := matrixToVec fun i ↦ 
 private lemma numVec_cons (a : V) (v : Fin k → V) : numVec (a :> v) = numeral a ∷ numVec v := rfl
 
 private lemma isSemitermVec_numVec (v : Fin k → V) (m : V) :
-    IsSemitermVec ℒₒᵣ (k : V) m (numVec v) := by
-  induction k with
-  | zero => simp [numVec]
-  | succ k ih =>
-    rw [← Matrix.cons_head_tail v, numVec_cons, Nat.cast_add, Nat.cast_one]
-    exact (ih _).adjoin (numeral_semiterm m _)
+    IsSemitermVec ℒₒᵣ (k : V) m (numVec v) :=
+  .matrixToVec fun _ ↦ numeral_semiterm m _
 
 private lemma termSubstVec_numVec {l m w : V} (hw : IsSemitermVec ℒₒᵣ l m w) (v : Fin k → V) :
     termSubstVec ℒₒᵣ (k : V) w (numVec v) = numVec v := by

@@ -149,6 +149,7 @@ public import BetaHydri.FirstOrder.Tarski.Intuitionistic
 public import BetaHydri.FirstOrder.Tarski.Intuitionistic.Eq
 public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.Interpret
 public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.OfPropositional
+public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.SelfCompletion
 public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.Sigma1
 public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.SolovayFunction
 public import BetaHydri.IntuitionisticProvabilityLogic.Arithmetic.SolovayFunction.Boxed
@@ -214,6 +215,9 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.Completeness
 public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.Conservativity
 public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.Decidability
 public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.TNNIL
+public import BetaHydri.IntuitionisticProvabilityLogic.iHσStar.Basic
+public import BetaHydri.IntuitionisticProvabilityLogic.iHσStar.BoxTranslation
+public import BetaHydri.IntuitionisticProvabilityLogic.iHσStar.TNNIL
 public import BetaHydri.IntuitionisticProvabilityLogic.iK4.Basic
 public import BetaHydri.Propositional.Admissible
 public import BetaHydri.Propositional.Entailment.Minimal

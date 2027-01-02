@@ -5,38 +5,43 @@ public import BetaHydri.FirstOrder.Kripke.Completeness
 public import BetaHydri.FirstOrder.Kripke.Restriction
 
 /-!
-# Visser's rules in `𝗛𝗔`
+# Visser's rules in intuitionistic arithmetic
 
 - [AB05]
 -/
 
 @[expose] public section
 
-namespace FFL.FirstOrder.Arithmetic.HeytingArithmetic
+namespace FFL.FirstOrder.Arithmetic
 
 open Kripke.Structure
 open scoped FFL.FirstOrder.KripkeStructure
 
-/-- `𝗛𝗔` is closed under Visser's rules.
+variable {D : Semiformulaᵢ ℒₒᵣ ℕ 1 → Prop} {l : List (Sentenceᵢ ℒₒᵣ × Sentenceᵢ ℒₒᵣ)}
+  {φ ψ : Sentenceᵢ ℒₒᵣ}
+
+/-- `𝗶𝗣𝗔⁻` with an induction scheme is closed under Visser's rules.
 
 - [AB05] -/
-theorem provable_imp_of_provable_conj_imp_or {l : List (Sentenceᵢ ℒₒᵣ × Sentenceᵢ ℒₒᵣ)}
-    {φ ψ : Sentenceᵢ ℒₒᵣ} (h : 𝗛𝗔 ⊢ ⋀(l.map fun p ↦ p.1 🡒 p.2) 🡒 φ ⋎ ψ) :
-    (∃ p ∈ l, 𝗛𝗔 ⊢ ⋀(l.map fun p ↦ p.1 🡒 p.2) 🡒 p.1) ∨
-      𝗛𝗔 ⊢ ⋀(l.map fun p ↦ p.1 🡒 p.2) 🡒 φ ∨ 𝗛𝗔 ⊢ ⋀(l.map fun p ↦ p.1 🡒 p.2) 🡒 ψ := by
+theorem provable_imp_of_provable_conj_imp_or
+    (h : 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ⊢ ⋀(l.map fun p ↦ p.1 🡒 p.2) 🡒 φ ⋎ ψ) :
+    (∃ p ∈ l, 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ⊢ ⋀(l.map fun p ↦ p.1 🡒 p.2) 🡒 p.1) ∨
+      𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ⊢ ⋀(l.map fun p ↦ p.1 🡒 p.2) 🡒 φ ∨
+      𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D ⊢ ⋀(l.map fun p ↦ p.1 🡒 p.2) 🡒 ψ := by
+  set T := 𝗶𝗣𝗔⁻ ∪ InductionSchemeᵢ ℒₒᵣ D
   set χ := ⋀(l.map fun p ↦ p.1 🡒 p.2) with hχ
   by_contra! hn
   obtain ⟨hl, hφ, hψ⟩ := hn
-  have h₁ : ∀ σ ∈ φ :: ψ :: l.map Prod.fst, 𝗛𝗔 ⊬ χ 🡒 σ := by
+  have h₁ : ∀ σ ∈ φ :: ψ :: l.map Prod.fst, T ⊬ χ 🡒 σ := by
     simpa using ⟨hφ, hψ, fun a b h ↦ hl (a, b) h⟩
   have h₂ : ∀ σ : {σ // σ ∈ φ :: ψ :: l.map Prod.fst}, ∃ K : Kripke.Structure.{0, 0} ℒₒᵣ,
-      K ⊧* 𝗛𝗔 ∧ ∃ x : K.World, x ⊩ χ ∧ x ⊮ σ.val := by
+      K ⊧* T ∧ ∃ x : K.World, x ⊩ χ ∧ x ⊮ σ.val := by
     intro σ
     by_contra! h₃
     exact h₁ σ σ.prop <| Theoryᵢ.complete fun K hK _ y _ ↦ h₃ K hK y
   choose K hK x hx hxσ using h₂
   let G := glue (fun σ ↦ (K σ).restrict (x σ)) _ fun _ ↦ restrict_root
-  have hG : G ⊧* 𝗛𝗔 := models_glue fun σ ↦ models_restrict (hK σ) (x σ)
+  have hG : G ⊧* T := models_glue fun σ ↦ models_restrict (hK σ) (x σ)
   have h₃ : ∀ σ τ, (some ⟨σ, x σ, (K σ).rel_refl _⟩ : G.World) ⊩[G] τ ↔ x σ ⊩ τ :=
     fun σ _ ↦ (glueOver.forces_some_iff (i := σ)).trans forces_restrict_iff
   have hmono : ∀ {y z : G.World} {σ : Sentenceᵢ ℒₒᵣ}, y ≼ z → y ⊩ σ → z ⊩ σ :=
@@ -61,6 +66,15 @@ theorem provable_imp_of_provable_conj_imp_or {l : List (Sentenceᵢ ℒₒᵣ ×
   · exact hb φ (by simp) h₄
   · exact hb ψ (by simp) h₄
 
-end FFL.FirstOrder.Arithmetic.HeytingArithmetic
+/-- `𝗛𝗔` is closed under Visser's rules.
+
+- [AB05] -/
+theorem HeytingArithmetic.provable_imp_of_provable_conj_imp_or
+    (h : 𝗛𝗔 ⊢ ⋀(l.map fun p ↦ p.1 🡒 p.2) 🡒 φ ⋎ ψ) :
+    (∃ p ∈ l, 𝗛𝗔 ⊢ ⋀(l.map fun p ↦ p.1 🡒 p.2) 🡒 p.1) ∨
+      𝗛𝗔 ⊢ ⋀(l.map fun p ↦ p.1 🡒 p.2) 🡒 φ ∨ 𝗛𝗔 ⊢ ⋀(l.map fun p ↦ p.1 🡒 p.2) 🡒 ψ :=
+  Arithmetic.provable_imp_of_provable_conj_imp_or h
+
+end FFL.FirstOrder.Arithmetic
 
 end

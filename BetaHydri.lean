@@ -47,6 +47,7 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Proof.Bounded
 public import BetaHydri.FirstOrder.Arithmetic.HA.Admissible
 public import BetaHydri.FirstOrder.Arithmetic.HA.Basic
 public import BetaHydri.FirstOrder.Arithmetic.HA.BoundedQuantifier
+public import BetaHydri.FirstOrder.Arithmetic.HA.ChurchThesis
 public import BetaHydri.FirstOrder.Arithmetic.HA.Conservativity
 public import BetaHydri.FirstOrder.Arithmetic.HA.Decidable
 public import BetaHydri.FirstOrder.Arithmetic.HA.FixedPoint

@@ -66,6 +66,7 @@ public import BetaHydri.FirstOrder.Arithmetic.HA.NegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.HA.PartialTruth
 public import BetaHydri.FirstOrder.Arithmetic.HA.Propositional
 public import BetaHydri.FirstOrder.Arithmetic.HA.Realizability.Basic
+public import BetaHydri.FirstOrder.Arithmetic.HA.Realizability.KleeneRealizability
 public import BetaHydri.FirstOrder.Arithmetic.HA.Realizability.QRealizability
 public import BetaHydri.FirstOrder.Arithmetic.HA.Realizability.Sigma1
 public import BetaHydri.FirstOrder.Arithmetic.HA.Realizability.Soundness

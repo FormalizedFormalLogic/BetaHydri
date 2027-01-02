@@ -71,23 +71,23 @@ theorem exists_sigma1_reduction {k : ℕ} {φ ψ : ArithmeticSemisentence k}
           Function.comp_def]
   use α, β
   and_intros
-  · apply provable_imp_of_models.{0} hφ
+  · apply provable_imp_of_models hφ
     intro V _ _ x h
     obtain ⟨w, hw, -⟩ := (hα V x).mp h
     exact (models_iff_of_provable_iff hθ V x).mpr <| by simpa using ⟨w, hw⟩
-  · apply provable_imp_of_models.{0} hψ
+  · apply provable_imp_of_models hψ
     intro V _ _ x h
     obtain ⟨w, hw, -⟩ := (hβ V x).mp h
     exact (models_iff_of_provable_iff hχ V x).mpr <| by simpa using ⟨w, hw⟩
   · suffices 𝗛𝗔 ⊢ ∀¹* ((α.val ⋏ β.val)ⁱ 🡒 ⊥ⁱ) by simpa using this
-    apply provable_imp_of_models.{0} (by simp)
+    apply provable_imp_of_models (by simp)
     intro V _ _ x h
     have : V↓[ℒₒᵣ] ⊧* 𝗣𝗔⁻ := ModelsTheory.of_provably_subtheory V 𝗣𝗔⁻ 𝗜𝚺₁ inferInstance
     have h : V ⊧/x α.val ∧ V ⊧/x β.val := by simpa using h
     rw [hα, hβ] at h
     exact absurd h.2 (not_witnessLT_of_witnessLE h.1)
   · suffices 𝗛𝗔 ⊢ ∀¹* ((φ ⋎ ψ)ⁱ 🡒 (α.val ⋎ β.val)ⁱ) by simpa using this
-    apply provable_imp_of_models.{0} (by simp)
+    apply provable_imp_of_models (by simp)
     intro V _ _ x h
     have h : V ⊧/x φ ∨ V ⊧/x ψ := by simpa using h
     rw [models_iff_of_provable_iff hθ, models_iff_of_provable_iff hχ] at h

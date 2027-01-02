@@ -2,6 +2,7 @@ module -- shake: keep-all -- deprecated_module: ignore
 
 public import BetaHydri.FirstOrder.Arithmetic.Basic
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.BoxTranslation
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Conservativity
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Definability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DepthDerivability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.D1
@@ -10,6 +11,7 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityConditio
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FefermanProvability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedDeduction
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Friedman
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.KleeneApplication
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.NegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Sigma1Preservativity
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.SlashTranslation
@@ -35,6 +37,7 @@ public import BetaHydri.FirstOrder.Arithmetic.HA.Conservativity
 public import BetaHydri.FirstOrder.Arithmetic.HA.Decidable
 public import BetaHydri.FirstOrder.Arithmetic.HA.FixedPoint
 public import BetaHydri.FirstOrder.Arithmetic.HA.Friedman
+public import BetaHydri.FirstOrder.Arithmetic.HA.KleeneApplication
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.Definable
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.DefinableTree
@@ -111,13 +114,17 @@ public import BetaHydri.IntuitionisticProvabilityLogic.Formula
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Good
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Unravelling
+public import BetaHydri.IntuitionisticProvabilityLogic.LLePlus.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.Logic
 public import BetaHydri.IntuitionisticProvabilityLogic.OfPropositional
 public import BetaHydri.IntuitionisticProvabilityLogic.Parameters
 public import BetaHydri.IntuitionisticProvabilityLogic.Preservativity.Calculus
 public import BetaHydri.IntuitionisticProvabilityLogic.ProvabilityModel
 public import BetaHydri.IntuitionisticProvabilityLogic.Sequent
+public import BetaHydri.IntuitionisticProvabilityLogic.SigmaRelation
+public import BetaHydri.IntuitionisticProvabilityLogic.TNNIL
 public import BetaHydri.IntuitionisticProvabilityLogic.ToClassical
+public import BetaHydri.IntuitionisticProvabilityLogic.ToPropositional
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Arithmetic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Fixedpoint
@@ -127,6 +134,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Gentzen.Kripke
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Good
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Interpolation
 public import BetaHydri.IntuitionisticProvabilityLogic.iGL.Unprovable
+public import BetaHydri.IntuitionisticProvabilityLogic.iGLC.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLCa.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLCp.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Basic
@@ -134,6 +142,8 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Completeness
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Kripke
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Unprovable
+public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.Basic
+public import BetaHydri.IntuitionisticProvabilityLogic.iK4.Basic
 public import BetaHydri.Propositional.Admissible
 public import BetaHydri.Propositional.Entailment.Minimal
 public import BetaHydri.Propositional.Finiteness

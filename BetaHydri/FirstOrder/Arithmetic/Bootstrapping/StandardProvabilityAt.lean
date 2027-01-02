@@ -32,7 +32,7 @@ open scoped FFL.FirstOrder.Arithmetic FFL.FirstOrder.Bounding
 
 open FFL.Entailment HeytingArithmetic Bootstrapping.Arithmetic Theoryᵢ
 
-variable {V : Type*} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] {k m n : ℕ}
+variable {V : Type*} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] {m n : ℕ}
 variable {τ : ArithmeticSemisentence 1}
 
 /-- The formula saying that `φ` is provable at the numerals of the values of its variables. -/
@@ -91,16 +91,16 @@ variable {T : ArithmeticTheoryᵢ} [T.Presentation 𝚺 1] {σ : Sentenceᵢ ℒ
 /-- Derivability condition D1 with free variables. -/
 theorem _root_.FFL.FirstOrder.Theoryᵢ.provable_standardProvabilityAt (h : T ⊢ ∀¹* φ) :
     𝗛𝗔 ⊢ ∀¹* 𝔅[T] φ :=
-  provable_of_models_pi2.{0} (hierarchy_fefermanProvableAtᵢ (Presentation.formula T).sigma_prop φ)
+  provable_of_models (hierarchy_fefermanProvableAtᵢ (Presentation.formula T).sigma_prop φ)
     fun M _ _ v ↦ by simpa using FefermanProvableAtᵢ.of_allClosure (.of_presentation h) v
 
 theorem _root_.FFL.FirstOrder.Theoryᵢ.provable_standardProvabilityAt_zero
     (σ : Sentenceᵢ ℒₒᵣ) : 𝗛𝗔 ⊢ T.standardProvabilityAt σ 🡘 𝔅[T] σ := by
   rw [fefermanProvability_apply]
   apply Entailment.K_intro
-  · exact provable_imp_of_models.{0} (k := 0) (hierarchy_fefermanProvabilityPredᵢ T σ)
+  · exact provable_imp_of_models (k := 0) (hierarchy_fefermanProvabilityPredᵢ T σ)
       fun M _ _ v ↦ by simp [Matrix.empty_eq v]
-  · exact provable_imp_of_models.{0} (k := 0)
+  · exact provable_imp_of_models (k := 0)
       (hierarchy_fefermanProvableAtᵢ (Presentation.formula T).sigma_prop σ)
       fun M _ _ v ↦ by simp [Matrix.empty_eq v]
 
@@ -108,7 +108,7 @@ theorem _root_.FFL.FirstOrder.Theoryᵢ.provable_standardProvabilityAt_zero
 theorem _root_.FFL.FirstOrder.Theoryᵢ.provable_standardProvabilityAt_imp
     (φ ψ : Semisentenceᵢ ℒₒᵣ n) : 𝗛𝗔 ⊢ ∀¹* (𝔅[T] (φ 🡒 ψ) 🡒 𝔅[T] φ 🡒 𝔅[T] ψ) := by
   apply provable_allClosure_imp_imp_iff.mp
-  have h := provable_imp_of_models.{0}
+  have h := provable_imp_of_models
     (φ := fefermanProvableAtᵢ (Presentation.formula T).val (φ 🡒 ψ) ⋏
       fefermanProvableAtᵢ (Presentation.formula T).val φ)
     (hierarchy_fefermanProvableAtᵢ (Presentation.formula T).sigma_prop ψ)
@@ -133,7 +133,7 @@ lemma _root_.FFL.FirstOrder.Theoryᵢ.provable_standardProvabilityAt_and_imp
 theorem _root_.FFL.FirstOrder.Theoryᵢ.provable_standardProvabilityAt_all
     (φ : Semisentenceᵢ ℒₒᵣ (n + 1)) : 𝗛𝗔 ⊢ ∀¹* (𝔅[T] (∀¹ φ) 🡒 ∀¹ 𝔅[T] φ) := by
   apply provable_allClosure_imp_all_iff.mp
-  have h := provable_imp_of_models.{0}
+  have h := provable_imp_of_models
     (φ := fefermanProvableAtᵢ (Presentation.formula T).val (∀¹ φ) ⇜ fun i ↦ #i.succ)
     (hierarchy_fefermanProvableAtᵢ (Presentation.formula T).sigma_prop φ)
     fun M _ _ v h ↦ by
@@ -147,7 +147,7 @@ theorem _root_.FFL.FirstOrder.Theoryᵢ.provable_standardProvabilityAt_all
 theorem _root_.FFL.FirstOrder.Theoryᵢ.provable_standardProvabilityAt_exs
     (φ : Semisentenceᵢ ℒₒᵣ (n + 1)) :
     𝗛𝗔 ⊢ ∀¹* (∃¹ 𝔅[T] φ 🡒 𝔅[T] (∃¹ φ)) := by
-  have h := provable_imp_of_models.{0}
+  have h := provable_imp_of_models
     (φ := ∃¹ fefermanProvableAtᵢ (Presentation.formula T).val φ)
     (hierarchy_fefermanProvableAtᵢ (Presentation.formula T).sigma_prop (∃¹ φ))
     fun M _ _ v h ↦ by
@@ -219,7 +219,7 @@ contains the formulas with bounded quantifiers.
 theorem _root_.FFL.FirstOrder.Theoryᵢ.provable_imp_standardProvabilityAt
     {φ : ArithmeticSemisentence n} (hφ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 1 φ) :
     𝗛𝗔 ⊢ ∀¹* (φⁱ 🡒 𝔅[T] φⁱ) :=
-  provable_imp_of_models.{0} (hierarchy_fefermanProvableAtᵢ (Presentation.formula T).sigma_prop φⁱ)
+  provable_imp_of_models (hierarchy_fefermanProvableAtᵢ (Presentation.formula T).sigma_prop φⁱ)
     fun M _ _ v h ↦ by
       have H := fefermanProvableᵢ_of_provable_heyting (T := T) (V := M)
       simpa using FefermanProvableAtᵢ.of_models_sigma1 H hφ v h
@@ -255,14 +255,14 @@ theorem _root_.FFL.FirstOrder.Theoryᵢ.provable_standardProvabilityAt_subst
     exact Iff.trans (by simp [Semiformula.eval_substs, Function.comp_def]) h.symm
   apply provable_allClosure_and_iff.mpr
   constructor
-  · have h := provable_imp_of_models.{0}
+  · have h := provable_imp_of_models
       (φ := fefermanProvableAtᵢ (Presentation.formula T).val (φ ⇜ s))
       (ψ := fefermanProvableAtᵢ (Presentation.formula T).val φ ⇜ s)
       ((hierarchy_fefermanProvableAtᵢ (Presentation.formula T).sigma_prop φ).rew _)
       fun M _ _ v h ↦ (e M v).mpr (by simpa using h)
     rw [Rewriting.subst, Semiformula.toIntuitionistic_rew] at h
     exact h
-  · have h := provable_imp_of_models.{0}
+  · have h := provable_imp_of_models
       (φ := fefermanProvableAtᵢ (Presentation.formula T).val φ ⇜ s)
       (ψ := fefermanProvableAtᵢ (Presentation.formula T).val (φ ⇜ s))
       (hierarchy_fefermanProvableAtᵢ (Presentation.formula T).sigma_prop (φ ⇜ s))

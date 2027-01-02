@@ -727,6 +727,13 @@ def nnilApprox : Formula α → Formula α
     · exact nnilMeasure_map_conjuncts (by simpa using _hq)
     · exact nnilMeasure_disj₂_bracketReplace_conjuncts
 
+@[simp, grind =] lemma nnilApprox_atom : nnilApprox #a = #a := nnilApprox.eq_def _
+@[simp, grind =] lemma nnilApprox_bot : nnilApprox (⊥ : Formula α) = ⊥ := nnilApprox.eq_def _
+@[simp, grind =]
+lemma nnilApprox_and : nnilApprox (A ⋏ B) = nnilApprox A ⋏ nnilApprox B := nnilApprox.eq_def _
+@[simp, grind =]
+lemma nnilApprox_or : nnilApprox (A ⋎ B) = nnilApprox A ⋎ nnilApprox B := nnilApprox.eq_def _
+
 /-! ### The steps of the recursion in Kripke models -/
 
 section Kripke
@@ -909,7 +916,7 @@ lemma provable_conj₂_map_conjuncts_imp :
 
 - [Vis02]
 -/
-theorem nnil_nnilApprox (A : Formula α) : (nnilApprox A).NNIL := by
+theorem isNNIL_nnilApprox (A : Formula α) : (nnilApprox A).IsNNIL := by
   fun_induction nnilApprox A <;> simp_all
 
 /-- Every atom of the result of the NNIL algorithm occurs in the formula.

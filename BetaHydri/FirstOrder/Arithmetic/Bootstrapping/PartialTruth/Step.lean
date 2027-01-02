@@ -85,15 +85,9 @@ lemma exists_of_isUFormulaᵢ {p : K.Carrier} (hp : p ∈ K.Domain x)
       IsUFormulaᵢ ℒₒᵣ (P.toModel x r) ∧ P.toModel x p = P.toModel x q ^🡒 P.toModel x r) ∨
     (∃ q ∈ K.Domain x, IsUFormulaᵢ ℒₒᵣ (P.toModel x q) ∧ P.toModel x p = ^∀ (P.toModel x q)) ∨
     ∃ q ∈ K.Domain x, IsUFormulaᵢ ℒₒᵣ (P.toModel x q) ∧ P.toModel x p = ^∃ (P.toModel x q) := by
-  rcases isUFormulaᵢ_oring_iff.mp h with (h | h | h | h | h | h | h | h)
-  · exact .inl <| exists_mem_eq hp h
-  · exact .inr <| .inl <| exists_mem_lt hp h
-  · exact .inr <| .inr <| .inl h
-  · exact .inr <| .inr <| .inr <| .inl <| exists_mem_and hp h
-  · exact .inr <| .inr <| .inr <| .inr <| .inl <| exists_mem_or hp h
-  · exact .inr <| .inr <| .inr <| .inr <| .inr <| .inl <| exists_mem_imp hp h
-  · exact .inr <| .inr <| .inr <| .inr <| .inr <| .inr <| .inl <| exists_mem_all hp h
-  · exact .inr <| .inr <| .inr <| .inr <| .inr <| .inr <| .inr <| exists_mem_exs hp h
+  exact (isUFormulaᵢ_oring_iff.mp h).imp (exists_mem_eq hp) <| .imp (exists_mem_lt hp) <|
+    .imp id <| .imp (exists_mem_and hp) <| .imp (exists_mem_or hp) <| .imp (exists_mem_imp hp) <|
+      .imp (exists_mem_all hp) (exists_mem_exs hp)
 
 /-- Two formulas `Ξ₁(e, p)` and `Ξ₂(e', q)` are equivalent for all `e`, `p`, `e'`, `q` in a
 `𝚺ᴬ₁`-relation, by order induction on `p`. -/

@@ -6,8 +6,8 @@ public import BetaHydri.Propositional.Kripke.Pointed
 /-!
 # Bounded bisimulation of Kripke models
 
-The classes of pointed models of the formulas in finitely many atoms whose implication depth is at
-most `n` are those closed under the `n`-th bounded simulation.
+For `1 ≤ n`, the classes of pointed models of the formulas in finitely many atoms whose implication
+depth is at most `n` are those closed under the `n`-th bounded simulation.
 
 - [MP24v2]
 - [Moj25v3]

@@ -73,6 +73,15 @@ noncomputable abbrev _root_.FFL.FirstOrder.Kripke.Structure.ofInverseSystem :
   have := directedSystem_embedding hι
   ofDirectedSystem fun x y h ↦ (hι x y h).embedding.toHom
 
+lemma IntuitionisticPeanoMinus.models_ofInverseSystem : ofInverseSystem hι ⊧* 𝗶𝗣𝗔⁻ := by
+  have := directedSystem_embedding hι
+  constructor
+  intro σ hσ
+  apply ofDirectedSystem.models_of_isCoherentImplication
+    (IntuitionisticPeanoMinus.isCoherentImplication σ hσ)
+  intro x
+  exact Theoryᵢ.models_toClassical_iff.mp (PeanoMinus.models_iff_toClassical.mp inferInstance) σ hσ
+
 variable [Finite P]
 
 /-- The worlds after `x` form a Kripke structure definable in `M x`. -/
@@ -166,15 +175,6 @@ private noncomputable def definableNaming (x : P) :
           exact (hQ' y fun i ↦ v i y.val).mp h₂
         · intro h
           exact ⟨y, rfl, (hQ' y fun i ↦ v i y.val).mpr h⟩ }
-
-lemma IntuitionisticPeanoMinus.models_ofInverseSystem : ofInverseSystem hι ⊧* 𝗶𝗣𝗔⁻ := by
-  have := directedSystem_embedding hι
-  constructor
-  intro σ hσ
-  apply ofDirectedSystem.models_of_isCoherentImplication
-    (IntuitionisticPeanoMinus.isCoherentImplication σ hσ)
-  intro x
-  exact Theoryᵢ.models_toClassical_iff.mp (PeanoMinus.models_iff_toClassical.mp inferInstance) σ hσ
 
 /-- Let `P` be a finite partial order and let the models `M x` of `𝗣𝗔` form an inverse system in
 which `M y` is definable in `M x` for `x ≤ y`. Then the Kripke structure on `P` with the structures

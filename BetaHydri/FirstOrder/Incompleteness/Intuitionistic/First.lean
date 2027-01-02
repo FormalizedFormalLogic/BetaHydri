@@ -38,7 +38,7 @@ theorem exists_sigma1_independent :
   generalize (Rew.subst ![⌜σ⌝, ⌜τ⌝] ▹ β.val)ⁱ = ψ at *
   constructor
   · by_contra hφ
-    have h₅ : 𝗛𝗔 ⊢ T.standardProvability σ :=
+    have h₅ : 𝗛𝗔 ⊢ 𝔅[T] σ :=
       provable_standardProvability_iff.mpr <| WeakerThan.pbl (K_right eσ) ⨀ hφ
     have h₆ : 𝗛𝗔 ⊢ φ ⋎ ψ := h₄ ⨀ (or₂ ⨀ h₅)
     have h₇ : T ⊢ ∼φ := by
@@ -49,7 +49,7 @@ theorem exists_sigma1_independent :
         exact WeakerThan.pbl h₇
     exact unprovable_bot <| h₇ ⨀ hφ
   · by_contra hφ
-    have h₅ : 𝗛𝗔 ⊢ T.standardProvability τ :=
+    have h₅ : 𝗛𝗔 ⊢ 𝔅[T] τ :=
       provable_standardProvability_iff.mpr <| WeakerThan.pbl (K_right eτ) ⨀ hφ
     have h₆ : 𝗛𝗔 ⊢ φ ⋎ ψ := h₄ ⨀ (or₁ ⨀ (or₁ ⨀ h₅))
     have h₇ : T ⊢ φ := by

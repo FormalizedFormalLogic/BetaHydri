@@ -285,7 +285,8 @@ lemma of_models (ht : ∀ i, IsTerm ℒₒᵣ (t i)) {φ ψ : ArithmeticSemisent
     (hφ : FefermanDerivableAtᵢ τ.val s φⁱ t) : FefermanDerivableAtᵢ τ.val s ψⁱ t := by
   have h₁ : FefermanDerivableAtᵢ τ.val s (φⁱ 🡒 ψⁱ) t := by
     apply of_allClosure ht
-    exact .of_provable (FefermanDerivableᵢ.isFormulaSetᵢ hφ) <| H _ <| provable_imp_of_models hψ h
+    exact .of_provable (FefermanDerivableᵢ.isFormulaSetᵢ hφ) <| H _ <|
+      HeytingArithmetic.provable_imp_of_models hψ h
   rw [FefermanDerivableAtᵢ, Sentenceᵢ.quote_imp,
     substᵢ_imp (Sentenceᵢ.quote_isUFormulaᵢ _) (Sentenceᵢ.quote_isUFormulaᵢ _)] at h₁
   exact h₁.mp hφ

@@ -47,10 +47,10 @@ lemma hasExtensionProperty_ofRealization {D} (f : Realization α ℒₒᵣ) :
       calc
         _ ↔ (some ⟨i, x i, (K i).rel_refl _⟩ : G.World) ⊩[G] A.interpret f :=
           forces_ofRealization_iff
-        _ ↔ x i ⊩ A.interpret f := (glue.forces_some_iff (i := i)).trans forces_restrict_iff
+        _ ↔ x i ⊩ A.interpret f := (glueOver.forces_some_iff (i := i)).trans forces_restrict_iff
         _ ↔ _ := forces_ofRealization_iff.symm
     · intro (z : G.World) _
-      apply (glue.eq_none_or_exists_rel z).imp_left
+      apply (glueOver.eq_none_or_exists_rel z).imp_left
       intro hz
       exact hz ▸ G.rel_refl z
 

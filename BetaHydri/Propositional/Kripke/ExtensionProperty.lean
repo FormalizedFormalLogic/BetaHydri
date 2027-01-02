@@ -72,12 +72,8 @@ lemma range_subst {β : Type*} (s : Substitution β α) :
 
 end HasExtensionProperty
 
-section
-
-variable [DecidableEq α]
-
 /-- Some formula says that every world forces the same subformulas of `A` as some member of `𝒦`. -/
-private lemma exists_models_iff (𝒦 : Set (PointedModel.{w} α)) (A : Formula α) :
+private lemma exists_models_iff [DecidableEq α] (𝒦 : Set (PointedModel.{w} α)) (A : Formula α) :
     ∃ C : Formula α, ∀ P : PointedModel.{w} α, P ⊧ C ↔
       ∀ x : P.model.World, P.point ≼ x → ∃ P' ∈ 𝒦, ∀ B ∈ A.subformulas, x ⊩ B ↔ P' ⊧ B := by
   classical
@@ -98,28 +94,6 @@ private lemma exists_models_iff (𝒦 : Set (PointedModel.{w} α)) (A : Formula 
     by_contra hxΓ
     simp only [forces_finset_conj, forces_finset_disj] at hx hxΓ
     exact hΓ ⟨P', hP', by grind⟩
-
-/-- The subformulas of `A` forced by an extension of a family are determined by the atoms it forces
-and by the subformulas of `A` forced in the whole family. -/
-private lemma models_iff_of_extends {ι κ : Type*} {P P' : PointedModel.{w} α}
-    {Q : ι → PointedModel.{w} α} {Q' : κ → PointedModel.{w} α} (h : P.Extends Q)
-    (h' : P'.Extends Q') (hQ : ∀ B ∈ A.subformulas, (∀ i, Q i ⊧ B) ↔ ∀ i, Q' i ⊧ B)
-    (ha : ∀ a, #a ∈ A.subformulas → (P ⊧ #a ↔ P' ⊧ #a)) (hB : B ∈ A.subformulas) :
-    P ⊧ B ↔ P' ⊧ B := by
-  induction B with
-  | atom a => exact ha a hB
-  | falsum => rfl
-  | and B C ihB ihC =>
-    have h₁ := subformulas.mem_and hB
-    exact and_congr (ihB h₁.left) (ihC h₁.right)
-  | or B C ihB ihC =>
-    have h₁ := subformulas.mem_or hB
-    exact or_congr (ihB h₁.left) (ihC h₁.right)
-  | imp B C ihB ihC =>
-    have h₁ := subformulas.mem_imp hB
-    rw [h.models_imp_iff, h'.models_imp_iff, ihB h₁.left, ihC h₁.right, hQ _ hB]
-
-end
 
 /-- A formula valid in a class with the extension property follows from a projective one which is
 valid in the class as well. -/
@@ -152,7 +126,8 @@ theorem HasExtensionProperty.exists_projective (h𝒦 : HasExtensionProperty �
     use glue Q V hV, .glue fun i ↦ (hQ i).left, extends_glue
     apply (hC _).mpr
     rintro _ (_ | h | _)
-    · exact ⟨P', hP', fun B ↦ models_iff_of_extends extends_glue hP'Q' h₃ (by simp +contextual [V])⟩
+    · exact ⟨P', hP', fun B ↦
+        extends_glue.models_iff_of_mem_subformulas hP'Q' h₃ (by simp +contextual [V])⟩
     · exact ⟨_, hQ' _ ⟨_, h⟩, fun B hB ↦ forces_glue_some.trans <| hQQ' _ ⟨_, h⟩ B hB⟩
   · exact fun P hP ↦ (hC P).mpr fun x Rx ↦ ⟨_, h𝒦.upward P hP x Rx, fun _ _ ↦ Iff.rfl⟩
   · apply Logic.Int.provable_iff_forall_finite_kripke.{_, w}.mpr

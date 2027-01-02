@@ -38,7 +38,7 @@ theorem provable_imp_of_provable_conj_imp_or {l : List (Sentenceᵢ ℒₒᵣ ×
   let G := glue (fun σ ↦ (K σ).restrict (x σ)) _ fun _ ↦ restrict_root
   have hG : G ⊧* 𝗛𝗔 := models_glue fun σ ↦ models_restrict (hK σ) (x σ)
   have h₃ : ∀ σ τ, (some ⟨σ, x σ, (K σ).rel_refl _⟩ : G.World) ⊩[G] τ ↔ x σ ⊩ τ :=
-    fun σ _ ↦ (glue.forces_some_iff (i := σ)).trans forces_restrict_iff
+    fun σ _ ↦ (glueOver.forces_some_iff (i := σ)).trans forces_restrict_iff
   have hmono : ∀ {y z : G.World} {σ : Sentenceᵢ ℒₒᵣ}, y ≼ z → y ⊩ σ → z ⊩ σ :=
     fun hz h ↦ h.monotone (fun i ↦ i.elim0) (fun i ↦ i.elim) hz
   let b : G.World := none
@@ -46,7 +46,7 @@ theorem provable_imp_of_provable_conj_imp_or {l : List (Sentenceᵢ ℒₒᵣ ×
     fun σ hσ h ↦ hxσ ⟨σ, hσ⟩ <| (h₃ _ _).mp <| hmono (.root _) h
   have hz : ∀ z : G.World, z = b ∨ z ⊩ χ := by
     intro z
-    apply (glue.eq_none_or_exists_rel z).imp_right
+    apply (glueOver.eq_none_or_exists_rel z).imp_right
     rintro ⟨σ, hz⟩
     exact hmono hz <| (h₃ _ _).mpr <| hx σ
   have hbχ : b ⊩ χ := by

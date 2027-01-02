@@ -141,6 +141,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Good
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.ModelClass
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Unravelling
 public import BetaHydri.IntuitionisticProvabilityLogic.LLePlus.Basic
+public import BetaHydri.IntuitionisticProvabilityLogic.LLePlus.Conservativity
 public import BetaHydri.IntuitionisticProvabilityLogic.Logic
 public import BetaHydri.IntuitionisticProvabilityLogic.OfPropositional
 public import BetaHydri.IntuitionisticProvabilityLogic.Parameters

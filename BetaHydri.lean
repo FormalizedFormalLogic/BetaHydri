@@ -168,6 +168,7 @@ public import BetaHydri.Propositional.Formula.Atoms
 public import BetaHydri.Propositional.Formula.NNIL
 public import BetaHydri.Propositional.Interpret
 public import BetaHydri.Propositional.Kripke.Basic
+public import BetaHydri.Propositional.Kripke.BoundedBisimulation
 public import BetaHydri.Propositional.Kripke.Completeness
 public import BetaHydri.Propositional.Kripke.ExtensionProperty
 public import BetaHydri.Propositional.Kripke.Interpret

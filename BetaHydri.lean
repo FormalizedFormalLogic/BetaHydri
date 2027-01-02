@@ -180,6 +180,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.TNNIL
 public import BetaHydri.IntuitionisticProvabilityLogic.iHσStar.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iHσStar.BoxTranslation
+public import BetaHydri.IntuitionisticProvabilityLogic.iHσStar.TNNIL
 public import BetaHydri.IntuitionisticProvabilityLogic.iK4.Basic
 public import BetaHydri.Propositional.Admissible
 public import BetaHydri.Propositional.Entailment.Minimal
@@ -195,12 +196,15 @@ public import BetaHydri.Propositional.Kripke.ExtensionProperty
 public import BetaHydri.Propositional.Kripke.Interpret
 public import BetaHydri.Propositional.Kripke.Leaves
 public import BetaHydri.Propositional.Kripke.Pointed
+public import BetaHydri.Propositional.Kripke.PrimeFactors
 public import BetaHydri.Propositional.Kripke.Projective
+public import BetaHydri.Propositional.Kripke.Submodel
 public import BetaHydri.Propositional.Kripke.Unprovable
 public import BetaHydri.Propositional.LJ.Basic
 public import BetaHydri.Propositional.LJ.Interpolation
 public import BetaHydri.Propositional.Lindenbaum
 public import BetaHydri.Propositional.NNILApprox
+public import BetaHydri.Propositional.NNILPreservativity
 public import BetaHydri.Propositional.NegativeTranslation
 public import BetaHydri.Propositional.Projective
 public import BetaHydri.Propositional.SigmaRelation

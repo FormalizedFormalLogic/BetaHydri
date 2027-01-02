@@ -253,7 +253,7 @@ theorem HeytingArithmetic.exists_models_of_interpretable {P : Type*} [PartialOrd
     (b := ⟨M, inferInstance⟩) (by assumption) <| by
       rintro x y hxy ⟨N, _⟩ (hN : N↓[ℒₒᵣ] ⊧* T x)
       obtain ⟨π⟩ := hT x y hxy
-      obtain ⟨o, ho⟩ := exists_standardModel_eq (DirectTranslation.Model.struc π.trln N)
+      obtain ⟨o, ho⟩ := exists_eq_standardModel (π.Model N)
       have h₁ := π.model_models_theory hN
       have h₂ := DefinableNaming.model (M := N) π.trln
       rw [ho] at h₁ h₂

@@ -102,6 +102,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.OfPropositional
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Perfect
 public import BetaHydri.IntuitionisticProvabilityLogic.Kripke.Unravelling
 public import BetaHydri.IntuitionisticProvabilityLogic.LLePlus.Basic
+public import BetaHydri.IntuitionisticProvabilityLogic.LLePlus.Conservativity
 public import BetaHydri.IntuitionisticProvabilityLogic.Logic
 public import BetaHydri.IntuitionisticProvabilityLogic.OfPropositional
 public import BetaHydri.IntuitionisticProvabilityLogic.Parameters
@@ -130,6 +131,7 @@ public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Completeness
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Basic
 public import BetaHydri.IntuitionisticProvabilityLogic.iGLLei.Gentzen.Kripke
 public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.Basic
+public import BetaHydri.IntuitionisticProvabilityLogic.iHσ.TNNIL
 public import BetaHydri.IntuitionisticProvabilityLogic.iK4.Basic
 public import BetaHydri.Propositional.Admissible
 public import BetaHydri.Propositional.Entailment.Minimal

@@ -51,7 +51,7 @@ lemma hierarchy_fefermanProvableAtᵢ (hτ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 1 
     (φ : Semisentenceᵢ ℒₒᵣ n) : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 1 (fefermanProvableAtᵢ τ φ) := by
   simp [fefermanProvableAtᵢ, hierarchy_fefermanProvableᵢ hτ]
 
-/-- The formula `□_T φ` with the free variables of `φ`, saying that `φ` is provable in `T` at the
+/-- The formula with the free variables of `φ`, saying that `φ` is provable in `T` at the
 numerals of the values of the variables.
 
 - [Vis82] -/
@@ -256,7 +256,7 @@ theorem _root_.FFL.FirstOrder.Theoryᵢ.provable_standardProvabilityAt_standardP
   T.provable_imp_standardProvabilityAt
     (hierarchy_fefermanProvableAtᵢ (Presentation.formula T).sigma_prop φ)
 
-/-- Substitution lemma: substituting terms into `□_T φ` agrees with substituting them into `φ`.
+/-- Substitution lemma: substituting terms into `𝔅[T] φ` agrees with substituting them into `φ`.
 
 - [Vis82] -/
 theorem _root_.FFL.FirstOrder.Theoryᵢ.provable_standardProvabilityAt_subst

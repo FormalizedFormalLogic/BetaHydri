@@ -155,15 +155,6 @@ lemma of_all (hP : ∀ {p t : V}, P (^∀ p) → IsTerm ℒₒᵣ t → P (subst
   rw [← substs1ᵢ_numeral_substᵢ_qVec]
   exact hP h (by simp)
 
-lemma of_allClosure (hP : ∀ {p t : V}, P (^∀ p) → IsTerm ℒₒᵣ t → P (substs1ᵢ ℒₒᵣ t p))
-    (h : P ⌜∀¹* ψ⌝) (v : Fin k → V) : ProvableAtᵢ P ψ v := by
-  induction k with
-  | zero => simpa using h
-  | succ k ih =>
-    rw [← Matrix.cons_head_tail v]
-    apply of_all hP
-    exact ih (by simpa [allClosure_succ] using h) _
-
 /-- If `P` contains the universal closure of `ψ`, then it contains the instances at numerals of
 every substitution instance of `ψ`. -/
 lemma subst_of_allClosure (hP : ∀ {p t : V}, P (^∀ p) → IsTerm ℒₒᵣ t → P (substs1ᵢ ℒₒᵣ t p))
@@ -192,6 +183,10 @@ lemma subst_of_allClosure (hP : ∀ {p t : V}, P (^∀ p) → IsTerm ℒₒᵣ t
     rw [e, ← substs1ᵢ_substᵢ_qVec (by simpa using Sentenceᵢ.quote_isSemiformulaᵢ (V := V) ψ)
       hu.2 hu.1]
     exact hP h hu.1
+
+lemma of_allClosure (hP : ∀ {p t : V}, P (^∀ p) → IsTerm ℒₒᵣ t → P (substs1ᵢ ℒₒᵣ t p))
+    (h : P ⌜∀¹* ψ⌝) (v : Fin k → V) : ProvableAtᵢ P ψ v := by
+  simpa [Rewriting.subst] using subst_of_allClosure hP h (fun i ↦ #i) v
 
 end ProvableAtᵢ
 

@@ -10,6 +10,7 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityConditio
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FefermanProvability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.FormalizedDeduction
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Friedman
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.KleeneApplication
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.NegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Sigma1Preservativity
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.SlashTranslation
@@ -35,6 +36,7 @@ public import BetaHydri.FirstOrder.Arithmetic.HA.Conservativity
 public import BetaHydri.FirstOrder.Arithmetic.HA.Decidable
 public import BetaHydri.FirstOrder.Arithmetic.HA.FixedPoint
 public import BetaHydri.FirstOrder.Arithmetic.HA.Friedman
+public import BetaHydri.FirstOrder.Arithmetic.HA.KleeneApplication
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.Definable
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.DefinableTree

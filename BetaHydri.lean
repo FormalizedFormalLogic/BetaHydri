@@ -38,6 +38,7 @@ public import BetaHydri.FirstOrder.Arithmetic.HA.Friedman
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.Definable
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.DefinableTree
+public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.FiniteDepth
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.Gluing
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.Leaves
 public import BetaHydri.FirstOrder.Arithmetic.HA.Lindenbaum

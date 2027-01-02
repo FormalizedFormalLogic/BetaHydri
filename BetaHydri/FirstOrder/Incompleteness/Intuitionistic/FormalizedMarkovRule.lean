@@ -7,8 +7,8 @@ public import BetaHydri.FirstOrder.Arithmetic.HA.Sigma1
 # Formalized Markov's rule for `𝗛𝗔`
 
 `𝗛𝗔` proves that its theorems are closed under Markov's rule for `𝚺ᴬ₁` sentences and for
-implications between them, and that it decides every `𝚺ᴬ₁` sentence for which it proves Markov's
-principle.
+implications between them, and that it proves the excluded middle for every `𝚺ᴬ₁` sentence for which
+it proves Markov's principle.
 
 - [Vis82]
 -/

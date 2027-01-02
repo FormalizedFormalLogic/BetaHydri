@@ -71,15 +71,6 @@ lemma provable_bracket_congr {𝔸 : Set (Formula α)} :
   | or E₁ E₂ ih₁ ih₂ => exact deduct' <| EAA_of_E_of_E (deductInv' ih₁) (deductInv' ih₂)
   | imp E₁ E₂ => exact deduct' <| ECC_of_E_of_E id E_id
 
-@[simp, grind .]
-lemma provable_bracket_congr {𝔸 : Set (Formula α)} :
-    Logic.normalOf 𝔸 ⊢ (B 🡘 B') 🡒 (B.bracket E 🡘 B'.bracket E) := by
-  induction E with
-  | atom | falsum | box => exact C_of_conseq E_id
-  | and E₁ E₂ ih₁ ih₂ => exact deduct' <| EKK_of_E_of_E (deductInv' ih₁) (deductInv' ih₂)
-  | or E₁ E₂ ih₁ ih₂ => exact deduct' <| EAA_of_E_of_E (deductInv' ih₁) (deductInv' ih₂)
-  | imp E₁ E₂ => exact deduct' <| ECC_of_E_of_E id E_id
-
 /-- The least σ-relation `▶` on modal formulas: the least relation containing provable implication
 in `𝐢𝐊𝟒` and closed under the rules below. In `disjBracket`, each pair `(E, F)` of `X` stands for
 the implication `E 🡒 F`.

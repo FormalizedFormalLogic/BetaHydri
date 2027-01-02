@@ -88,7 +88,7 @@ theorem hierarchyClassicalSoundOn_sigma1_of_disjunctive [Consistent T] :
       unprovable_bot <| WeakerThan.pbl h₃ ⨀ K_intro hφ hψ
     have h₅ : T ⊢ φ ⋎ ψ := WeakerThan.pbl h₄ ⨀ (or₁ ⨀ (or₂ ⨀ h))
     rcases disjunctive h₅ with hφ | hψ
-    · have h₆ : 𝗛𝗔 ⊢ T.standardProvability σ :=
+    · have h₆ : 𝗛𝗔 ⊢ 𝔅[T] σ :=
         provable_standardProvability_iff.mpr <| WeakerThan.pbl (K_right eσ) ⨀ hφ
       rcases disjunctive (h₄ ⨀ (or₂ ⨀ h₆)) with h₇ | h₇
       · rcases disjunctive (h₁ ⨀ h₇) with h₈ | h₈
@@ -96,7 +96,7 @@ theorem hierarchyClassicalSoundOn_sigma1_of_disjunctive [Consistent T] :
           exact (hc hφ <| WeakerThan.pbl (K_left eτ) ⨀ hτ).elim
         · exact ArithmeticTheoryᵢ.ClassicalSoundOn.sound h₈ hπ
       · exact (hc hφ <| WeakerThan.pbl h₇).elim
-    · have h₆ : 𝗛𝗔 ⊢ T.standardProvability τ :=
+    · have h₆ : 𝗛𝗔 ⊢ 𝔅[T] τ :=
         provable_standardProvability_iff.mpr <| WeakerThan.pbl (K_right eτ) ⨀ hψ
       rcases disjunctive (h₄ ⨀ (or₁ ⨀ (or₁ ⨀ h₆))) with h₇ | h₇
       · exact (hc (WeakerThan.pbl h₇) hψ).elim
@@ -106,7 +106,7 @@ theorem hierarchyClassicalSoundOn_sigma1_of_disjunctive [Consistent T] :
 omit [𝗛𝗔 ⪯ T] [Disjunctive T] in
 private lemma exists_fixedpoint_bounded (φ : Semisentenceᵢ ℒₒᵣ 1) :
     ∃ (σ : Sentenceᵢ ℒₒᵣ) (δ : ArithmeticSemisentence 1), ℬ[<, ℒₒᵣ].Hierarchy 𝚺 0 δ ∧
-      𝗛𝗔 ⊢ σ 🡘 ∃¹ (φ ⋏ (∼δ)ⁱ) ∧ 𝗛𝗔 ⊢ ∀¹* (δⁱ 🡒 (T.standardProvability σ)/[]) ∧
+      𝗛𝗔 ⊢ σ 🡘 ∃¹ (φ ⋏ (∼δ)ⁱ) ∧ 𝗛𝗔 ⊢ ∀¹* (δⁱ 🡒 (𝔅[T] σ)/[]) ∧
       (T ⊢ σ → ∃ m : ℕ, 𝗛𝗔 ⊢ ∀¹* ((∼δ)ⁱ 🡒 (“x. x < ↑m” : ArithmeticSemisentence 1)ⁱ)) := by
   let π : ArithmeticSemisentence 1 := fefermanProvableᵢ (Presentation.formula T).val
   obtain ⟨θ, hθ⟩ := ISigma1.exists_matrix_provable (φ := π)
@@ -140,7 +140,7 @@ private lemma exists_fixedpoint_bounded (φ : Semisentenceᵢ ℒₒᵣ 1) :
         have h : ∃ w ≤ x 0, V ⊧/![w, ⌜σ⌝] θ.val := by simpa [δ₁, δ] using h
         obtain ⟨w, -, h⟩ := h
         simpa [π] using (hM V).mpr ⟨w, h⟩
-    have e : (T.standardProvability σ)/[] = (π/[⌜σ⌝] : ArithmeticSemisentence 1)ⁱ := by
+    have e : (𝔅[T] σ)/[] = (π/[⌜σ⌝] : ArithmeticSemisentence 1)ⁱ := by
       simp [π, fefermanProvability, Provabilityᵢ.pr, Rewriting.subst,
         Semiformula.toIntuitionistic_rew, ← TransitiveRewriting.comp_app, Rew.subst_comp_subst]
     rwa [e]
@@ -170,7 +170,7 @@ theorem exists_provable_subst_numeral_of_disjunctive {φ : Semisentenceᵢ ℒ�
   have := hierarchyClassicalSoundOn_sigma1_of_disjunctive T
   obtain ⟨σ, δ, hδ, hσ, h₁, h₂⟩ := exists_fixedpoint_bounded T φ
   have h₃ : T ⊢ ∀¹* (δⁱ ⋎ (∼δ)ⁱ) := WeakerThan.pbl <| provable_toIntuitionistic_or_neg hδ
-  have h₄ : T ⊢ T.standardProvability σ ⋎ (∃¹ (φ ⋏ (∼δ)ⁱ)) := by
+  have h₄ : T ⊢ 𝔅[T] σ ⋎ (∃¹ (φ ⋏ (∼δ)ⁱ)) := by
     apply complete
     intro K hK x
     obtain ⟨a, ha, hφ⟩ := K.sound_theory h hK x
@@ -181,7 +181,7 @@ theorem exists_provable_subst_numeral_of_disjunctive {φ : Semisentenceᵢ ℒ�
     · exact .inr ⟨a, ha, hφ, h⟩
   have h₅ : T ⊢ σ := by
     rcases disjunctive h₄ with h | h
-    · exact Provabilityᵢ.Reflection.refl (𝔅 := T.standardProvability) h
+    · exact Provabilityᵢ.Reflection.refl (𝔅 := 𝔅[T]) h
     · exact WeakerThan.pbl (K_right hσ) ⨀ h
   obtain ⟨m, hm⟩ := h₂ h₅
   have h₆ : T ⊢ ∃¹ (φ ⋏ (∼δ)ⁱ) := WeakerThan.pbl (K_left hσ) ⨀ h₅

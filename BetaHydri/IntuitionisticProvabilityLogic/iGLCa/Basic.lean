@@ -83,9 +83,7 @@ lemma of_iK4Cp {A : Formula (ν ⊕ π)} (h : 𝐢𝐊𝟒𝐂𝐩 ⊢ A) : 𝐢
 
 /-- - [Moj22] -/
 theorem provable_iff_iK4Cp [DecidableEq ν] [DecidableEq π] {A : Formula (ν ⊕ π)} :
-    𝐢𝐊𝟒𝐂𝐚 ⊢ A ↔
-      𝐢𝐊𝟒𝐂𝐩 ⊢ (⩕ p ∈ A.atoms.toLeft,
-        ⊡(atom (.inl p) 🡒 □(atom (.inl p)))) 🡒 A := by
+    𝐢𝐊𝟒𝐂𝐚 ⊢ A ↔ 𝐢𝐊𝟒𝐂𝐩 ⊢ (⩕ p ∈ A.atoms.toLeft, ⊡(atom (.inl p) 🡒 □(atom (.inl p)))) 🡒 A := by
   apply Iff.trans ⟨of_subset (by grind), of_subset (by grind)⟩ <|
     provable_union_axiomCPa_iff (fun _ ↦ iK4Cp.axiom4) _ _
   · rintro _ (⟨B, rfl⟩ | ⟨a, rfl⟩) s hs
@@ -123,9 +121,7 @@ theorem provable_iff_iGL [DecidableEq α] :
 
 /-- - [Moj22] -/
 theorem provable_iff_iGLCp [DecidableEq ν] [DecidableEq π] {A : Formula (ν ⊕ π)} :
-    𝐢𝐆𝐋𝐂𝐚 ⊢ A ↔
-      𝐢𝐆𝐋𝐂𝐩 ⊢ (⩕ p ∈ A.atoms.toLeft,
-        ⊡(atom (.inl p) 🡒 □(atom (.inl p)))) 🡒 A := by
+    𝐢𝐆𝐋𝐂𝐚 ⊢ A ↔ 𝐢𝐆𝐋𝐂𝐩 ⊢ (⩕ p ∈ A.atoms.toLeft, ⊡(atom (.inl p) 🡒 □(atom (.inl p)))) 🡒 A := by
   apply Iff.trans ⟨of_subset (by grind), of_subset (by grind)⟩ <|
     provable_union_axiomCPa_iff (fun _ ↦ iGLCp.axiom4) _ _
   · rintro _ ((⟨B, rfl⟩ | ⟨B, rfl⟩) | ⟨a, rfl⟩) s hs

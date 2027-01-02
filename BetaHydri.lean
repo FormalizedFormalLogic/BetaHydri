@@ -44,6 +44,7 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionisti
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Intuitionistic.Theory
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Language
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Syntax.Proof.Bounded
+public import BetaHydri.FirstOrder.Arithmetic.HA.Admissible
 public import BetaHydri.FirstOrder.Arithmetic.HA.Basic
 public import BetaHydri.FirstOrder.Arithmetic.HA.BoundedQuantifier
 public import BetaHydri.FirstOrder.Arithmetic.HA.Conservativity
@@ -56,6 +57,7 @@ public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.Definable
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.DefinableTree
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.FiniteDepth
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.Gluing
+public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.KleeneApplication
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.Leaves
 public import BetaHydri.FirstOrder.Arithmetic.HA.Kripke.PeanoExtension
 public import BetaHydri.FirstOrder.Arithmetic.HA.Lindenbaum
@@ -63,9 +65,14 @@ public import BetaHydri.FirstOrder.Arithmetic.HA.Markov
 public import BetaHydri.FirstOrder.Arithmetic.HA.NegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.HA.PartialTruth
 public import BetaHydri.FirstOrder.Arithmetic.HA.Propositional
+public import BetaHydri.FirstOrder.Arithmetic.HA.Realizability.Basic
+public import BetaHydri.FirstOrder.Arithmetic.HA.Realizability.QRealizability
+public import BetaHydri.FirstOrder.Arithmetic.HA.Realizability.Sigma1
+public import BetaHydri.FirstOrder.Arithmetic.HA.Realizability.Soundness
 public import BetaHydri.FirstOrder.Arithmetic.HA.Sigma1
 public import BetaHydri.FirstOrder.Arithmetic.HA.Slash
 public import BetaHydri.FirstOrder.Arithmetic.HA.Substitution
+public import BetaHydri.FirstOrder.Arithmetic.HA.VisserRule
 public import BetaHydri.FirstOrder.Arithmetic.HFS.Basic
 public import BetaHydri.FirstOrder.Arithmetic.Model.Compactness
 public import BetaHydri.FirstOrder.Arithmetic.Model.DefinableEmbedding
@@ -79,6 +86,7 @@ public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.NegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.iPeanoMinus.Numeral
 public import BetaHydri.FirstOrder.Arithmetic.iQ.Basic
 public import BetaHydri.FirstOrder.Arithmetic.iQ.NegativeTranslation
+public import BetaHydri.FirstOrder.Incompleteness.Intuitionistic.ExistenceProperty
 public import BetaHydri.FirstOrder.Incompleteness.Intuitionistic.First
 public import BetaHydri.FirstOrder.Incompleteness.Intuitionistic.FormalizedDisjunction
 public import BetaHydri.FirstOrder.Incompleteness.Intuitionistic.FormalizedMarkovRule

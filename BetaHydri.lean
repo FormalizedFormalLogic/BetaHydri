@@ -8,8 +8,8 @@ public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.CodedProvabilityAt
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Conservativity
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.Definability
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DepthDerivability
-public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DepthNegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DepthDerivabilityAt
+public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DepthNegativeTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DepthSlashTranslation
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.D1
 public import BetaHydri.FirstOrder.Arithmetic.Bootstrapping.DerivabilityCondition.D2

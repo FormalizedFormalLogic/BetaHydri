@@ -116,8 +116,9 @@ theorem NNIL_induction {motive : (A : Formula α) → A.IsNNIL → Prop}
       apply (LindenbaumAlgebra.of_eq_of _).mp
       simp only [← LindenbaumAlgebra.himp_def, ← LindenbaumAlgebra.inf_def, himp_himp]
     | or B₁ B₂ ih₁ ih₂ =>
-      apply congr ((B₁ 🡒 C) ⋏ (B₂ 🡒 C)) _ ⟨⟨hB.left, hC⟩, hB.right, hC⟩ _ (by intro; simp; grind) _
-        <| and _ _ _ _ (ih₁ hB.left hC h) (ih₂ hB.right hC h)
+      apply congr ((B₁ 🡒 C) ⋏ (B₂ 🡒 C)) _ ⟨⟨hB.left, hC⟩, hB.right, hC⟩ _
+        (by simp +contextual [Multiset.subset_iff, or_imp]) _ <|
+        and _ _ _ _ (ih₁ hB.left hC h) (ih₂ hB.right hC h)
       apply (LindenbaumAlgebra.of_eq_of _).mp
       simp only [← LindenbaumAlgebra.himp_def, ← LindenbaumAlgebra.inf_def,
         ← LindenbaumAlgebra.sup_def, sup_himp_distrib]

@@ -278,15 +278,13 @@ lemma isRoot_root (hr : ∀ i, IsRoot (r i)) (hr' : ∀ j, IsRoot (r' j)) :
   · obtain ⟨y, h, h'⟩ := hr' j x
     exact reaches_iff.mpr <| .inr ⟨inr j y, rootedSum.MRel.rootRight h, rootedSum.IRel.right h'⟩
 
-lemma reaches_inl (h : x ◀ y) : (inl i x : (rootedSum K r K' r' v hv).World) ◀ inl i y := by
-  rcases reaches_iff.mp h with h | ⟨z, h, h'⟩
-  · exact reaches_of_iRel <| rootedSum.IRel.left h
-  · exact reaches_iff.mpr <| .inr ⟨inl i z, rootedSum.MRel.left h, rootedSum.IRel.left h'⟩
+@[simp, grind =]
+lemma reaches_inl : (inl i x : (rootedSum K r K' r' v hv).World) ◀ inl i y ↔ x ◀ y := by
+  simp [reaches_iff, inl_iRel_iff, inl_mRel_iff]
 
-lemma reaches_inr (h : x' ◀ y') : (inr j x' : (rootedSum K r K' r' v hv).World) ◀ inr j y' := by
-  rcases reaches_iff.mp h with h | ⟨z, h, h'⟩
-  · exact reaches_of_iRel <| rootedSum.IRel.right h
-  · exact reaches_iff.mpr <| .inr ⟨inr j z, rootedSum.MRel.right h, rootedSum.IRel.right h'⟩
+@[simp, grind =]
+lemma reaches_inr : (inr j x' : (rootedSum K r K' r' v hv).World) ◀ inr j y' ↔ x' ◀ y' := by
+  simp [reaches_iff, inr_iRel_iff, inr_mRel_iff]
 
 @[simp, grind =]
 lemma forces_inl : inl i x ⊩[rootedSum K r K' r' v hv] A ↔ x ⊩ A := by
@@ -351,10 +349,10 @@ theorem isGood [Finite ι] [Finite ι'] [∀ i, (K i).IsGood] [∀ j, (K' j).IsG
     · exact .inl <| isRoot_root hr hr' _
     · rcases h₂ with _ | _ | h₂
       · exact .inr <| isRoot_root hr hr' _
-      · exact (IsGood.reaches_total_of_mRel h₁ h₂).imp reaches_inl reaches_inl
+      · exact (IsGood.reaches_total_of_mRel h₁ h₂).imp reaches_inl.mpr reaches_inl.mpr
     · rcases h₂ with _ | _ | _ | h₂
       · exact .inr <| isRoot_root hr hr' _
-      · exact (IsGood.reaches_total_of_mRel h₁ h₂).imp reaches_inr reaches_inr
+      · exact (IsGood.reaches_total_of_mRel h₁ h₂).imp reaches_inr.mpr reaches_inr.mpr
   eq_of_mRel_of_iRel := by
     rintro _ _ _ (h₁ | h₁ | h₁ | h₁) (_ | h₂ | h₂ | h₂)
     · exact (Std.Irrefl.irrefl _ <| IsGood.eq_of_mRel_of_iRel h₁ h₂ ▸ h₁).elim

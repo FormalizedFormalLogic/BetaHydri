@@ -274,7 +274,7 @@ private lemma fits_doubleNegationᵢ (hp : IsSemiformula ℒₒᵣ k p)
   use hp.doubleNegationᵢ
   apply le_trans _ h
   rw [Nat.cast_one, ← two_add_one_eq_three, ← add_assoc, two_add_one_eq_three]
-  exact add_le_add_left (depthᵢ_doubleNegationᵢ_le hp.isUFormula) 1
+  exact add_le_add_left (depthᵢ_doubleNegationᵢ_le p) 1
 
 /-- The translations of a formula and of its negation are opposite also after shifts and a
 substitution. The shifts come from going under a quantifier in the induction. -/
@@ -876,7 +876,7 @@ theorem exists_forall_depthDerivableᵢ_neg_of_boundedProvable_insert (θ : Arit
   suffices DepthDerivableᵢ N (insert ⌜θᴺ⌝ ∅) (doubleNegationᵢ ℒₒᵣ ^⊥) by simpa using this
   apply depthDerivableᵢ_doubleNegationᵢ fs _ hN _ h
   · apply setShiftᵢ_eq_self
-    simpa using (IsSentenceᵢ.quote θᴺ).shift_eq
+    simp
   intro p hp hσ hn
   rcases Theory.mem_axiomClass_union.mp
     (show p ∈ (𝗣𝗔 ∪ {θ} : ArithmeticTheory).axiomClass from hp) with hp | hp

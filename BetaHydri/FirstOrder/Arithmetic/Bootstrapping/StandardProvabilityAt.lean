@@ -283,12 +283,8 @@ theorem _root_.FFL.FirstOrder.Theoryᵢ.provable_sigma1_imp_standardProvabilityA
     {φ : ArithmeticSemisentence n} (hφ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 1 φ) {ψ : Semisentenceᵢ ℒₒᵣ n}
     (h : T ⊢ ∀¹* (φⁱ 🡒 ψ)) :
     𝗛𝗔 ⊢ ∀¹* (φⁱ 🡒 𝔅[T] ψ) :=
-  provable_allClosure_imp_trans (T.provable_imp_standardProvabilityAt hφ) <| by
-    have h₁ := T.provable_standardProvabilityAt h
-    have h₂ := T.provable_standardProvabilityAt_imp φⁱ ψ
-    simp only [provable_allClosure_iff, Rewriting.subst, LogicalConnective.HomClass.map_imply]
-      at h₁ h₂ ⊢
-    exact h₂.mp h₁
+  provable_allClosure_imp_trans (T.provable_imp_standardProvabilityAt hφ) <|
+    T.provable_standardProvabilityAt_mono h
 
 lemma _root_.FFL.FirstOrder.Theoryᵢ.provable_sigma1_and_standardProvabilityAt_imp
     {φ : ArithmeticSemisentence n} (hφ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 1 φ) {ψ χ : Semisentenceᵢ ℒₒᵣ n}

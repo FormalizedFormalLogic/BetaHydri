@@ -37,13 +37,6 @@ open Propositional.Formula hiding Substitution atom
 
 variable {s : Substitution β α} {D E : Propositional.Formula β}
 
-private lemma toModal_bracket_subst (hs : ∀ b, (∃ a, s b = atom a) ∨ ∃ A, s b = □A) :
-    (D.bracket E).toModal⟦s⟧ = D.toModal⟦s⟧.bracket (E.toModal⟦s⟧) := by
-  induction E with
-  | atom b => rcases hs b with ⟨a, h⟩ | ⟨A, h⟩ <;> simp [h]
-  | falsum | imp => rfl
-  | and E₁ E₂ ih₁ ih₂ | or E₁ E₂ ih₁ ih₂ => simp [ih₁, ih₂]
-
 private lemma sigmaRelStar_disj₂_bracketReplace [DecidableEq β]
     (hs : ∀ b, (∃ a, s b = atom a) ∨ ∃ A, s b = □A)
     {X : List (Propositional.Formula β × Propositional.Formula β)}
@@ -65,7 +58,7 @@ private lemma sigmaRelStar_disj₂_bracketReplace [DecidableEq β]
     provable_toModal_subst provable_iff_conj₂_conjuncts s
   exact .trans (.and_and (.ofProvable <| CCC_of_C_left <| K_right h₃)
     (.box <| .ofProvable <| K_left h₃)) <| .trans h <|
-    .ofProvable <| provable_toModal_subst provable_disj₂_bracket_conjuncts_imp s
+    .ofProvable <| provable_toModal_subst (K_left provable_disj₂_bracket_conjuncts_iff) s
 
 end
 

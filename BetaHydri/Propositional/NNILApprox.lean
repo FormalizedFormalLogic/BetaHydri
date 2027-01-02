@@ -952,20 +952,15 @@ lemma provable_iff_conj₂_conjuncts : (𝐈𝐧𝐭 : Logic α) ⊢ A 🡘 ⋀A
     rw [forces_conj₂, ← forces_iff_forces_conjuncts]
     exact id
 
-lemma provable_disj₂_bracket_conjuncts_imp :
-    (𝐈𝐧𝐭 : Logic α) ⊢ ⋁(l.map (bracket (⋀B.conjuncts))) 🡒 ⋁(l.map B.bracketReplace) := by
+lemma provable_disj₂_bracket_conjuncts_iff :
+    (𝐈𝐧𝐭 : Logic α) ⊢ ⋁(l.map (bracket (⋀B.conjuncts))) 🡘 ⋁(l.map B.bracketReplace) := by
   apply Logic.Int.provable_iff_forall_finite_kripke.{_, 0}.mpr
-  intro n K _ _ x y _ h
-  obtain ⟨_, hD, h⟩ := forces_disj₂.mp h
-  obtain ⟨E, hE, rfl⟩ := List.mem_map.mp hD
-  apply forces_disj₂.mpr
-  use B.bracketReplace E
-  and_intros
-  · exact List.mem_map_of_mem hE
+  intro n K _ _ x
   have hB : ∀ {w : K.World}, w ⊩ ⋀B.conjuncts ↔ w ⊩ B := by
     intro w
     rw [forces_conj₂, ← forces_iff_forces_conjuncts]
-  exact forces_bracketReplace_iff_forces_bracket.mpr <| (forces_bracket_congr hB).mp h
+  constructor <;> intro y _ <;>
+    simp [forces_disj₂, forces_bracketReplace_iff_forces_bracket, forces_bracket_congr hB]
 
 lemma provable_conj₂_and_disj₂_bracketReplace_imp :
     (𝐈𝐧𝐭 : Logic α) ⊢
@@ -1135,7 +1130,7 @@ theorem sigmaRel_nnilApprox (A : Formula α) : A ▶ nnilApprox A := by
     · have h := SigmaRel.disjBracket X C
       rw [e] at h
       exact .trans (.ofProvable <| CCC_of_C_left <| K_right provable_iff_conj₂_conjuncts) <|
-        .trans h <| .trans (.ofProvable provable_disj₂_bracket_conjuncts_imp) ih₂
+        .trans h <| .trans (.ofProvable <| K_left provable_disj₂_bracket_conjuncts_iff) ih₂
 
 end Formula
 

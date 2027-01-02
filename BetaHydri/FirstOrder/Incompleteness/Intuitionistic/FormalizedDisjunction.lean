@@ -27,21 +27,20 @@ private lemma exists_witness_comparison_pair (T : ArithmeticTheoryᵢ) [𝗛𝗔
       𝔅[T].FormalizedCompleteOn τ ∧
       𝗛𝗔 ⊢ σ 🡒 𝔅[T] τ ∧ 𝗛𝗔 ⊢ τ 🡒 𝔅[T] σ ∧ 𝗛𝗔 ⊢ ∼(σ ⋏ τ) ∧
       𝗛𝗔 ⊢ 𝔅[T] σ ⋎ 𝔅[T] τ 🡒 σ ⋎ τ := by
-  obtain ⟨α, β, h⟩ := exists_sigma1_comparison T (π := ⊥) (by simp)
+  obtain ⟨α, β, h⟩ := exists_sigma1_comparison T
   obtain ⟨σ, τ, eσ, eτ⟩ := exists_fixedpoint_pair α.valⁱ β.valⁱ
   obtain ⟨h₁, h₂, h₃, h₄⟩ := h σ τ
-  simp only [Rewriting.subst, ← Semiformula.toIntuitionistic_rew,
-    Semiformula.toIntuitionistic_falsum] at eσ eτ h₁ h₂ h₃ h₄
+  simp only [Rewriting.subst, ← Semiformula.toIntuitionistic_rew] at eσ eτ h₁ h₂ h₃ h₄
   have hcomplete {χ : Sentenceᵢ ℒₒᵣ} {ξ : ArithmeticSentence} (hξ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 1 ξ)
       (e : 𝗛𝗔 ⊢ χ 🡘 ξⁱ) : 𝔅[T].FormalizedCompleteOn χ :=
     ⟨C_trans (K_left e) <| C_trans (provable_imp_fefermanProvability _ hξ) <|
       Provabilityᵢ.mono <| WeakerThan.pbl (K_right e)⟩
   use σ, τ, hcomplete (α.sigma_prop.rew _) eσ, hcomplete (β.sigma_prop.rew _) eτ
   and_intros
-  · exact C_trans (K_left eσ) <| C_trans h₁ <| CA_of_C_of_C C_id efq
+  · exact C_trans (K_left eσ) h₁
   · exact C_trans (K_left eτ) h₂
   · exact C_trans (CKK_of_C_of_C (K_left eσ) (K_left eτ)) h₃
-  · apply C_trans (CA_of_C_of_C or₂ <| C_trans or₁ or₁)
+  · apply C_trans (CA_of_C_of_C or₂ or₁)
     exact C_trans h₄ <| CA_of_C_of_C (C_trans (K_right eσ) or₁) (C_trans (K_right eτ) or₂)
 
 /-- `T ⊬ □ (σ ⋎ τ) 🡒 □ σ ⋎ □ τ` for some sentences `σ` and `τ` if and only if `T ⊬ □ ⊥`.

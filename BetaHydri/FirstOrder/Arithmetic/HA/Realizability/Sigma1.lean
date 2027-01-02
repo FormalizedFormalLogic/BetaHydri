@@ -135,10 +135,7 @@ lemma rel {k : ℕ} (r : Language.Rel ℒₒᵣ k) (t : Fin k → ClosedSemiterm
 lemma falsum : IsSelfRealizing q (⊥ : Semisentenceᵢ ℒₒᵣ n) :=
   fun _ ↦ ⟨0, fun _ _ _ _ _ _ h ↦ h.elim⟩
 
-lemma imply (hφ : IsReflecting q φ) (hψ : ∀ v : Fin n → ℕ, ∃ e,
-      ∀ {K : Kripke.Structure.{0, 0} ℒₒᵣ}, K ⊧* 𝗛𝗔 → ∀ {x : K.World} {z} {bv : Fin n → K.Carrier},
-        z ∈ K.Domain x → (∀ i, K.Computes x (v i) z (bv i)) → x ⊩[bv|Empty.elim] φ →
-          x ⊩[bv|Empty.elim] ψ → ∃ u, K.Computes x e z u ∧ x ⊩[u :> bv|Empty.elim] realizer q ψ) :
+lemma imply_of_isReflecting (hφ : IsReflecting q φ) (hψ : IsSelfRealizing q ψ) :
     IsSelfRealizing q (φ 🡒 ψ) := by
   intro v
   obtain ⟨e, h⟩ := hψ fun i ↦ KleeneIndex.comp KleeneIndex.fst (v i)
@@ -149,14 +146,9 @@ lemma imply (hφ : IsReflecting q φ) (hψ : ∀ v : Fin n → ℕ, ∃ e,
   apply (forces_realizer_imp hs.mem_right).mpr ⟨_, fun _ ↦ hi⟩
   intro y hy a ha h''
   obtain ⟨p, hp⟩ := exists_isPair hK (K.domain_monotone hy hz) ha
-  have h'' := hφ ha h''
-  obtain ⟨u, hu, h⟩ := h hK hp.mem (fun i ↦ .comp hK (hp.fst hK) ((hv i).mono hy)) h''
-    (hi y hy h'')
+  obtain ⟨u, hu, h⟩ := h hK hp.mem (fun i ↦ .comp hK (hp.fst hK) ((hv i).mono hy))
+    (hi y hy (hφ ha h''))
   exact ⟨u, h' hy hp hu, h⟩
-
-lemma imply_of_isReflecting (hφ : IsReflecting q φ) (hψ : IsSelfRealizing q ψ) :
-    IsSelfRealizing q (φ 🡒 ψ) :=
-  imply hφ fun v ↦ (hψ v).imp fun _ h _ hK _ _ _ hz hv _ ↦ h hK hz hv
 
 lemma rel_imply {k : ℕ} {r : Language.Rel ℒₒᵣ k} {t : Fin k → ClosedSemiterm ℒₒᵣ n}
     (hψ : IsSelfRealizing q ψ) : IsSelfRealizing q (.rel r t 🡒 ψ) :=

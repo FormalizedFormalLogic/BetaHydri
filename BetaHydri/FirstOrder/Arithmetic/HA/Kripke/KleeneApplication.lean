@@ -436,18 +436,6 @@ lemma isSucc_val (ha : a ∈ K.Domain x) {ξ : Type*} {fv : ξ → K.Carrier} :
   exact h
 
 omit hK in
-private lemma kleeneApp_kleeneRecursionIndex_iff {θ : 𝚺ᴬ₁.Semisentence 3} {M : Type}
-    [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] {z u : M}
-    (h : ∀ n u u', M ⊧/![n, z, u] θ.val → M ⊧/![n, z, u'] θ.val → u = u') :
-    KleeneApp (kleeneRecursionIndex θ : M) z u ↔
-      M ⊧/![(kleeneRecursionIndex θ : M), z, u] θ.val := by
-  constructor
-  · exact KleeneApp.of_kleeneRecursionIndex
-  · intro hu
-    obtain ⟨u', hu'⟩ := exists_kleeneApp_kleeneRecursionIndex_iff.mpr ⟨u, hu⟩
-    rwa [h _ u u' hu hu'.of_kleeneRecursionIndex]
-
-omit hK in
 private lemma kleeneApp_primrec_iff {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] {q u : M} :
     KleeneApp (primrec : M) q u ↔ ∃ p c a s, q = ⟪p, c⟫ ∧ p = ⟪a, s⟫ ∧ (c = 0 ∧ u = a ∨
       ∃ c' v w, c = c' + 1 ∧ KleeneApp (primrec : M) ⟪p, c'⟫ w ∧ KleeneApp s c' v ∧
@@ -457,7 +445,7 @@ private lemma kleeneApp_primrec_iff {M : Type} [ORingStructure M] [M↓[ℒₒ�
         ∃ c' v w, c = c' + 1 ∧ KleeneApp n ⟪p, c'⟫ w ∧ KleeneApp s c' v ∧ KleeneApp v w u) := by
     simp [recGraph]
   apply (kleeneApp_kleeneRecursionIndex_iff _).trans hθ
-  intro n u u' h h'
+  intro u u' h h'
   obtain ⟨p, c, a, s, rfl, rfl, h⟩ := hθ.mp h
   obtain ⟨p', c', a', s', h₁, h₂, h'⟩ := hθ.mp h'
   obtain ⟨rfl, rfl⟩ := pair_ext_iff.mp h₁

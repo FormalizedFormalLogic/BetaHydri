@@ -143,7 +143,13 @@ lemma impModalized_and : (A ⋏ B).ImpModalized ↔ A.ImpModalized ∧ B.ImpModa
 @[simp, grind =]
 lemma impModalized_or : (A ⋎ B).ImpModalized ↔ A.ImpModalized ∧ B.ImpModalized := Iff.rfl
 @[simp, grind .] lemma not_impModalized_imp : ¬(A 🡒 B).ImpModalized := id
+@[simp, grind .] lemma not_impModalized_neg : ¬(∼A).ImpModalized := id
+@[simp, grind .] lemma not_impModalized_top : ¬(⊤ : Formula α).ImpModalized := id
 @[simp, grind .] lemma impModalized_box : (□A).ImpModalized := trivial
+
+lemma impDepth_eq_zero_iff : A.impDepth = 0 ↔ A.ImpModalized := by induction A <;> simp_all
+
+instance : DecidablePred (ImpModalized (α := α)) := fun _ ↦ decidable_of_iff _ impDepth_eq_zero_iff
 
 variable [DecidableEq α]
 
@@ -330,6 +336,13 @@ lemma modalizedIn_or : (A ⋎ B).ModalizedIn p ↔ A.ModalizedIn p ∧ B.Modaliz
 @[simp, grind =]
 lemma modalizedIn_imp : (A 🡒 B).ModalizedIn p ↔ A.ModalizedIn p ∧ B.ModalizedIn p := Iff.rfl
 @[simp, grind .] lemma modalizedIn_box : (□A).ModalizedIn p := trivial
+
+@[simp, grind =]
+lemma modalizedIn_subst {p : β} :
+    A⟦s⟧.ModalizedIn p ↔ ∀ a, A.ModalizedIn a ∨ (s a).ModalizedIn p := by
+  induction A with
+  | atom => grind
+  | _ => simp_all [and_or_right, forall_and]
 
 end Formula
 

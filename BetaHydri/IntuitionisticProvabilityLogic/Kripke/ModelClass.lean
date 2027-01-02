@@ -70,33 +70,6 @@ section Restrict
 
 variable {κ α : Type*} {K : Model κ α} {X : Set K.World}
 
-/-- In a restriction to a set of worlds closed under `⊏`, reachability is that of the model. -/
-lemma reaches_restrict (hX : ∀ {y z : K.World}, y ∈ X → y ⊏ z → z ∈ X)
-    {y z : (K.restrict X).World} : y ◀ z ↔ y.val ◀ z.val := by
-  constructor
-  · intro h
-    rcases reaches_iff.mp h with h | ⟨w, Ryw, Rwz⟩
-    · exact reaches_of_iRel h
-    · exact reaches_iff.mpr <| .inr ⟨w, Ryw, Rwz⟩
-  · intro h
-    rcases reaches_iff.mp h with h | ⟨w, Ryw, Rwz⟩
-    · exact reaches_of_iRel h
-    · exact reaches_iff.mpr <| .inr ⟨⟨w, hX y.prop Ryw⟩, Ryw, Rwz⟩
-
-lemma isGood_restrict [K.IsGood] (hX : ∀ {y z : K.World}, y ∈ X → y ⊏ z → z ∈ X)
-    (hr : ∃ x ∈ X, ∀ y ∈ X, x ◀ y) : (K.restrict X).IsGood where
-  trans _ _ _ h₁ h₂ := IsTrans.trans (r := K.MRel) _ _ _ h₁ h₂
-  irrefl y := Std.Irrefl.irrefl (r := K.MRel) y.val
-  finite := Subtype.finite
-  antisymm _ _ h₁ h₂ := Subtype.ext <| Std.Antisymm.antisymm (r := K.IRel) _ _ h₁ h₂
-  exists_isRoot :=
-    have ⟨x, hx, h⟩ := hr
-    ⟨⟨x, hx⟩, fun y ↦ (reaches_restrict hX).mpr <| h y y.prop⟩
-  iRel_total := IsGood.iRel_total (K := K)
-  reaches_total_of_mRel h₁ h₂ := by
-    simpa [reaches_restrict hX] using IsGood.reaches_total_of_mRel (K := K) h₁ h₂
-  eq_of_mRel_of_iRel h₁ h₂ := Subtype.ext <| IsGood.eq_of_mRel_of_iRel (K := K) h₁ h₂
-
 /-- `x`, the worlds reached from `x` with a step along `⊏`, and the worlds reached from some world
 in `X`. -/
 def submodelWorlds (K : Model κ α) (x : K.World) (X : Set K.World) : Set K.World :=

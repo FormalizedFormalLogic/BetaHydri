@@ -93,22 +93,22 @@ lemma submodelWorlds_singleton : K.submodelWorlds x {x} = {z | x ◀ z} := by
   ext z
   grind
 
-lemma mem_submodelWorlds_of_mRel [IsTrans _ K.MRel] (hX : ∀ y ∈ X, x ≼ y)
-    (hy : y ∈ K.submodelWorlds x X) (h : y ⊏ z) : z ∈ K.submodelWorlds x X := by
+lemma mem_submodelWorlds_of_mRel [IsTrans _ K.MRel] (hy : y ∈ K.submodelWorlds x X) (h : y ⊏ z) :
+    z ∈ K.submodelWorlds x X := by
   rcases hy with rfl | ⟨w, Rxw, Rwy⟩ | ⟨w, hw, Rwy⟩
   · exact .inr <| .inl ⟨z, h, K.iRel_refl z⟩
   · exact .inr <| .inl ⟨z, _root_.trans Rxw (K.mRel_of_iRel_mRel Rwy h), K.iRel_refl z⟩
   · exact .inr <| .inr ⟨w, hw, reaches_of_mRel <| mRel_of_reaches_mRel Rwy h⟩
 
-@[grind =>]
-lemma reaches_intuitionisticSubmodel [IsTrans _ K.MRel] (hX : ∀ y ∈ X, x ≼ y)
+@[simp, grind =]
+lemma reaches_intuitionisticSubmodel [IsTrans _ K.MRel]
     {y z : (K.intuitionisticSubmodel x X).World} : y ◀ z ↔ y.val ◀ z.val :=
-  reaches_restrict (mem_submodelWorlds_of_mRel hX)
+  reaches_restrict mem_submodelWorlds_of_mRel
 
 lemma isRoot_intuitionisticSubmodel [IsTrans _ K.MRel] (hX : ∀ y ∈ X, x ≼ y) :
     IsRoot (K := K.intuitionisticSubmodel x X) ⟨x, .inl rfl⟩ := by
   rintro ⟨y, hy⟩
-  apply (reaches_intuitionisticSubmodel hX).mpr
+  apply reaches_intuitionisticSubmodel.mpr
   rcases hy with rfl | ⟨w, Rxw, Rwy⟩ | ⟨w, hw, Rwy⟩
   · exact reaches_refl y
   · exact reaches_iff.mpr <| .inr ⟨w, Rxw, Rwy⟩
@@ -117,8 +117,8 @@ lemma isRoot_intuitionisticSubmodel [IsTrans _ K.MRel] (hX : ∀ y ∈ X, x ≼ 
 /-- - [Moj22] -/
 theorem isGood_intuitionisticSubmodel [K.IsGood] (hX : ∀ y ∈ X, x ≼ y) :
     (K.intuitionisticSubmodel x X).IsGood :=
-  isGood_restrict (mem_submodelWorlds_of_mRel hX) ⟨x, .inl rfl, fun y hy ↦
-    (reaches_intuitionisticSubmodel hX).mp <| isRoot_intuitionisticSubmodel hX ⟨y, hy⟩⟩
+  isGood_restrict mem_submodelWorlds_of_mRel ⟨x, .inl rfl, fun y hy ↦
+    reaches_intuitionisticSubmodel.mp <| isRoot_intuitionisticSubmodel hX ⟨y, hy⟩⟩
 
 end Restrict
 

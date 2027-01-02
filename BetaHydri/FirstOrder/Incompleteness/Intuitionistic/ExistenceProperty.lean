@@ -31,7 +31,7 @@ private lemma exists_provable_subst_numeral_of_imp_lt [Disjunctive T] {φ χ : S
   | zero =>
     have h₁ : T ⊢ ∀¹* ((“x. x < ↑0” : ArithmeticSemisentence 1)ⁱ 🡒 ⊥) := by
       apply WeakerThan.pbl (𝓢 := 𝗛𝗔)
-      simpa using provable_imp_of_models.{0} (k := 1) (φ := “x. x < ↑0”) (ψ := ⊥) (by simp)
+      simpa using provable_imp_of_models (k := 1) (φ := “x. x < ↑0”) (ψ := ⊥) (by simp)
         fun V _ _ x h ↦ by simp at h
     have h₂ : T ⊢ ⊥ := by
       apply complete
@@ -45,7 +45,7 @@ private lemma exists_provable_subst_numeral_of_imp_lt [Disjunctive T] {φ χ : S
     have h₁ : T ⊢ ∀¹* ((“x. x < ↑(m + 1)” : ArithmeticSemisentence 1)ⁱ 🡒
         (“x. x < ↑m” : ArithmeticSemisentence 1)ⁱ ⋎ (“x. x = ↑m” : ArithmeticSemisentence 1)ⁱ) := by
       apply WeakerThan.pbl (𝓢 := 𝗛𝗔)
-      simpa using provable_imp_of_models.{0} (k := 1) (φ := “x. x < ↑(m + 1)”)
+      simpa using provable_imp_of_models (k := 1) (φ := “x. x < ↑(m + 1)”)
         (ψ := “x. x < ↑m ∨ x = ↑m”) (by simp) fun V _ _ x h ↦ by
           have : V↓[ℒₒᵣ] ⊧* 𝗣𝗔⁻ := ModelsTheory.of_provably_subtheory V 𝗣𝗔⁻ 𝗜𝚺₁ inferInstance
           simpa [le_iff_lt_or_eq] using h
@@ -69,7 +69,7 @@ private lemma exists_provable_subst_numeral_of_imp_lt [Disjunctive T] {φ χ : S
           simpa [Semiformula.Operator.eq_def] using h
         simpa using (Kripke.Structure.Forces.iff.mp h x (K.rel_refl x)).mp hφ
     rcases disjunctive h₃ with h | h
-    · exact ih h <| WeakerThan.pbl <| provable_imp_of_models.{0} (by simp) fun _ _ _ _ h ↦ h
+    · exact ih h <| WeakerThan.pbl <| provable_imp_of_models (by simp) fun _ _ _ _ h ↦ h
     · exact ⟨m, h⟩
 
 variable (T) [T.Presentation 𝚺 1] [Disjunctive T]
@@ -78,7 +78,7 @@ variable (T) [T.Presentation 𝚺 1] [Disjunctive T]
 theorem hierarchyClassicalSoundOn_sigma1_of_disjunctive [Consistent T] :
     T.HierarchyClassicalSoundOn 𝚺 1 where
   sound {π} h hπ := by
-    obtain ⟨α, β, h'⟩ := exists_sigma1_comparison T hπ
+    obtain ⟨α, β, h'⟩ := exists_sigma1_comparison_or T hπ
     obtain ⟨σ, τ, eσ, eτ⟩ := exists_fixedpoint_pair α.valⁱ β.valⁱ
     obtain ⟨h₁, h₂, h₃, h₄⟩ := h' σ τ
     simp only [Rewriting.subst, ← Semiformula.toIntuitionistic_rew] at eσ eτ h₁ h₂ h₃ h₄
@@ -134,7 +134,7 @@ private lemma exists_fixedpoint_bounded (φ : Semisentenceᵢ ℒₒᵣ 1) :
     have e : χ/[⌜σ⌝] = ∃¹ (φ ⋏ (∼δ₁)ⁱ) := by
       simp [χ, Rewriting.subst, e₁, e₂, e₃, ← TransitiveRewriting.comp_app]
     rwa [← e]
-  · have h := provable_imp_of_models.{0} (φ := δ₁) (ψ := π/[⌜σ⌝])
+  · have h := provable_imp_of_models (φ := δ₁) (ψ := π/[⌜σ⌝])
       (by simp [π, hierarchy_fefermanProvableᵢ (Presentation.formula T).sigma_prop])
       fun V _ _ x h ↦ by
         have h : ∃ w ≤ x 0, V ⊧/![w, ⌜σ⌝] θ.val := by simpa [δ₁, δ] using h
@@ -147,7 +147,7 @@ private lemma exists_fixedpoint_bounded (φ : Semisentenceᵢ ℒₒᵣ 1) :
   · intro h
     obtain ⟨m, hm⟩ := (hM ℕ).mp <| fefermanProvableᵢ_formula_iff.mpr h
     use m
-    apply provable_imp_of_models.{0} (by simp)
+    apply provable_imp_of_models (by simp)
     intro V _ _ x h
     have h : ∀ w ≤ x 0, ¬V ⊧/![w, ⌜σ⌝] θ.val := by simpa [δ₁, δ] using h
     have h₁ : V↓[ℒₒᵣ] ⊧ θ.val/[↑m, ⌜σ⌝] :=
